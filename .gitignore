@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# Environment and secrets
+.env
+.env.*
+
+# Data and generated documents
+data/
+outputs/
+temp/
+
+# AI models and checkpoints
+models/
+checkpoints/
+
+# Logs
+logs/
+*.log
