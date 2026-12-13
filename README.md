@@ -263,3 +263,153 @@ UnifiedDocument model with schema version 1.0.
 Status: Implemented.
 
 ---
+
+---
+
+### 31.9. UDM Modularization and Extended Data Model
+
+**Date:** 13 December 2026
+
+Reorganized the Unified Document Model into independent
+modules with clearly defined responsibilities.
+
+Extended the data model to support detailed document
+reconstruction while maintaining separation between
+physical content, logical structure and reconstruction
+metadata.
+
+#### Module Structure
+
+| Module           | Responsibility                              |
+| ---------------- | ------------------------------------------- |
+| geometry.py      | Page, element, character and glyph geometry |
+| styles.py        | Physical and logical formatting             |
+| physical.py      | Physical document representation            |
+| logical.py       | Logical document structure                  |
+| metadata.py      | Provenance, confidence and verification     |
+| models.py        | Unified model and reconstruction scope      |
+| serialization.py | JSON serialization                          |
+| **init**.py      | Public package interface                    |
+
+#### Module Dependencies
+
+```mermaid
+flowchart TD
+    API["Public Interface<br/>__init__.py"]
+    SERIAL["serialization.py"]
+    UDM["models.py"]
+    PHY["physical.py"]
+    LOG["logical.py"]
+    META["metadata.py"]
+    GEO["geometry.py"]
+    STYLE["styles.py"]
+
+    API --> SERIAL
+    API --> UDM
+    SERIAL --> UDM
+    UDM --> PHY
+    UDM --> LOG
+    UDM --> META
+    UDM --> GEO
+    PHY --> GEO
+    PHY --> STYLE
+    LOG --> STYLE
+```
+
+Arrows represent module dependencies.
+
+#### Implemented Enhancements
+
+- Modular UDM architecture without circular dependencies
+  in the designed import structure.
+- Character-level and glyph-level geometry representation.
+- Adaptive reconstruction granularity.
+- Extended text, cell and table formatting.
+- Explicit table row and column representation.
+- Complex table cell content.
+- Multi-page table representation.
+- Repeated table header references.
+- Hierarchical table of contents entries.
+- Logical element reconstruction scopes.
+- Recursive JSON serialization with explicit type identifiers.
+- Public UDM package interface.
+
+#### Unified Document Model Architecture
+
+```mermaid
+flowchart TD
+    UDM["UnifiedDocument v1.0"]
+
+    UDM --> P["Physical Layer"]
+    UDM --> L["Logical Layer"]
+    UDM --> M["Metadata"]
+    UDM --> S["Reconstruction Scope"]
+
+    P --> P1["Pages and Geometry"]
+    P --> P2["Text Fragments"]
+    P --> P3["Graphics and Resources"]
+    P --> P4["Physical Styles"]
+
+    L --> L1["Sections and Paragraphs"]
+    L --> L2["Tables and Cells"]
+    L --> L3["Lists and References"]
+    L --> L4["Logical Styles"]
+
+    M --> M1["Provenance"]
+    M --> M2["Confidence"]
+    M --> M3["Verification Status"]
+
+    S --> S1["Document"]
+    S --> S2["Pages"]
+    S --> S3["Regions"]
+    S --> S4["Logical Elements"]
+
+    L -.->|Source References| P
+```
+
+#### Adaptive Reconstruction Granularity
+
+```mermaid
+flowchart TD
+    A["Standard Reconstruction"]
+    A --> B["Text Fragments"]
+    B --> C{"Detailed Geometry Required?"}
+
+    C -->|No| D["Standard UDM"]
+    C -->|Yes| E["Deep Reconstruction"]
+
+    E --> F["Character Geometry"]
+    E --> G["Glyph Geometry"]
+
+    F --> H["Extended UDM"]
+    G --> H
+```
+
+Detailed geometry is designed to be generated on demand
+without replacing existing text fragments or invalidating
+logical references.
+
+The data model supports this architecture, but the
+reconstruction engine itself has not yet been implemented.
+
+#### Implementation Status
+
+| Component                      | Status      |
+| ------------------------------ | ----------- |
+| Modular architecture           | Implemented |
+| Physical data model            | Implemented |
+| Logical data model             | Implemented |
+| Style registries               | Implemented |
+| Reconstruction metadata        | Implemented |
+| Reconstruction scope           | Implemented |
+| Deep Reconstruction data model | Implemented |
+| JSON serialization             | Implemented |
+| Public package interface       | Implemented |
+| Reference integrity checks     | Pending     |
+| Static type verification       | Pending     |
+| Functional verification        | Pending     |
+
+**Overall status:** Implementation completed.
+Technical verification pending.
+
+No additional external dependencies were introduced.
