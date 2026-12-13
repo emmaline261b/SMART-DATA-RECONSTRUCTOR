@@ -74,9 +74,9 @@ class PhysicalPage:
     page_number: int
     geometry: PageGeometry
 
-    text_fragments: list[TextFragment] = field(default_factory=list)
+    text_fragments: list[TextFragment] = field(default_factory=list[TextFragment])
 
-    graphic_elements: list[GraphicElement] = field(default_factory=list)
+    graphic_elements: list[GraphicElement] = field(default_factory=list[GraphicElement])
 
     text_geometry_details: dict[str, TextGeometryDetails] | None = None
 
@@ -112,8 +112,8 @@ class DocumentResource:
 class PhysicalDocument:
     """Physical layer of the Unified Document Model."""
 
-    pages: list[PhysicalPage] = field(default_factory=list)
+    pages: list[PhysicalPage] = field(default_factory=list[PhysicalPage])
 
     styles: StyleRegistry = field(default_factory=StyleRegistry)
 
-    resources: dict[str, DocumentResource] = field(default_factory=dict)
+    resources: dict[str, DocumentResource] = field(default_factory=dict[str, DocumentResource])

@@ -70,9 +70,9 @@ class GraphicStyle:
 
 @dataclass(slots=True)
 class StyleRegistry:
-    text_styles: dict[str, TextStyle] = field(default_factory=dict)
+    text_styles: dict[str, TextStyle] = field(default_factory=dict[str, TextStyle])
 
-    graphic_styles: dict[str, GraphicStyle] = field(default_factory=dict)
+    graphic_styles: dict[str, GraphicStyle] = field(default_factory=dict[str, GraphicStyle])
 
 
 # ============================================================
@@ -140,10 +140,10 @@ class PageLayout:
 
 @dataclass(slots=True)
 class LogicalStyleRegistry:
-    paragraph_styles: dict[str, ParagraphStyle] = field(default_factory=dict)
+    paragraph_styles: dict[str, ParagraphStyle] = field(default_factory=dict[str, ParagraphStyle])
 
-    cell_styles: dict[str, CellStyle] = field(default_factory=dict)
+    cell_styles: dict[str, CellStyle] = field(default_factory=dict[str, CellStyle])
 
-    table_styles: dict[str, TableStyle] = field(default_factory=dict)
+    table_styles: dict[str, TableStyle] = field(default_factory=dict[str, TableStyle])
 
-    page_layouts: dict[str, PageLayout] = field(default_factory=dict)
+    page_layouts: dict[str, PageLayout] = field(default_factory=dict[str, PageLayout])

@@ -19,7 +19,7 @@ class Paragraph:
         "caption",
     ]
 
-    source_references: list[str] = field(default_factory=list)
+    source_references: list[str] = field(default_factory=list[str])
 
     style_id: str | None = None
     heading_level: int | None = None
@@ -37,7 +37,7 @@ class TableRow:
 
     height: float | None = None
 
-    source_references: list[str] = field(default_factory=list)
+    source_references: list[str] = field(default_factory=list[str])
 
 
 @dataclass(slots=True)
@@ -47,7 +47,7 @@ class TableColumn:
 
     width: float | None = None
 
-    source_references: list[str] = field(default_factory=list)
+    source_references: list[str] = field(default_factory=list[str])
 
 
 @dataclass(slots=True)
@@ -60,11 +60,11 @@ class TableCell:
     row_span: int = 1
     column_span: int = 1
 
-    source_references: list[str] = field(default_factory=list)
+    source_references: list[str] = field(default_factory=list[str])
 
-    content_ids: list[str] = field(default_factory=list)
+    content_ids: list[str] = field(default_factory=list[str])
 
-    header_references: list[str] = field(default_factory=list)
+    header_references: list[str] = field(default_factory=list[str])
 
     style_id: str | None = None
 
@@ -73,19 +73,19 @@ class TableCell:
 class Table:
     id: str
 
-    rows: list[TableRow] = field(default_factory=list)
+    rows: list[TableRow] = field(default_factory=list[TableRow])
 
-    columns: list[TableColumn] = field(default_factory=list)
+    columns: list[TableColumn] = field(default_factory=list[TableColumn])
 
-    cells: list[TableCell] = field(default_factory=list)
+    cells: list[TableCell] = field(default_factory=list[TableCell])
 
-    header_rows: list[int] = field(default_factory=list)
+    header_rows: list[int] = field(default_factory=list[int])
 
-    header_columns: list[int] = field(default_factory=list)
+    header_columns: list[int] = field(default_factory=list[int])
 
-    source_references: list[str] = field(default_factory=list)
+    source_references: list[str] = field(default_factory=list[str])
 
-    repeated_header_references: list[str] = field(default_factory=list)
+    repeated_header_references: list[str] = field(default_factory=list[str])
 
     caption_id: str | None = None
     style_id: str | None = None
@@ -108,9 +108,9 @@ class Table:
 class ListItem:
     id: str
 
-    content_ids: list[str] = field(default_factory=list)
+    content_ids: list[str] = field(default_factory=list[str])
 
-    source_references: list[str] = field(default_factory=list)
+    source_references: list[str] = field(default_factory=list[str])
 
     marker: str | None = None
     level: int = 0
@@ -122,7 +122,7 @@ class DocumentList:
 
     kind: Literal["ordered", "unordered"]
 
-    items: list[ListItem] = field(default_factory=list)
+    items: list[ListItem] = field(default_factory=list[ListItem])
 
 
 # ============================================================
@@ -144,7 +144,7 @@ class LogicalGraphic:
         "unknown",
     ]
 
-    source_references: list[str] = field(default_factory=list)
+    source_references: list[str] = field(default_factory=list[str])
 
     caption_id: str | None = None
 
@@ -164,9 +164,9 @@ class PageDecoration:
         "page_number",
     ]
 
-    content_ids: list[str] = field(default_factory=list)
+    content_ids: list[str] = field(default_factory=list[str])
 
-    source_page_ids: list[str] = field(default_factory=list)
+    source_page_ids: list[str] = field(default_factory=list[str])
 
 
 # ============================================================
@@ -185,9 +185,9 @@ class DocumentReference:
         "hyperlink",
     ]
 
-    source_references: list[str] = field(default_factory=list)
+    source_references: list[str] = field(default_factory=list[str])
 
-    content_ids: list[str] = field(default_factory=list)
+    content_ids: list[str] = field(default_factory=list[str])
 
     target_id: str | None = None
     target_url: str | None = None
@@ -204,9 +204,9 @@ class TableOfContentsEntry:
 
     level: int
 
-    title_references: list[str] = field(default_factory=list)
+    title_references: list[str] = field(default_factory=list[str])
 
-    page_label_references: list[str] = field(default_factory=list)
+    page_label_references: list[str] = field(default_factory=list[str])
 
     target_id: str | None = None
     target_page_id: str | None = None
@@ -216,7 +216,7 @@ class TableOfContentsEntry:
 class TableOfContents:
     id: str
 
-    entries: list[TableOfContentsEntry] = field(default_factory=list)
+    entries: list[TableOfContentsEntry] = field(default_factory=list[TableOfContentsEntry])
 
     heading_id: str | None = None
 
@@ -232,7 +232,7 @@ class Section:
 
     heading_id: str | None = None
 
-    content_ids: list[str] = field(default_factory=list)
+    content_ids: list[str] = field(default_factory=list[str])
 
     layout_id: str | None = None
 
@@ -267,10 +267,10 @@ type LogicalElement = (
 
 @dataclass(slots=True)
 class LogicalDocument:
-    elements: dict[str, LogicalElement] = field(default_factory=dict)
+    elements: dict[str, LogicalElement] = field(default_factory=dict[str, LogicalElement])
 
-    content_ids: list[str] = field(default_factory=list)
+    content_ids: list[str] = field(default_factory=list[str])
 
-    page_decoration_ids: list[str] = field(default_factory=list)
+    page_decoration_ids: list[str] = field(default_factory=list[str])
 
     styles: LogicalStyleRegistry = field(default_factory=LogicalStyleRegistry)

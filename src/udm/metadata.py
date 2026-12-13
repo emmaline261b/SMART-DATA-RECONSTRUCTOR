@@ -38,4 +38,4 @@ class PropertyMetadata:
 class ReconstructionMetadata:
     """Metadata indexed by element ID and property name."""
 
-    properties: dict[str, dict[str, PropertyMetadata]] = field(default_factory=dict)
+    properties: dict[str, dict[str, PropertyMetadata]] = field(default_factory=dict[str, dict[str, PropertyMetadata]])
