@@ -450,3 +450,48 @@ flowchart LR
     D --> F[Verified UDM Data Model]
     E --> F
 ```
+
+## 32.6.1 — PDF Reconstruction Benchmark Environment
+
+**Date:** 13 December 2026
+**Status:** Completed
+
+### Installed PDF Libraries
+
+| Library       | Version  | Primary License           |
+| ------------- | -------- | ------------------------- |
+| Apache PDFBox | 3.0.8    | Apache-2.0                |
+| pypdfium2     | 5.15.2   | BSD-3-Clause / Apache-2.0 |
+| pdfminer.six  | 20260107 | MIT                       |
+| pdfplumber    | 0.11.11  | MIT                       |
+| pypdf         | 7.3.1    | BSD-3-Clause              |
+| pikepdf       | 10.18.4  | MPL-2.0                   |
+
+### Environment
+
+- Python 3.12.16
+- OpenJDK 21.0.13.1
+- Independent SDR virtual environment
+- Dependency consistency check: PASS
+- Dependency versions recorded in requirements-linux-lock.txt
+
+### Preliminary License Audit
+
+- Reviewed installed package license metadata.
+- Reviewed pikepdf third-party license documentation.
+- Inspected pikepdf CycloneDX SBOM.
+- Confirmed QPDF 12.4.2.
+- Reviewed PDFBox LICENSE and NOTICE.
+- Reviewed pdfium-binaries license.
+- All six libraries admitted to local benchmarking.
+
+### Outstanding Compliance Requirements
+
+- Complete native dependency license review.
+- Preserve required third-party attribution notices.
+- Ensure MPL-2.0 compliance if pikepdf is selected.
+- Complete production distribution compliance review.
+
+### Next Stage
+
+32.6.2 — Synthetic Benchmark Documents and Ground Truth.
