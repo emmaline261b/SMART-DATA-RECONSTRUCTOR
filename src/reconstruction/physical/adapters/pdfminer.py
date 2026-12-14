@@ -1,12 +1,14 @@
 from importlib.metadata import version
 from pathlib import Path
-from collections.abc import Iterator
+from collections.abc import Iterator, Generator
+from typing import cast, Literal
 from math import atan2, degrees
 
 from pdfminer.high_level import extract_pages
 from pdfminer.layout import (
     LAParams,
     LTItem,
+    LTPage,
     LTContainer,
     LTChar,
     LTLine,
@@ -146,7 +148,8 @@ class PDFMinerAdapter:
                 strict=True,
             ):
 
-                media, crop, rotation = page_metadata[page_number - 1]
+                media, crop, raw_rotation = page_metadata[page_number - 1]
+                rotation = cast(Literal[0, 90, 180, 270], raw_rotation)
 
                 media_box = make_bbox(*media)
                 crop_box = make_bbox(*crop)
@@ -219,7 +222,7 @@ class PDFMinerAdapter:
                         if style_id is None:
                             style_id = f"text_style_" f"{len(text_style_ids) + 1}"
 
-                            text_style_ids[style] = style
+                            text_style_ids[style] = style_id
 
                             document.styles.text_styles[style_id] = style
 
@@ -265,7 +268,7 @@ class PDFMinerAdapter:
                                 characters=characters,
                             )
 
-                    elif isinstance(item, (LTLine, LTRect)):
+                    else:
 
                         graphic_style = GraphicStyle(
                             fill_color=(
@@ -311,7 +314,7 @@ class PDFMinerAdapter:
                 document.pages.append(physical_page)
 
         finally:
-            layouts.close()
+            cast(Generator[LTPage, None, None], layouts).close()
 
         return ReconstructionResult(
             engine=self.name,
@@ -329,7 +332,7 @@ class PDFMinerAdapter:
 
         if isinstance(item, LTContainer):
 
-            for child in item:
+            for child in iter(cast(LTContainer[LTItem], item)):
                 yield from cls._walk(child)
 
         else:
@@ -391,11 +394,16 @@ class PDFMinerAdapter:
                 return Color(gray, gray, gray)
 
         if isinstance(value, (tuple, list)):
+            values = cast(tuple[object, ...] | list[object], value)
 
-            if not all(isinstance(component, (int, float)) for component in value):
+            if not all(isinstance(component, (int, float)) for component in values):
                 return None
 
-            components = tuple(float(component) for component in value)
+            components = tuple(
+                float(component)
+                for component in values
+                if isinstance(component, (int, float))
+            )
 
             if not all(0 <= component <= 1 for component in components):
                 return None

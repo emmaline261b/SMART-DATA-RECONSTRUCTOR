@@ -1,6 +1,6 @@
 from importlib.metadata import version
 from pathlib import Path
-from typing import cast
+from typing import cast, Literal
 from math import hypot, atan2, degrees
 
 from pypdf import PdfReader
@@ -100,7 +100,7 @@ class PyPDFAdapter:
 
                 page = reader.pages[page_number - 1]
 
-                rotation = normalize_rotation(page.rotation)
+                rotation: Literal[0, 90, 180, 270] = normalize_rotation(page.rotation)
 
                 user_unit = float(page.user_unit)
 

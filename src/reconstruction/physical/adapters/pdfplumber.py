@@ -165,7 +165,7 @@ class PDFPlumberAdapter:
 
                             style_id = f"text_style_" f"{len(text_style_ids) + 1}"
 
-                            text_style_ids[style] = style
+                            text_style_ids[style] = style_id
 
                             document.styles.text_styles[style_id] = style
 

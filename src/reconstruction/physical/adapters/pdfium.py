@@ -1,9 +1,10 @@
 from importlib.metadata import version
 from pathlib import Path
 import ctypes
+from typing import cast, Callable
 
-import pypdfium2 as pdfium
-import pypdfium2.raw as raw
+import pypdfium2 as pdfium  # pyright: ignore[reportMissingTypeStubs]
+import pypdfium2.raw as raw  # pyright: ignore[reportMissingTypeStubs]
 
 from src.udm.geometry import CharacterGeometry
 from src.udm.physical import (
@@ -95,7 +96,7 @@ class PDFiumAdapter:
                 page = pdf[page_number - 1]
 
                 try:
-                    crop_box = make_bbox(*page.get_bbox())
+                    crop_box = make_bbox(*cast(tuple[float, float, float, float], page.get_bbox()))
 
                     rotation = normalize_rotation(page.get_rotation())
 
@@ -151,7 +152,7 @@ class PDFiumAdapter:
 
                             try:
                                 bbox = pdf_bbox_to_udm(
-                                    make_bbox(*text_page.get_charbox(index)),
+                                    make_bbox(*cast(Callable[[int], tuple[float, float, float, float]], text_page.get_charbox)(index)),
                                     crop_box,
                                     rotation,
                                 )
