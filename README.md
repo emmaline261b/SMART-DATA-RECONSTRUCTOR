@@ -495,3 +495,79 @@ flowchart LR
 ### Next Stage
 
 32.6.2 — Synthetic Benchmark Documents and Ground Truth.
+
+## Development update — 2026-12-15
+
+### 32.6 — Physical reconstruction engines
+
+Implemented adapters for six PDF processing engines:
+
+- Apache PDFBox
+- PDFium (pypdfium2)
+- PDFMiner
+- pdfplumber
+- pypdf
+- pikepdf
+
+Static verification completed:
+
+- Java compilation successful.
+- Python compilation successful.
+- Pyright: 0 errors.
+- Existing unit tests: 26/26 passed.
+
+Extraction accuracy and runtime compatibility
+remain subject to benchmark evaluation.
+
+### 32.7 — Synthetic benchmark generator
+
+Implemented:
+
+- Cross-platform font discovery and registration.
+- Font identification using PostScript names.
+- Font metadata and SHA-256 tracking.
+- Independent font metrics using FontTools.
+- Declarative document specification.
+- PDF rendering using ReportLab and pikepdf.
+- Reference UDM generation.
+- Character and glyph geometry.
+- Command-line scenario selection.
+- Generation manifests.
+
+Atomic benchmark generation:
+
+- Scenarios A01–A12: 12/12 generated.
+- Total pages: 103.
+- Discovered font faces: 72.
+- Compatible static font faces: 66.
+- Generation failures: 0.
+
+Composite benchmark implementation:
+
+- Reusable layout construction.
+- Text alignment and wrapping.
+- Mixed typography.
+- Table construction and cell spanning.
+- Scenarios B01–B10 implemented.
+
+Composite benchmark verification:
+
+- Scenarios B01–B10: 10/10 generated.
+- Python compilation successful.
+- Total benchmark scenarios: 22.
+- Total benchmark pages: 113.
+- Generation failures: 0.
+- PDF dataset size: approximately 2.3 MB.
+- Reference UDM size: approximately 25 MB.
+- Visual and geometric accuracy verification pending.
+
+### Current limitations
+
+- Reference geometry accuracy requires verification.
+- Binary reproducibility has not been verified.
+- Advanced OpenType shaping and kerning are not implemented.
+- Logical ground truth is not implemented.
+- Font licensing requires further verification.
+- macOS-specific font compatibility remains unverified.
+- Native word-spacing operator coverage is incomplete.
+- Font weight metadata requires semantic normalization.

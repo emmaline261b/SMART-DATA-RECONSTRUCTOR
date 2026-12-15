@@ -11,6 +11,7 @@ from time import perf_counter
 
 from src.udm.serialization import to_json
 from .scenarios.composite import build_composite_scenarios
+from .scenarios.complex import build_complex_scenarios
 
 from .font_registry import (
     FontRegistry,
@@ -204,6 +205,7 @@ def main() -> int:
     scenarios = (
         *build_atomic_scenarios(registry),
         *build_composite_scenarios(registry),
+        *build_complex_scenarios(registry),
     )
 
     if args.list:
