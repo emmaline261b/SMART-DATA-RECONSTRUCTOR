@@ -1,0 +1,17 @@
+========== EVALUATION COMPILATION ==========
+========== STRICT TYPE CHECK ==========
+0 errors, 0 warnings, 0 informations
+========== REFERENCE LOADING ==========
+OK | A02 | pages=66 | characters=18763 | geometry=18763
+OK | A10 | pages=5 | characters=100 | geometry=100
+OK | A11 | pages=1 | characters=119 | geometry=119
+OK | B08 | pages=1 | characters=192 | geometry=192
+OK | C03 | pages=5 | characters=5640 | geometry=5640
+------------------------------------------
+NormalizedText(raw='ofﬁce', nfc='ofﬁce', nfkc='office', whitespace_normalized='office')
+arialboldmt
+Accuracy: 0.8571428571428571
+Coverage: 0.7
+Success rate: 0.6
+Evaluation models: OK
+========== END ==========

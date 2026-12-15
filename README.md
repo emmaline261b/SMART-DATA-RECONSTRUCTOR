@@ -626,3 +626,84 @@ flowchart TD
     E --> H[Generation manifest]
     G --> H
 ```
+
+### Benchmark Evaluation Framework — Stage I
+
+Status: IMPLEMENTED AND VERIFIED
+
+Implemented:
+
+- Evaluation result models and configurable tolerances.
+- Property-level status classification.
+- Accuracy, coverage and reference success rate.
+- Bounded discrepancy example storage.
+- Physical UDM deserialization.
+- Reference integrity validation.
+- Fragment-independent character representation.
+- Unicode normalization (NFC and NFKC).
+- Font name and rotation normalization.
+
+Verification:
+
+- Python compilation: PASS
+- Strict Pyright analysis: PASS
+- Reference loading: 5/5 scenarios
+- Processed pages: 78
+- Normalized characters: 24,814
+- Reference character geometry coverage: 100%
+- Evaluation model calculations: PASS
+
+Limitations:
+
+- Reference validation is partial.
+- Reference loading is not streamed.
+- Evaluation tolerances require calibration.
+- Spatial matching and engine comparison remain pending.
+- Reference geometry accuracy remains independently unverified.
+
+### Benchmark Evaluation Framework — Stage II
+
+Status: IMPLEMENTED AND INTEGRATION VERIFIED
+
+Implemented:
+
+- Character and word error rates.
+- Precision, recall and F1 metrics.
+- Bounding box IoU and coordinate errors.
+- MAE, RMSE and maximum error aggregation.
+- Spatial character matching using a grid index.
+- Sequential fallback matching.
+- Graphic element matching.
+- Capability-aware property comparison.
+- Character-weighted typography evaluation.
+- Page-level comparison and document-level aggregation.
+
+Verification:
+
+- Python compilation: PASS
+- Strict Pyright analysis: PASS
+- Reference identity comparison: PASS
+- Reconstruction engine integration: 6/6 PASS
+
+Initial A01 results:
+
+| Engine     | Character F1 |    Bbox MAE |
+| ---------- | -----------: | ----------: |
+| PDFBox     |       1.0000 | 2.243652 pt |
+| PDFium     |       1.0000 | 3.818435 pt |
+| PDFMiner   |       1.0000 | 1.157226 pt |
+| PDFPlumber |       1.0000 | 1.157226 pt |
+| pypdf      |       0.9462 | 9.052734 pt |
+| pikepdf    |       0.0000 |         N/A |
+
+Limitations:
+
+- Initial results cover A01 only.
+- Bounding box semantics differ between engines.
+- Reference geometry requires independent validation.
+- Spatial matching uses greedy assignment.
+- Sequential fallback may introduce incorrect matches.
+- Glyph-level comparison remains pending.
+- Edit distance has quadratic time complexity.
+- Performance measurements remain pending.
+- No final engine selection has been made.
