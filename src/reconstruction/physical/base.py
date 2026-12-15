@@ -1,7 +1,8 @@
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Protocol, Literal
+from typing import Literal, Protocol
 
+from src.udm.logical import LogicalDocument
 from src.udm.physical import PhysicalDocument
 
 type EngineName = Literal[
@@ -13,13 +14,7 @@ type EngineName = Literal[
     "pikepdf",
 ]
 
-
-type CapabilityStatus = Literal[
-    "supported",
-    "partial",
-    "unsupported",
-    "not_evaluated",
-]
+type CapabilityStatus = Literal["supported", "partial", "unsupported"]
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,35 +23,24 @@ class ReconstructionOptions:
 
     page_numbers: tuple[int, ...] | None = None
 
-    deep: bool = False
-
 
 @dataclass(frozen=True, slots=True)
 class EngineCapabilities:
-    """Declared physical reconstruction capabilities."""
+    """What an engine can deliver for structure reconstruction."""
 
-    text: CapabilityStatus = "not_evaluated"
-    page_geometry: CapabilityStatus = "not_evaluated"
-    text_geometry: CapabilityStatus = "not_evaluated"
-    character_geometry: CapabilityStatus = "not_evaluated"
-    glyph_geometry: CapabilityStatus = "not_evaluated"
+    text: CapabilityStatus = "unsupported"
+    text_geometry: CapabilityStatus = "unsupported"
 
-    font_name: CapabilityStatus = "not_evaluated"
-    font_size: CapabilityStatus = "not_evaluated"
-    font_weight: CapabilityStatus = "not_evaluated"
-    font_style: CapabilityStatus = "not_evaluated"
+    font_size: CapabilityStatus = "unsupported"
+    font_weight: CapabilityStatus = "unsupported"
+    font_style: CapabilityStatus = "unsupported"
+    text_color: CapabilityStatus = "unsupported"
 
-    character_spacing: CapabilityStatus = "not_evaluated"
-    word_spacing: CapabilityStatus = "not_evaluated"
+    vector_graphics: CapabilityStatus = "unsupported"  # table rules, boxes
 
-    foreground_color: CapabilityStatus = "not_evaluated"
-    background_color: CapabilityStatus = "not_evaluated"
-    opacity: CapabilityStatus = "not_evaluated"
+    tagged_structure: CapabilityStatus = "unsupported"  # PDF structure tree
 
-    lines: CapabilityStatus = "not_evaluated"
-    rectangles: CapabilityStatus = "not_evaluated"
-
-    selective_pages: CapabilityStatus = "not_evaluated"
+    selective_pages: CapabilityStatus = "unsupported"
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,20 +50,19 @@ class ExtractionIssue:
     code: str
     message: str
 
-    severity: Literal[
-        "info",
-        "warning",
-        "error",
-    ] = "warning"
+    severity: Literal["info", "warning", "error"] = "warning"
 
     page_number: int | None = None
-    element_id: str | None = None
-    property_name: str | None = None
 
 
 @dataclass(slots=True)
 class ReconstructionResult:
-    """Physical reconstruction result produced by one engine."""
+    """Output produced by one engine.
+
+    ``logical`` is filled only by engines that read structure directly
+    from the PDF (tagged PDF). For all others the logical layer is built
+    by ``src.reconstruction.logical``.
+    """
 
     engine: EngineName
     engine_version: str
@@ -89,6 +72,8 @@ class ReconstructionResult:
     capabilities: EngineCapabilities
 
     issues: list[ExtractionIssue] = field(default_factory=list[ExtractionIssue])
+
+    logical: LogicalDocument | None = None
 
 
 class PhysicalReconstructionEngine(Protocol):
@@ -109,3 +94,21 @@ class PhysicalReconstructionEngine(Protocol):
         *,
         options: ReconstructionOptions | None = None,
     ) -> ReconstructionResult: ...
+
+
+def select_pages(
+    page_count: int,
+    options: ReconstructionOptions,
+) -> list[int]:
+    """Validate and normalise the page selection (1-based)."""
+
+    if options.page_numbers is None:
+        return list(range(1, page_count + 1))
+
+    if any(
+        type(number) is not int or number < 1 or number > page_count
+        for number in options.page_numbers
+    ):
+        raise ValueError("Invalid page selection.")
+
+    return sorted(set(options.page_numbers))

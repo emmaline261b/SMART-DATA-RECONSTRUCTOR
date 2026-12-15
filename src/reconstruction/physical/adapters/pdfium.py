@@ -1,33 +1,23 @@
+import ctypes
 from importlib.metadata import version
 from pathlib import Path
-import ctypes
-from typing import cast, Callable
 
-import pypdfium2 as pdfium  # pyright: ignore[reportMissingTypeStubs]
-import pypdfium2.raw as raw  # pyright: ignore[reportMissingTypeStubs]
+import pypdfium2 as pdfium
+import pypdfium2.raw as raw
 
-from src.udm.geometry import CharacterGeometry
-from src.udm.physical import (
-    PhysicalDocument,
-    PhysicalPage,
-    TextFragment,
-    TextGeometryDetails,
-)
-from src.udm.styles import Color, TextStyle
+from src.udm.physical import PhysicalDocument
+from src.udm.styles import TextStyle
 
+from ..assembly import PageAssembler, RawChar, RawGraphic, rgb_to_hex, style_from_font
 from ..base import (
-    EngineName,
     EngineCapabilities,
+    EngineName,
     ExtractionIssue,
     ReconstructionOptions,
     ReconstructionResult,
+    select_pages,
 )
-from ..geometry import (
-    make_bbox,
-    make_page_geometry,
-    normalize_rotation,
-    pdf_bbox_to_udm,
-)
+from ..geometry import make_bbox, make_page_geometry, normalize_rotation, pdf_bbox_to_udm
 
 
 class PDFiumAdapter:
@@ -44,21 +34,13 @@ class PDFiumAdapter:
     def capabilities(self) -> EngineCapabilities:
         return EngineCapabilities(
             text="supported",
-            page_geometry="supported",
-            text_geometry="supported",
-            character_geometry="supported",
-            glyph_geometry="unsupported",
-            font_name="supported",
+            text_geometry="supported",  # loose (typographic) boxes
             font_size="supported",
-            font_weight="partial",
-            font_style="partial",
-            character_spacing="unsupported",
-            word_spacing="unsupported",
-            foreground_color="supported",
-            background_color="unsupported",
-            opacity="supported",
-            lines="unsupported",
-            rectangles="unsupported",
+            font_weight="supported",  # FPDFText_GetFontWeight
+            font_style="supported",
+            text_color="supported",
+            vector_graphics="supported",
+            tagged_structure="unsupported",
             selective_pages="supported",
         )
 
@@ -70,149 +52,76 @@ class PDFiumAdapter:
     ) -> ReconstructionResult:
 
         options = options or ReconstructionOptions()
-
         document = PhysicalDocument()
         issues: list[ExtractionIssue] = []
-
-        style_ids: dict[TextStyle, str] = {}
 
         pdf = pdfium.PdfDocument(str(path.resolve(strict=True)))
 
         try:
-            page_numbers = (
-                tuple(range(1, len(pdf) + 1))
-                if options.page_numbers is None
-                else options.page_numbers
-            )
-
-            if any(
-                type(number) is not int or number < 1 or number > len(pdf)
-                for number in page_numbers
-            ):
-                raise ValueError("Invalid page selection.")
-
-            for page_number in sorted(set(page_numbers)):
-
+            for page_number in select_pages(len(pdf), options):
                 page = pdf[page_number - 1]
 
                 try:
-                    crop_box = make_bbox(*cast(tuple[float, float, float, float], page.get_bbox()))
-
+                    crop = make_bbox(*page.get_bbox())
                     rotation = normalize_rotation(page.get_rotation())
-
-                    page_id = f"physical.page_{page_number}"
-
-                    physical_page = PhysicalPage(
-                        id=page_id,
-                        page_number=page_number,
-                        geometry=make_page_geometry(
-                            crop_box,
-                            rotation,
-                        ),
-                        text_geometry_details=({} if options.deep else None),
+                    assembler = PageAssembler(
+                        page_number,
+                        make_page_geometry(crop, rotation),
+                        document.styles,
                     )
 
                     text_page = page.get_textpage()
-
                     try:
                         for index in range(text_page.count_chars()):
+                            codepoint = raw.FPDFText_GetUnicode(text_page.raw, index)
 
-                            codepoint = raw.FPDFText_GetUnicode(
-                                text_page.raw,
-                                index,
+                            if raw.FPDFText_IsGenerated(text_page.raw, index) == 1:
+                                continue
+
+                            if not (0 < codepoint <= 0x10FFFF) or 0xD800 <= codepoint <= 0xDFFF:
+                                issues.append(ExtractionIssue("invalid_unicode", f"char {index}", page_number=page_number))
+                                continue
+
+                            rect = raw.FS_RECTF()
+                            if raw.FPDFText_GetLooseCharBox(text_page.raw, index, ctypes.byref(rect)):
+                                native = make_bbox(rect.left, rect.bottom, rect.right, rect.top)
+                            else:
+                                native = make_bbox(*text_page.get_charbox(index))
+                            box = pdf_bbox_to_udm(native, crop, rotation)
+
+                            assembler.add_char(
+                                RawChar(
+                                    text=chr(codepoint),
+                                    x0=box.x0, y0=box.y0, x1=box.x1, y1=box.y1,
+                                    style=self._style(text_page, index),
+                                )
                             )
-
-                            if not (0 < codepoint <= 0x10FFFF) or (
-                                0xD800 <= codepoint <= 0xDFFF
-                            ):
-                                issues.append(
-                                    ExtractionIssue(
-                                        code="invalid_unicode",
-                                        message=(
-                                            f"Invalid Unicode at " f"character {index}."
-                                        ),
-                                        page_number=page_number,
-                                    )
-                                )
-                                continue
-
-                            text = chr(codepoint)
-
-                            if (
-                                raw.FPDFText_IsGenerated(
-                                    text_page.raw,
-                                    index,
-                                )
-                                == 1
-                            ):
-                                continue
-
-                            if text in ("\r", "\n"):
-                                continue
-
-                            try:
-                                bbox = pdf_bbox_to_udm(
-                                    make_bbox(*cast(Callable[[int], tuple[float, float, float, float]], text_page.get_charbox)(index)),
-                                    crop_box,
-                                    rotation,
-                                )
-
-                            except Exception as exc:
-                                issues.append(
-                                    ExtractionIssue(
-                                        code="character_geometry_error",
-                                        message=str(exc),
-                                        page_number=page_number,
-                                    )
-                                )
-                                continue
-
-                            style = self._extract_style(
-                                text_page,
-                                index,
-                            )
-
-                            style_id = style_ids.get(style)
-
-                            if style_id is None:
-                                style_id = f"text_style_{len(style_ids) + 1}"
-
-                                style_ids[style] = style_id
-
-                                document.styles.text_styles[style_id] = style
-
-                            fragment_id = f"{page_id}.fragment_{index + 1}"
-
-                            fragment = TextFragment(
-                                id=fragment_id,
-                                text=text,
-                                bbox=bbox,
-                                style_id=style_id,
-                            )
-
-                            physical_page.text_fragments.append(fragment)
-
-                            details = physical_page.text_geometry_details
-
-                            if details is not None:
-                                details[fragment_id] = TextGeometryDetails(
-                                    fragment_id=fragment_id,
-                                    characters=(
-                                        CharacterGeometry(
-                                            text_offset=0,
-                                            bbox=bbox,
-                                        ),
-                                    ),
-                                )
-
                     finally:
                         text_page.close()
 
-                    document.pages.append(physical_page)
+                    for obj in page.get_objects(filter=[raw.FPDF_PAGEOBJ_PATH, raw.FPDF_PAGEOBJ_IMAGE]):
+                        box = pdf_bbox_to_udm(make_bbox(*obj.get_bounds()), crop, rotation)
+
+                        if obj.type == raw.FPDF_PAGEOBJ_IMAGE:
+                            assembler.add_graphic(RawGraphic(box.x0, box.y0, box.x1, box.y1, kind="image"))
+                            continue
+
+                        fill_mode = ctypes.c_int()
+                        stroke = ctypes.c_int()
+                        raw.FPDFPath_GetDrawMode(obj.raw, ctypes.byref(fill_mode), ctypes.byref(stroke))
+
+                        assembler.add_graphic(
+                            RawGraphic(
+                                box.x0, box.y0, box.x1, box.y1,
+                                filled=fill_mode.value != 0,
+                                stroked=bool(stroke.value),
+                            )
+                        )
+
+                    document.pages.append(assembler.build())
 
                 finally:
                     page.close()
-
         finally:
             pdf.close()
 
@@ -225,85 +134,26 @@ class PDFiumAdapter:
         )
 
     @staticmethod
-    def _extract_style(
-        text_page: pdfium.PdfTextPage,
-        index: int,
-    ) -> TextStyle:
-
-        font_size = raw.FPDFText_GetFontSize(
-            text_page.raw,
-            index,
-        )
+    def _style(text_page: pdfium.PdfTextPage, index: int) -> TextStyle:
+        font_size = raw.FPDFText_GetFontSize(text_page.raw, index)
 
         flags = ctypes.c_int()
-
-        buffer_size = raw.FPDFText_GetFontInfo(
-            text_page.raw,
-            index,
-            None,
-            0,
-            ctypes.byref(flags),
-        )
-
         font_name: str | None = None
         italic: bool | None = None
 
-        if buffer_size > 0:
+        size = raw.FPDFText_GetFontInfo(text_page.raw, index, None, 0, ctypes.byref(flags))
+        if size > 0:
+            buffer = ctypes.create_string_buffer(size)
+            if raw.FPDFText_GetFontInfo(text_page.raw, index, buffer, size, ctypes.byref(flags)) > 0:
+                font_name = buffer.value.decode("utf-8", errors="replace")
+                italic = bool(flags.value & 64) or None
 
-            buffer = ctypes.create_string_buffer(buffer_size)
+        weight = raw.FPDFText_GetFontWeight(text_page.raw, index)
+        bold = True if weight >= 600 else None  # else: infer from name
 
-            result = raw.FPDFText_GetFontInfo(
-                text_page.raw,
-                index,
-                buffer,
-                buffer_size,
-                ctypes.byref(flags),
-            )
+        r, g, b, a = (ctypes.c_uint() for _ in range(4))
+        color = None
+        if raw.FPDFText_GetFillColor(text_page.raw, index, ctypes.byref(r), ctypes.byref(g), ctypes.byref(b), ctypes.byref(a)):
+            color = rgb_to_hex(r.value / 255, g.value / 255, b.value / 255)
 
-            if result > 0:
-                font_name = buffer.value.decode(
-                    "utf-8",
-                    errors="replace",
-                )
-
-                italic = bool(flags.value & 64)
-
-        weight = raw.FPDFText_GetFontWeight(
-            text_page.raw,
-            index,
-        )
-
-        bold = weight >= 700 if weight > 0 else None
-
-        red = ctypes.c_uint()
-        green = ctypes.c_uint()
-        blue = ctypes.c_uint()
-        alpha = ctypes.c_uint()
-
-        color_result = raw.FPDFText_GetFillColor(
-            text_page.raw,
-            index,
-            ctypes.byref(red),
-            ctypes.byref(green),
-            ctypes.byref(blue),
-            ctypes.byref(alpha),
-        )
-
-        foreground_color = (
-            Color(
-                red=red.value / 255,
-                green=green.value / 255,
-                blue=blue.value / 255,
-                opacity=alpha.value / 255,
-            )
-            if color_result
-            else None
-        )
-
-        return TextStyle(
-            font_name=font_name,
-            font_size=(float(font_size) if font_size > 0 else None),
-            bold=bold,
-            italic=italic,
-            foreground_color=foreground_color,
-        )
+        return style_from_font(font_name, float(font_size), bold=bold, italic=italic, color=color)

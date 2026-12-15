@@ -2,136 +2,94 @@
 
 ## Project Overview
 
-Smart Data Reconstructor (SDR) is a standalone application
-designed to reconstruct PDF documents into editable,
-structurally accurate and visually recognizable documents.
+Smart Data Reconstructor (SDR) reconstructs the **structure and hierarchy**
+of PDF documents – title, headings and their levels, sections, paragraphs,
+lists, tables (including merged cells and tables spanning pages), page
+headers/footers and reading order – into a domain-independent Unified
+Document Model (UDM).
 
-The application combines deterministic document processing
-with specialized AI models to reconstruct document content,
-layout, formatting, hierarchy and relationships between
-document elements.
+The first target domain is UK *fees and charges* documents, but nothing in
+the pipeline is domain specific: the same code is used for medical letters,
+policies, terms and conditions, etc. Domain-specific extraction (e.g. "which
+fee applies when") is meant to run **on top of** the reconstructed structure.
 
-SDR is domain-independent and does not rely on predefined
-business dictionaries or industry-specific extraction rules.
+Visual fidelity (exact fonts, glyph geometry, styles) is deliberately out of
+scope for the POC; only typography signals that reveal structure are kept.
 
-## Project Objectives
+## Quick start
 
-- Reconstruct the physical, logical and visual structure
-  of PDF documents.
-- Preserve text, typography, colors, tables, images,
-  formatting and document hierarchy.
-- Prioritize natural editability while maintaining
-  visual correspondence with the source document.
-- Support reconstruction of entire documents and
-  selected document regions.
-- Provide independent reconstruction verification.
-- Identify structural discrepancies and uncertain results.
-- Perform document processing and AI inference locally.
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install pdfplumber pdfminer.six pypdfium2 pypdf pikepdf python-docx pytest
+# optional: Java 17+ for PDFBox, LibreOffice for rebuilding the test corpus
 
-## Target Output Formats
+python -m pytest                      # unit + end-to-end tests
+python -m evaluation.compare          # compare all engines -> evaluation/results/report.md
+python -m evaluation.compare --pdf some.pdf --engines pdfplumber   # outline of any PDF
+python -m evaluation.corpus.build     # rebuild DOCX -> PDF test corpus (needs LibreOffice)
+```
 
-- DOCX — editable document reconstruction.
-- XLSX — editable reconstruction of selected tables.
-- JSON — structured representation of the Unified
-  Document Model (UDM).
+PDFBox classes are committed; to recompile:
 
-PPTX support is outside the initial implementation scope.
+```bash
+javac -cp tools/pdfbox/pdfbox-app-3.0.8.jar -d tools/pdfbox \
+    tools/pdfbox/PhysicalDocumentReader.java tools/pdfbox/GraphicsReader.java
+```
 
-## Reconstruction Architecture
+## Architecture
 
-SDR uses a hybrid reconstruction architecture combining:
+```mermaid
+flowchart LR
+    PDF --> E["Physical engine<br/>(6 adapters)"]
+    E --> A["Shared assembly<br/>chars → style runs"]
+    A --> P["Physical UDM<br/>runs + rules + styles"]
+    P --> B["Structure builder<br/>(heuristics)"]
+    PDF -. tagged PDF .-> T["pikepdf<br/>structure tree"]
+    B --> L["Logical UDM<br/>sections, headings, lists, tables"]
+    T --> L
+    L --> O["Outline / JSON / Markdown"]
+```
 
-- Deterministic PDF content and geometry extraction.
-- Specialized AI models for structural reconstruction.
-- Independent verification using Docling.
-- Discrepancy detection and reporting.
-- On-demand Deep Reconstruction of selected elements.
-- Editable document generation.
+| Package | Responsibility |
+| --- | --- |
+| `src/udm` | Unified Document Model: physical layer (text runs, rules, styles), logical layer (paragraphs, headings, lists, tables, page furniture, sections), metadata, JSON serialisation |
+| `src/reconstruction/physical` | One adapter per engine. Adapters only report characters and vector graphics; `assembly.py` turns them into style-homogeneous runs the same way for every engine |
+| `src/reconstruction/logical` | Heuristic structure builder: ruled + borderless tables, lines, page furniture, column-aware reading order, paragraphs, lists, heading detection and levels, section nesting |
+| `evaluation/corpus` | DOCX test-document generator (10 scenarios), DOCX → tagged PDF via LibreOffice, robustness variants |
+| `evaluation` | Ground truth read from DOCX semantics, outline format, structure metrics, engine comparison and report |
 
-The primary reconstruction engine remains independent
-of Docling. Verification results do not automatically
-overwrite primary reconstruction results.
+### Engines
 
-## Unified Document Model (UDM)
+| Engine | Role | Text geometry | Vector graphics | Notes |
+| --- | --- | --- | --- | --- |
+| pdfplumber | physical | chars | yes | MIT, pure Python (pdfminer underneath) |
+| pdfminer.six | physical | chars | yes | MIT |
+| pypdfium2 | physical | loose char boxes | yes | Apache/BSD, PDFium (C++) |
+| PDFBox | physical | chars (direction-adjusted) | yes (`GraphicsReader`) | Apache-2.0, needs Java |
+| pypdf | physical | origin only, width estimated | `re` / `m` / `l` only | BSD |
+| pikepdf | **tagged structure** | none | none | MPL-2.0; reads `/StructTreeRoot` and pagination artifacts |
 
-The UDM is an intermediate, domain-independent document
-representation consisting of two complementary layers.
+### Ground truth
 
-### Physical Layer
+Ground truth is read from the **DOCX semantics**, not from appearance:
+`Title` / `Heading N` styles and `w:outlineLvl` → headings, numbering /
+`List …` styles → list items (with level), `w:tbl` with `gridSpan` and
+`vMerge` → tables, header/footer parts → page furniture. Any DOCX can be
+added: `python -m evaluation.corpus.build --extra path/to/docx_folder`.
 
-Represents the original document content and its
-physical appearance, including:
+### Metrics
 
-- Page dimensions and rotation.
-- Text fragments and bounding boxes.
-- Typography and colors.
-- Graphical elements.
-- Shared style definitions.
-- Document resource references.
-
-### Logical Layer
-
-Represents the reconstructed document structure,
-including:
-
-- Sections and subsections.
-- Titles, headings and paragraphs.
-- Tables and merged cells.
-- Ordered and unordered lists.
-- Headers, footers and page numbers.
-- References, footnotes and hyperlinks.
-- Images, charts and captions.
-- Reading order and document hierarchy.
-
-Logical elements reference physical elements rather
-than duplicating their content.
-
-### Reconstruction Metadata
-
-Stores property-level information about:
-
-- Data provenance.
-- Reconstruction confidence.
-- Verification status.
-- Source references.
-- Known, unknown and non-applicable properties.
-
-The UDM uses hierarchical identifiers, PDF-point
-coordinates and shared style registries.
-
-## Data Privacy and Resource Management
-
-All document processing and AI inference are intended
-to run on a local server.
-
-Source documents, reconstructed models, intermediate
-files and generated outputs are temporary session data
-and must be removed after the session ends.
-
-The initial version supports one active document per
-user and one active reconstruction process on the server.
-
-## AI Model Development
-
-SDR will use independently developed or fine-tuned
-specialized AI models.
-
-Training, validation and testing datasets will consist
-exclusively of internally generated synthetic documents
-with corresponding ground truth.
-
-Model selection, dataset generation and evaluation
-methodology remain subject to further development.
+`text_f1`, `reading_order`, `heading_f1`, `heading_level` (rank-normalised),
+`hierarchy` (correct parent heading), `paragraph_f1`, `list_f1`,
+`list_level`, `table_f1`, `table_cells`, `furniture_f1`. See
+`evaluation/metrics.py` for definitions.
 
 ## Technology Stack
 
-- Python 3.12
-- Python dataclasses with slots
-- Strict static type checking with Pyright
-- Local AI inference
-- Docling as an independent verification engine
-
-Additional technologies will be introduced as required.
+- Python 3.12 (dataclasses with slots, strict Pyright for `src`)
+- pdfplumber, pdfminer.six, pypdfium2, pypdf, pikepdf, Apache PDFBox
+- python-docx + LibreOffice for the test corpus
+- Local processing only
 
 ---
 
@@ -760,3 +718,72 @@ Outstanding limitations:
 - Selective page reconstruction benchmarking.
 
 No final engine selection has been made.
+
+
+## Update — 2026-12-15 (b)
+
+### 33 — Pivot from visual reconstruction to structure and hierarchy
+
+Status: IMPLEMENTED AND VERIFIED (synthetic corpus)
+
+The benchmark had drifted towards visual fidelity (fonts, glyph geometry,
+styles). The POC goal is structure and hierarchy, so the project was
+refocused.
+
+Removed:
+
+- `benchmark/` (ReportLab generator, font registry, glyph/char reference
+  data, evaluation framework) and `evaluation_correctness_audit.txt`.
+  Everything remains available in git history.
+- From the UDM: character/glyph geometry, Deep Reconstruction, colour
+  objects, border/cell/table/page-layout styles, table row/column objects,
+  TOC and reference objects. Schema version 2.0.
+
+Added:
+
+- Shared physical assembly (chars → runs, split at large gaps and at
+  vertical rules) so every engine is processed identically.
+- PDFBox: vector graphics (`GraphicsReader`), colour operators,
+  direction-adjusted coordinates and crop-box handling.
+- pypdfium2: path/image objects, loose (typographic) character boxes.
+- pypdf: estimated run geometry, `re`/`m`/`l` rules.
+- pikepdf: tagged-PDF structure tree reader (headings, lists, tables with
+  spans, pagination artifacts) – a "declared structure" baseline.
+- Heuristic structure builder (`src/reconstruction/logical`).
+- DOCX corpus (10 scenarios incl. UK fees leaflet and medical discharge
+  summary), ground truth from DOCX semantics, 4 robustness variants per
+  document (`rot90`, `offset`, `untagged`, `notounicode`).
+- Structure metrics, comparison CLI and report.
+- Tests rewritten: 21 tests (UDM, builder, metrics, end-to-end).
+
+Results (synthetic corpus, 10 documents):
+
+| Engine | Original | rot90 | offset | untagged | notounicode |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| pdfplumber | 1.00 | 1.00 | 1.00 | 1.00 | 0.06 |
+| pdfminer | 1.00 | 1.00 | 1.00 | 1.00 | 0.06 |
+| pypdfium2 | 1.00 | 1.00 | 1.00 | 1.00 | 0.00 |
+| PDFBox | 1.00 | 1.00 | 1.00 | 1.00 | 0.02 |
+| pypdf | 0.96 | 0.96 | 0.96 | 0.96 | 0.03 |
+| pikepdf (tags) | 1.00 | 1.00 | 1.00 | 0.00 | 0.00 |
+
+Findings:
+
+- All initial differences between pdfplumber, pdfminer, pypdfium2 and
+  PDFBox were adapter bugs (ligature boxes, colour operators, rotation,
+  crop box), not engine limitations. Adapter quality matters more than
+  the engine.
+- pypdf lacks glyph widths: adjacent table cells and footers merge.
+- pikepdf is only as good as the tags; LibreOffice flattens nested lists.
+- No engine can read text without `/ToUnicode` maps → OCR fallback needed.
+- The builder was tuned on this corpus and the corpus is clean
+  (LibreOffice output). Scores of 1.00 do not transfer to real-world PDFs.
+
+Limitations / next steps:
+
+- Evaluate on real UK fees PDFs (bank publications) with hand-checked
+  ground truth; add held-out synthetic scenarios not used for tuning.
+- Footnotes, figures/captions of images, TOC, multi-level auto-numbered
+  headings, table header detection for borderless tables.
+- OCR fallback for pages without usable text.
+- Pyright strict verification of the new code (not run in this session).

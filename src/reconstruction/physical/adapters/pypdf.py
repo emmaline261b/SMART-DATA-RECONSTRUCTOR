@@ -1,30 +1,42 @@
 from importlib.metadata import version
+from math import hypot
 from pathlib import Path
-from typing import cast, Literal
-from math import hypot, atan2, degrees
+from typing import Any, cast
 
 from pypdf import PdfReader
 from pypdf.generic import DictionaryObject
 
-from src.udm.physical import (
-    PhysicalDocument,
-    PhysicalPage,
-    TextFragment,
-)
-from src.udm.styles import TextStyle
+from src.udm.physical import PhysicalDocument
 
+from ..assembly import PageAssembler, RawChar, RawGraphic, style_from_font
 from ..base import (
-    EngineName,
     EngineCapabilities,
+    EngineName,
     ExtractionIssue,
     ReconstructionOptions,
     ReconstructionResult,
+    select_pages,
 )
-from ..geometry import (
-    make_bbox,
-    make_page_geometry,
-    normalize_rotation,
-)
+from ..geometry import make_bbox, make_page_geometry, normalize_rotation, pdf_point_to_udm
+
+type Matrix = tuple[float, float, float, float, float, float]
+
+# pypdf does not expose glyph widths through its text visitor, so the
+# width of a text chunk is estimated from an average glyph advance.
+_AVERAGE_ADVANCE = 0.5
+
+
+def _multiply(left: list[float] | Matrix, right: list[float] | Matrix) -> Matrix:
+    a, b, c, d, e, f = left
+    g, h, i, j, k, l = right
+    return (
+        a * g + b * i,
+        a * h + b * j,
+        c * g + d * i,
+        c * h + d * j,
+        e * g + f * i + k,
+        e * h + f * j + l,
+    )
 
 
 class PyPDFAdapter:
@@ -39,24 +51,15 @@ class PyPDFAdapter:
 
     @property
     def capabilities(self) -> EngineCapabilities:
-
         return EngineCapabilities(
             text="supported",
-            page_geometry="supported",
-            text_geometry="partial",
-            character_geometry="unsupported",
-            glyph_geometry="unsupported",
-            font_name="partial",
-            font_size="partial",
+            text_geometry="partial",  # origin only, width estimated
+            font_size="supported",
             font_weight="partial",
             font_style="partial",
-            character_spacing="unsupported",
-            word_spacing="unsupported",
-            foreground_color="unsupported",
-            background_color="unsupported",
-            opacity="unsupported",
-            lines="unsupported",
-            rectangles="unsupported",
+            text_color="unsupported",
+            vector_graphics="partial",  # 're' and 'm'/'l' operators only
+            tagged_structure="unsupported",
             selective_pages="supported",
         )
 
@@ -68,148 +71,106 @@ class PyPDFAdapter:
     ) -> ReconstructionResult:
 
         options = options or ReconstructionOptions()
-
-        path = path.resolve(strict=True)
-
         document = PhysicalDocument()
-
         issues: list[ExtractionIssue] = []
 
-        style_ids: dict[TextStyle, str] = {}
+        reader = PdfReader(str(path.resolve(strict=True)))
 
-        with path.open("rb") as source:
+        for page_number in select_pages(len(reader.pages), options):
+            page = reader.pages[page_number - 1]
+            rotation = normalize_rotation(page.rotation)
+            crop = make_bbox(
+                float(page.cropbox.left),
+                float(page.cropbox.bottom),
+                float(page.cropbox.right),
+                float(page.cropbox.top),
+            )
+            assembler = PageAssembler(page_number, make_page_geometry(crop, rotation), document.styles)
 
-            reader = PdfReader(source)
+            def to_page(x: float, y: float) -> tuple[float, float]:
+                point = pdf_point_to_udm(x, y, crop, rotation)
+                return point.x, point.y
 
-            page_count = len(reader.pages)
+            def visitor_text(
+                text: str,
+                cm: list[float],
+                tm: list[float],
+                font_dict: DictionaryObject | None,
+                font_size: float,
+            ) -> None:
+                if not text.strip():
+                    return
 
-            page_numbers = (
-                tuple(range(1, page_count + 1))
-                if options.page_numbers is None
-                else options.page_numbers
+                matrix = _multiply(tm, cm)
+                size = abs(font_size) * hypot(matrix[2], matrix[3])
+                if size <= 0:
+                    return
+
+                font_name = None
+                if font_dict is not None:
+                    base_font = cast(object, font_dict.get("/BaseFont"))
+                    if isinstance(base_font, str):
+                        font_name = base_font.removeprefix("/")
+
+                style = style_from_font(font_name, size)
+
+                for line_index, line in enumerate(text.split("\n")):
+                    if not line.strip():
+                        continue
+                    x, baseline = to_page(matrix[4], matrix[5])
+                    baseline += line_index * size * 1.2
+                    assembler.add_char(
+                        RawChar(
+                            text=line,
+                            x0=x,
+                            y0=baseline - size * 0.8,
+                            x1=x + len(line) * size * _AVERAGE_ADVANCE,
+                            y1=baseline + size * 0.2,
+                            style=style,
+                        )
+                    )
+
+            current: list[float] = []
+
+            def visitor_operand_before(operator: Any, operands: Any, cm: list[float], tm: list[float]) -> None:
+                nonlocal current
+                op = operator.decode() if isinstance(operator, bytes) else str(operator)
+
+                try:
+                    values = [float(v) for v in operands]
+                except (TypeError, ValueError):
+                    return
+
+                if op == "re" and len(values) == 4:
+                    x, y, w, h = values
+                    corners = [to_page(*_multiply([1, 0, 0, 1, px, py], cm)[4:]) for px, py in ((x, y), (x + w, y + h))]
+                    (ax, ay), (bx, by) = corners
+                    assembler.add_graphic(RawGraphic(ax, ay, bx, by))
+
+                elif op == "m" and len(values) == 2:
+                    current = values
+
+                elif op == "l" and len(values) == 2 and current:
+                    start = to_page(*_multiply([1, 0, 0, 1, current[0], current[1]], cm)[4:])
+                    end = to_page(*_multiply([1, 0, 0, 1, values[0], values[1]], cm)[4:])
+                    assembler.add_graphic(RawGraphic(start[0], start[1], end[0], end[1], kind="line"))
+                    current = values
+
+            page.extract_text(
+                extraction_mode="plain",
+                visitor_text=visitor_text,
+                visitor_operand_before=visitor_operand_before,
             )
 
-            if any(
-                type(number) is not int or number < 1 or number > page_count
-                for number in page_numbers
-            ):
-                raise ValueError("Invalid page selection.")
+            document.pages.append(assembler.build())
 
-            for page_number in sorted(set(page_numbers)):
-
-                page = reader.pages[page_number - 1]
-
-                rotation: Literal[0, 90, 180, 270] = normalize_rotation(page.rotation)
-
-                user_unit = float(page.user_unit)
-
-                crop_box = make_bbox(
-                    float(page.cropbox.left),
-                    float(page.cropbox.bottom),
-                    float(page.cropbox.right),
-                    float(page.cropbox.top),
-                )
-
-                scaled_crop_box = make_bbox(
-                    crop_box.x0 * user_unit,
-                    crop_box.y0 * user_unit,
-                    crop_box.x1 * user_unit,
-                    crop_box.y1 * user_unit,
-                )
-
-                page_id = f"physical.page_{page_number}"
-
-                physical_page = PhysicalPage(
-                    id=page_id,
-                    page_number=page_number,
-                    geometry=make_page_geometry(
-                        scaled_crop_box,
-                        rotation,
-                    ),
-                )
-
-                fragment_index = 0
-
-                def visitor_text(
-                    text: str,
-                    cm: list[float],
-                    tm: list[float],
-                    font_dict: DictionaryObject | None,
-                    font_size: float,
-                ) -> None:
-
-                    nonlocal fragment_index
-
-                    if not text:
-                        return
-
-                    fragment_index += 1
-
-                    fragment_id = f"{page_id}.fragment_{fragment_index}"
-
-                    matrix = self._multiply_matrices(
-                        tm,
-                        cm,
-                    )
-
-                    effective_font_size = (
-                        abs(font_size) * hypot(matrix[2], matrix[3]) * user_unit
-                    )
-
-                    style = self._text_style(
-                        font_dict,
-                        effective_font_size,
-                    )
-
-                    style_id = style_ids.get(style)
-
-                    if style_id is None:
-
-                        style_id = f"text_style_{len(style_ids) + 1}"
-
-                        style_ids[style] = style_id
-
-                        document.styles.text_styles[style_id] = style
-
-                    text_rotation = (
-                        rotation
-                        - degrees(
-                            atan2(
-                                matrix[1],
-                                matrix[0],
-                            )
-                        )
-                    ) % 360
-
-                    physical_page.text_fragments.append(
-                        TextFragment(
-                            id=fragment_id,
-                            text=text,
-                            bbox=None,
-                            style_id=style_id,
-                            rotation=text_rotation,
-                        )
-                    )
-
-                    issues.append(
-                        ExtractionIssue(
-                            code="text_bbox_unavailable",
-                            message=(
-                                "Text bounding box is not available "
-                                "from the current extraction method."
-                            ),
-                            page_number=page_number,
-                            element_id=fragment_id,
-                            property_name="bbox",
-                        )
-                    )
-
-                page.extract_text(
-                    extraction_mode="plain",
-                    visitor_text=visitor_text,
-                )
-
-                document.pages.append(physical_page)
+        issues.append(
+            ExtractionIssue(
+                "estimated_text_width",
+                "pypdf exposes only the text origin; run widths are estimated.",
+                severity="info",
+            )
+        )
 
         return ReconstructionResult(
             engine=self.name,
@@ -217,84 +178,4 @@ class PyPDFAdapter:
             document=document,
             capabilities=self.capabilities,
             issues=issues,
-        )
-
-    @staticmethod
-    def _multiply_matrices(
-        left: list[float],
-        right: list[float],
-    ) -> tuple[
-        float,
-        float,
-        float,
-        float,
-        float,
-        float,
-    ]:
-
-        a, b, c, d, e, f = left
-
-        g, h, i, j, k, l = right
-
-        return (
-            a * g + b * i,
-            a * h + b * j,
-            c * g + d * i,
-            c * h + d * j,
-            e * g + f * i + k,
-            e * h + f * j + l,
-        )
-
-    @staticmethod
-    def _text_style(
-        font_dict: DictionaryObject | None,
-        font_size: float,
-    ) -> TextStyle:
-
-        font_name: str | None = None
-
-        if font_dict is not None:
-
-            raw_name = cast(
-                object,
-                font_dict.get("/BaseFont"),
-            )
-
-            if isinstance(raw_name, str):
-
-                font_name = raw_name.removeprefix("/")
-
-        normalized_name = font_name.lower() if font_name is not None else ""
-
-        bold = (
-            True
-            if any(
-                marker in normalized_name
-                for marker in (
-                    "bold",
-                    "black",
-                    "heavy",
-                    "demi",
-                )
-            )
-            else None
-        )
-
-        italic = (
-            True
-            if any(
-                marker in normalized_name
-                for marker in (
-                    "italic",
-                    "oblique",
-                )
-            )
-            else None
-        )
-
-        return TextStyle(
-            font_name=font_name,
-            font_size=(font_size if font_size > 0 else None),
-            bold=bold,
-            italic=italic,
         )

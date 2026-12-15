@@ -1,114 +1,41 @@
+"""Logical layer: document structure and hierarchy.
+
+Logical elements never copy text. They point at physical text fragments
+through ``source_references`` (fragment ids). Use ``src.udm.text`` to
+resolve the text of an element.
+"""
+
 from dataclasses import dataclass, field
 from typing import Literal
 
-from .styles import LogicalStyleRegistry
+# ============================================================
+# TEXT BLOCKS
+# ============================================================
 
-# ============================================================
-# LOGICAL TEXT
-# ============================================================
+type ParagraphKind = Literal["title", "heading", "paragraph", "caption"]
 
 
 @dataclass(slots=True)
 class Paragraph:
     id: str
 
-    kind: Literal[
-        "title",
-        "heading",
-        "paragraph",
-        "caption",
-    ]
+    kind: ParagraphKind
 
     source_references: list[str] = field(default_factory=list[str])
 
-    style_id: str | None = None
-    heading_level: int | None = None
+    heading_level: int | None = None  # 1..n for headings, 0 for the title
+
+    page_number: int | None = None
 
 
 # ============================================================
-# LOGICAL TABLES
-# ============================================================
-
-
-@dataclass(slots=True)
-class TableRow:
-    id: str
-    index: int
-
-    height: float | None = None
-
-    source_references: list[str] = field(default_factory=list[str])
-
-
-@dataclass(slots=True)
-class TableColumn:
-    id: str
-    index: int
-
-    width: float | None = None
-
-    source_references: list[str] = field(default_factory=list[str])
-
-
-@dataclass(slots=True)
-class TableCell:
-    id: str
-
-    row_index: int
-    column_index: int
-
-    row_span: int = 1
-    column_span: int = 1
-
-    source_references: list[str] = field(default_factory=list[str])
-
-    content_ids: list[str] = field(default_factory=list[str])
-
-    header_references: list[str] = field(default_factory=list[str])
-
-    style_id: str | None = None
-
-
-@dataclass(slots=True)
-class Table:
-    id: str
-
-    rows: list[TableRow] = field(default_factory=list[TableRow])
-
-    columns: list[TableColumn] = field(default_factory=list[TableColumn])
-
-    cells: list[TableCell] = field(default_factory=list[TableCell])
-
-    header_rows: list[int] = field(default_factory=list[int])
-
-    header_columns: list[int] = field(default_factory=list[int])
-
-    source_references: list[str] = field(default_factory=list[str])
-
-    repeated_header_references: list[str] = field(default_factory=list[str])
-
-    caption_id: str | None = None
-    style_id: str | None = None
-
-    @property
-    def row_count(self) -> int:
-        return len(self.rows)
-
-    @property
-    def column_count(self) -> int:
-        return len(self.columns)
-
-
-# ============================================================
-# LOGICAL LISTS
+# LISTS
 # ============================================================
 
 
 @dataclass(slots=True)
 class ListItem:
     id: str
-
-    content_ids: list[str] = field(default_factory=list[str])
 
     source_references: list[str] = field(default_factory=list[str])
 
@@ -126,31 +53,53 @@ class DocumentList:
 
 
 # ============================================================
-# LOGICAL GRAPHICS
+# TABLES
 # ============================================================
 
 
 @dataclass(slots=True)
-class LogicalGraphic:
+class TableCell:
     id: str
 
-    kind: Literal[
-        "image",
-        "logo",
-        "chart",
-        "line",
-        "shape",
-        "decorative",
-        "unknown",
-    ]
+    row_index: int
+    column_index: int
+
+    row_span: int = 1
+    column_span: int = 1
 
     source_references: list[str] = field(default_factory=list[str])
 
+
+@dataclass(slots=True)
+class Table:
+    id: str
+
+    row_count: int = 0
+    column_count: int = 0
+
+    cells: list[TableCell] = field(default_factory=list[TableCell])
+
+    header_rows: list[int] = field(default_factory=list[int])
+
+    page_numbers: list[int] = field(default_factory=list[int])
+
     caption_id: str | None = None
+
+    def cell_at(self, row: int, column: int) -> TableCell | None:
+        """Return the cell covering (row, column), honouring spans."""
+
+        for cell in self.cells:
+            if (
+                cell.row_index <= row < cell.row_index + cell.row_span
+                and cell.column_index <= column < cell.column_index + cell.column_span
+            ):
+                return cell
+
+        return None
 
 
 # ============================================================
-# PAGE HEADERS AND FOOTERS
+# PAGE FURNITURE AND NOTES
 # ============================================================
 
 
@@ -158,119 +107,67 @@ class LogicalGraphic:
 class PageDecoration:
     id: str
 
-    kind: Literal[
-        "page_header",
-        "page_footer",
-        "page_number",
-    ]
-
-    content_ids: list[str] = field(default_factory=list[str])
-
-    source_page_ids: list[str] = field(default_factory=list[str])
-
-
-# ============================================================
-# REFERENCES AND NOTES
-# ============================================================
-
-
-@dataclass(slots=True)
-class DocumentReference:
-    id: str
-
-    kind: Literal[
-        "footnote",
-        "endnote",
-        "cross_reference",
-        "hyperlink",
-    ]
+    kind: Literal["page_header", "page_footer", "page_number"]
 
     source_references: list[str] = field(default_factory=list[str])
 
-    content_ids: list[str] = field(default_factory=list[str])
-
-    target_id: str | None = None
-    target_url: str | None = None
-
-
-# ============================================================
-# TABLE OF CONTENTS
-# ============================================================
+    page_number: int | None = None
 
 
 @dataclass(slots=True)
-class TableOfContentsEntry:
+class Note:
     id: str
 
-    level: int
+    kind: Literal["footnote", "endnote"]
 
-    title_references: list[str] = field(default_factory=list[str])
+    source_references: list[str] = field(default_factory=list[str])
 
-    page_label_references: list[str] = field(default_factory=list[str])
-
-    target_id: str | None = None
-    target_page_id: str | None = None
-
-
-@dataclass(slots=True)
-class TableOfContents:
-    id: str
-
-    entries: list[TableOfContentsEntry] = field(default_factory=list[TableOfContentsEntry])
-
-    heading_id: str | None = None
+    marker: str | None = None
 
 
 # ============================================================
-# DOCUMENT STRUCTURE
+# HIERARCHY
 # ============================================================
 
 
 @dataclass(slots=True)
 class Section:
+    """A heading together with everything that belongs to it.
+
+    ``content_ids`` may contain nested sections, which is how the
+    document hierarchy is represented.
+    """
+
     id: str
+
+    level: int
 
     heading_id: str | None = None
 
     content_ids: list[str] = field(default_factory=list[str])
 
-    layout_id: str | None = None
-
-
-@dataclass(frozen=True, slots=True)
-class LayoutBreak:
-    id: str
-
-    kind: Literal[
-        "page_break",
-        "section_break",
-        "column_break",
-    ]
-
-
-# ============================================================
-# LOGICAL DOCUMENT
-# ============================================================
 
 type LogicalElement = (
-    Paragraph
-    | Table
-    | DocumentList
-    | LogicalGraphic
-    | PageDecoration
-    | DocumentReference
-    | TableOfContents
-    | Section
-    | LayoutBreak
+    Paragraph | DocumentList | Table | PageDecoration | Note | Section
 )
 
 
 @dataclass(slots=True)
 class LogicalDocument:
-    elements: dict[str, LogicalElement] = field(default_factory=dict[str, LogicalElement])
+    elements: dict[str, LogicalElement] = field(
+        default_factory=dict[str, LogicalElement]
+    )
 
+    # Top-level content in reading order (usually sections).
     content_ids: list[str] = field(default_factory=list[str])
 
     page_decoration_ids: list[str] = field(default_factory=list[str])
 
-    styles: LogicalStyleRegistry = field(default_factory=LogicalStyleRegistry)
+    note_ids: list[str] = field(default_factory=list[str])
+
+    def add(self, element: LogicalElement) -> str:
+        if element.id in self.elements:
+            raise ValueError(f"Duplicate logical element id: {element.id}")
+
+        self.elements[element.id] = element
+        return element.id

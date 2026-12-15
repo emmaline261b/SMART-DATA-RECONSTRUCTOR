@@ -2,13 +2,9 @@ from dataclasses import dataclass, field
 from typing import Literal
 
 from .geometry import BoundingBox
-from .physical import PhysicalDocument
 from .logical import LogicalDocument
 from .metadata import ReconstructionMetadata
-
-# ============================================================
-# RECONSTRUCTION SCOPE
-# ============================================================
+from .physical import PhysicalDocument
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,28 +19,17 @@ class PageRegion:
 class ReconstructionScope:
     """Requested output scope of document reconstruction."""
 
-    kind: Literal[
-        "document",
-        "pages",
-        "regions",
-        "elements",
-    ] = "document"
+    kind: Literal["document", "pages", "regions"] = "document"
 
     page_numbers: tuple[int, ...] = ()
     regions: tuple[PageRegion, ...] = ()
-    element_ids: tuple[str, ...] = ()
-
-
-# ============================================================
-# UNIFIED DOCUMENT MODEL
-# ============================================================
 
 
 @dataclass(slots=True)
 class UnifiedDocument:
     """Unified representation of a reconstructed document."""
 
-    schema_version: Literal["1.1"] = "1.1"
+    schema_version: Literal["2.0"] = "2.0"
 
     physical: PhysicalDocument = field(default_factory=PhysicalDocument)
 

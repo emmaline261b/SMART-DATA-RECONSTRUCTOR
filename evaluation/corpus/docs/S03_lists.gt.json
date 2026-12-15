@@ -1,0 +1,314 @@
+{
+ "source": "S03_lists",
+ "blocks": [
+  {
+   "kind": "title",
+   "text": "Lists and Enumerations",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Simple bullet list",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "The following items are not ordered:",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Current accounts",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Savings accounts",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Credit cards",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Personal loans",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "Page headers and footers repeat on every page and must not be confused with body text. Short sentences and long sentences are mixed so that paragraphs have varied lengths.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Numbered steps",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Open the application and sign in with your credentials.",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Select the document you would like to reconstruct from the list of recent files. This step can take a few seconds when the document is large.",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Review the detected headings and correct any mistakes.",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Export the structured result.",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Nested list",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "Every logical element keeps references to the physical fragments it was built from.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Physical layer",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Text fragments",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Vector graphics",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Lines",
+   "level": 2,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Rectangles",
+   "level": 2,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Logical layer",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Headings and sections",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Tables",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Merged cells",
+   "level": 2,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Metadata",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Mixed numbered and bulleted",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Prepare the source documents",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Collect DOCX files",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Convert to PDF",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Run every engine",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Record timings",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Compare with the ground truth",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "Numbers such as 12.5, 2027 and 3.4% appear in the text to test tokenisation. Page headers and footers repeat on every page and must not be confused with body text. Structure is inferred from typography, spacing and the vector graphics drawn on the page. Page headers and footers repeat on every page and must not be confused with body text.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  }
+ ],
+ "furniture": [
+  {
+   "kind": "page_header",
+   "text": "S03 lists",
+   "page": null
+  },
+  {
+   "kind": "page_footer",
+   "text": "#",
+   "page": null
+  }
+ ]
+}

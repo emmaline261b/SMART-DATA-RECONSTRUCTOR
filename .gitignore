@@ -27,8 +27,12 @@ logs/
 *.log
 
 # Benchmark font binaries
-benchmark/generator/fonts/**/*.ttf
-benchmark/generator/fonts/**/*.otf
-benchmark/generator/fonts/**/*.ttc
+# Evaluation output (regenerate with python -m evaluation.compare)
+evaluation/results/generator/fonts/**/*.ttf
+# Evaluation output (regenerate with python -m evaluation.compare)
+evaluation/results/generator/fonts/**/*.otf
+# Evaluation output (regenerate with python -m evaluation.compare)
+evaluation/results/generator/fonts/**/*.ttc
 
-benchmark/
+# Evaluation output (regenerate with python -m evaluation.compare)
+evaluation/results/

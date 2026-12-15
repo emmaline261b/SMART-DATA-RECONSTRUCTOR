@@ -1,0 +1,441 @@
+{
+ "source": "S09_medical",
+ "blocks": [
+  {
+   "kind": "title",
+   "text": "Discharge Summary",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "table",
+   "text": "",
+   "level": null,
+   "cells": [
+    {
+     "row": 0,
+     "column": 0,
+     "text": "Patient name",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 1,
+     "text": "Jane SAMPLE",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 0,
+     "text": "Date of birth",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 1,
+     "text": "01/02/1960",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 0,
+     "text": "Hospital number",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 1,
+     "text": "H1234567",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 0,
+     "text": "Admission date",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 1,
+     "text": "03/11/2027",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 0,
+     "text": "Discharge date",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 1,
+     "text": "08/11/2027",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 0,
+     "text": "Consultant",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 1,
+     "text": "Dr A. Example",
+     "row_span": 1,
+     "column_span": 1
+    }
+   ],
+   "rows": 6,
+   "columns": 2,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Presenting complaint",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "The general practitioner is asked to review the medication in two weeks. Discharge was agreed after a multidisciplinary review on the morning of the fifth day. Blood tests showed a mildly raised inflammatory marker which improved with treatment.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Diagnosis",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Community acquired pneumonia (primary)",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Type 2 diabetes mellitus (known)",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Hypertension (known)",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Clinical course",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "The patient was admitted via the emergency department with a two day history of symptoms. The general practitioner is asked to review the medication in two weeks. The patient and family were given written information and understood the plan.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "Observations on arrival were stable and the patient remained alert throughout. The general practitioner is asked to review the medication in two weeks. The patient was admitted via the emergency department with a two day history of symptoms. No adverse reactions to medication were recorded during this admission. Blood tests showed a mildly raised inflammatory marker which improved with treatment.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Investigations",
+   "level": 2,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "No adverse reactions to medication were recorded during this admission. Blood tests showed a mildly raised inflammatory marker which improved with treatment. Blood tests showed a mildly raised inflammatory marker which improved with treatment.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Medications on discharge",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "table",
+   "text": "",
+   "level": null,
+   "cells": [
+    {
+     "row": 0,
+     "column": 0,
+     "text": "Medication",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 1,
+     "text": "Dose",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 2,
+     "text": "Frequency",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 3,
+     "text": "Comments",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 0,
+     "text": "Amoxicillin",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 1,
+     "text": "500 mg",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 2,
+     "text": "Three times daily",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 3,
+     "text": "Complete 5 day course",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 0,
+     "text": "Metformin",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 1,
+     "text": "1 g",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 2,
+     "text": "Twice daily",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 3,
+     "text": "Unchanged",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 0,
+     "text": "Ramipril",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 1,
+     "text": "5 mg",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 2,
+     "text": "Once daily",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 3,
+     "text": "Unchanged",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 0,
+     "text": "Paracetamol",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 1,
+     "text": "1 g",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 2,
+     "text": "Up to four times daily",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 3,
+     "text": "As required",
+     "row_span": 1,
+     "column_span": 1
+    }
+   ],
+   "rows": 5,
+   "columns": 4,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Follow-up actions for GP",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Review blood glucose control within two weeks.",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Repeat chest X-ray in six weeks to confirm resolution.",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "Consider pneumococcal vaccination if not already given.",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Information given to the patient",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "The patient was admitted via the emergency department with a two day history of symptoms. Observations on arrival were stable and the patient remained alert throughout.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "Dr B. Registrar, Specialty Registrar in Medicine",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  }
+ ],
+ "furniture": [
+  {
+   "kind": "page_header",
+   "text": "St Elsewhere NHS Foundation Trust – Department of Medicine",
+   "page": null
+  },
+  {
+   "kind": "page_footer",
+   "text": "Patient: J. SAMPLE NHS No: 000 000 0000 Page # of #",
+   "page": null
+  }
+ ]
+}

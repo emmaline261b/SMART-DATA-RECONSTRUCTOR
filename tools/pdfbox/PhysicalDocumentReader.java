@@ -7,6 +7,7 @@ import java.util.Set;
 import java.util.TreeSet;
 
 import org.apache.pdfbox.Loader;
+import org.apache.pdfbox.contentstream.operator.color.*;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
@@ -27,6 +28,21 @@ public class PhysicalDocumentReader extends PDFTextStripper {
 
         setSortByPosition(false);
         setSuppressDuplicateOverlappingText(false);
+
+        // PDFTextStripper ignores colour operators by default, so every
+        // glyph would report the initial (black) colour. Register them.
+        addOperator(new SetStrokingColorSpace(this));
+        addOperator(new SetNonStrokingColorSpace(this));
+        addOperator(new SetStrokingDeviceCMYKColor(this));
+        addOperator(new SetNonStrokingDeviceCMYKColor(this));
+        addOperator(new SetNonStrokingDeviceRGBColor(this));
+        addOperator(new SetStrokingDeviceRGBColor(this));
+        addOperator(new SetNonStrokingDeviceGrayColor(this));
+        addOperator(new SetStrokingDeviceGrayColor(this));
+        addOperator(new SetStrokingColor(this));
+        addOperator(new SetStrokingColorN(this));
+        addOperator(new SetNonStrokingColor(this));
+        addOperator(new SetNonStrokingColorN(this));
     }
 
     private static String encode(String value) {
@@ -163,7 +179,8 @@ public class PhysicalDocumentReader extends PDFTextStripper {
             Locale.ROOT,
             "TEXT\t%d\t%s\t%.8f\t%.8f\t%.8f\t%.8f"
                 + "\t%.8f\t%.8f\t%s\t%s\t%s"
-                + "\t%d\t%.8f\t%.8f\t%.8f%n",
+                + "\t%d\t%.8f\t%.8f\t%.8f"
+            + "\t%.8f\t%.8f\t%.8f\t%.8f%n",
 
             characterIndex,
             encode(text),
@@ -185,7 +202,14 @@ public class PhysicalDocumentReader extends PDFTextStripper {
             opacity,
 
             characterSpacing,
-            wordSpacing
+            wordSpacing,
+
+            // direction-adjusted geometry = upright reading coordinates
+            // on the displayed (rotated) page
+            (double) position.getXDirAdj(),
+            (double) position.getYDirAdj(),
+            (double) position.getWidthDirAdj(),
+            (double) position.getHeightDir()
         );
     }
 
@@ -216,13 +240,17 @@ public class PhysicalDocumentReader extends PDFTextStripper {
 
         System.out.printf(
             Locale.ROOT,
-            "PAGE\t%d\t%.8f\t%.8f\t%d\t%.8f%n",
+            "PAGE\t%d\t%.8f\t%.8f\t%d\t%.8f\t%.8f\t%.8f\t%.8f\t%.8f%n",
 
             pageNumber,
             width,
             height,
             rotation,
-            page.getUserUnit()
+            page.getUserUnit(),
+            cropBox.getLowerLeftX(),
+            cropBox.getLowerLeftY(),
+            cropBox.getUpperRightX(),
+            cropBox.getUpperRightY()
         );
 
         characterIndex = 0;
@@ -231,6 +259,8 @@ public class PhysicalDocumentReader extends PDFTextStripper {
         setEndPage(pageNumber);
 
         getText(document);
+
+        new GraphicsReader(page).run();
 
         System.out.println("END_PAGE");
     }

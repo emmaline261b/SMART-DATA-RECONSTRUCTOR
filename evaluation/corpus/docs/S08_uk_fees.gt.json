@@ -1,0 +1,622 @@
+{
+ "source": "S08_uk_fees",
+ "blocks": [
+  {
+   "kind": "title",
+   "text": "Personal Current Account – Fees and charges",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "This leaflet explains the fees and charges for our personal current accounts. Please read it together with our account terms and conditions.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "1. Everyday banking",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "table",
+   "text": "",
+   "level": null,
+   "cells": [
+    {
+     "row": 0,
+     "column": 0,
+     "text": "Service",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 1,
+     "text": "How much it costs",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 2,
+     "text": "When we charge",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 0,
+     "text": "Monthly account fee – Standard",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 1,
+     "text": "Free",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 2,
+     "text": "Not applicable",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 0,
+     "text": "Monthly account fee – Premier",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 1,
+     "text": "£12.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 2,
+     "text": "On the 1st of each month",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 0,
+     "text": "Replacement debit card",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 1,
+     "text": "Free",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 2,
+     "text": "Not applicable",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 0,
+     "text": "Urgent replacement card (next day)*",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 1,
+     "text": "£10.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 2,
+     "text": "When you request it",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 0,
+     "text": "Copy statement (per statement)",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 1,
+     "text": "£5.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 2,
+     "text": "When you request it",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 6,
+     "column": 0,
+     "text": "Banker's draft",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 6,
+     "column": 1,
+     "text": "£15.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 6,
+     "column": 2,
+     "text": "When you request it",
+     "row_span": 1,
+     "column_span": 1
+    }
+   ],
+   "rows": 7,
+   "columns": 3,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "* Available to UK addresses only. Delivery times may vary.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "2. Overdrafts",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "Payments made in a foreign currency are converted using the network exchange rate. You can avoid most charges by managing your account through online banking.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Arranged overdraft",
+   "level": 2,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "table",
+   "text": "",
+   "level": null,
+   "cells": [
+    {
+     "row": 0,
+     "column": 0,
+     "text": "Overdraft limit",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 1,
+     "text": "Interest rate (EAR)",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 2,
+     "text": "Representative APR",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 0,
+     "text": "Up to £500",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 1,
+     "text": "0% (interest free)",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 2,
+     "text": "0%",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 0,
+     "text": "£501 to £5,000",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 1,
+     "text": "39.9% variable",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 2,
+     "text": "39.9% variable",
+     "row_span": 1,
+     "column_span": 1
+    }
+   ],
+   "rows": 3,
+   "columns": 3,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Unarranged overdraft",
+   "level": 2,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "Arranged overdraft interest is calculated daily and charged monthly in arrears. We may change our fees and charges, and we will tell you at least two months in advance.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "Things you should know:",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "We do not charge for unarranged overdrafts.",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "We will tell you before we take any interest from your account.",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "list_item",
+   "text": "You can ask us to remove your overdraft at any time.",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "3. International payments",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "table",
+   "text": "",
+   "level": null,
+   "cells": [
+    {
+     "row": 0,
+     "column": 0,
+     "text": "Sending money abroad",
+     "row_span": 1,
+     "column_span": 3
+    },
+    {
+     "row": 1,
+     "column": 0,
+     "text": "Payment type",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 1,
+     "text": "Online",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 2,
+     "text": "In branch",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 0,
+     "text": "SEPA payment in euro",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 1,
+     "text": "Free",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 2,
+     "text": "£9.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 0,
+     "text": "Worldwide payment (SWIFT)",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 1,
+     "text": "£5.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 2,
+     "text": "£25.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 0,
+     "text": "Receiving money from abroad",
+     "row_span": 1,
+     "column_span": 3
+    },
+    {
+     "row": 5,
+     "column": 0,
+     "text": "Up to £100",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 1,
+     "text": "Free",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 2,
+     "text": "Free",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 6,
+     "column": 0,
+     "text": "Over £100",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 6,
+     "column": 1,
+     "text": "£2.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 6,
+     "column": 2,
+     "text": "£2.00",
+     "row_span": 1,
+     "column_span": 1
+    }
+   ],
+   "rows": 7,
+   "columns": 3,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "4. Using your card abroad",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "If you do not have enough money in your account, we may refuse a payment. Arranged overdraft interest is calculated daily and charged monthly in arrears. The representative APR applies to arranged overdrafts of up to five thousand pounds.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "table",
+   "text": "",
+   "level": null,
+   "cells": [
+    {
+     "row": 0,
+     "column": 0,
+     "text": "Transaction",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 1,
+     "text": "Fee",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 0,
+     "text": "Card purchase in a foreign currency",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 1,
+     "text": "2.99% of the transaction value",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 0,
+     "text": "Cash withdrawal in a foreign currency",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 1,
+     "text": "2.99% plus £1.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 0,
+     "text": "Cash withdrawal in sterling abroad",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 1,
+     "text": "£1.50",
+     "row_span": 1,
+     "column_span": 1
+    }
+   ],
+   "rows": 4,
+   "columns": 2,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "5. Other information",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "You can avoid most charges by managing your account through online banking. We may change our fees and charges, and we will tell you at least two months in advance. Charges for services not listed here will be agreed with you before we provide them.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "Charges for services not listed here will be agreed with you before we provide them. You can avoid most charges by managing your account through online banking. Charges for services not listed here will be agreed with you before we provide them. A non-sterling transaction fee applies to card payments made abroad.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "You can avoid most charges by managing your account through online banking. Fees are taken from your account on the date shown in your monthly statement. Charges for services not listed here will be agreed with you before we provide them.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  }
+ ],
+ "furniture": [
+  {
+   "kind": "page_header",
+   "text": "Northbridge Bank plc | Personal Current Account – Fees and charges",
+   "page": null
+  },
+  {
+   "kind": "page_footer",
+   "text": "Fees effective from 1 March 2027 Page # of #",
+   "page": null
+  }
+ ]
+}

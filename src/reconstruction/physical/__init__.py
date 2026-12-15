@@ -6,6 +6,7 @@ from .base import (
     PhysicalReconstructionEngine,
     ReconstructionOptions,
     ReconstructionResult,
+    select_pages,
 )
 
 from .registry import (
@@ -22,6 +23,7 @@ __all__ = [
     "PhysicalReconstructionEngine",
     "ReconstructionOptions",
     "ReconstructionResult",
+    "select_pages",
     "available_engines",
     "get_engine",
     "reconstruct_document",

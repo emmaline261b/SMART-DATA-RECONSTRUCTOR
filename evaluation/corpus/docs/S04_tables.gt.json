@@ -1,0 +1,1647 @@
+{
+ "source": "S04_tables",
+ "blocks": [
+  {
+   "kind": "title",
+   "text": "Tables",
+   "level": 0,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Simple table",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "Tables are detected from ruling lines first and from aligned text columns second.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "table",
+   "text": "",
+   "level": null,
+   "cells": [
+    {
+     "row": 0,
+     "column": 0,
+     "text": "Product",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 1,
+     "text": "Monthly fee",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 2,
+     "text": "Interest rate",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 0,
+     "text": "Basic account",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 1,
+     "text": "£0.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 2,
+     "text": "0.00%",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 0,
+     "text": "Plus account",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 1,
+     "text": "£3.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 2,
+     "text": "1.25%",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 0,
+     "text": "Premier account",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 1,
+     "text": "£15.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 2,
+     "text": "2.10%",
+     "row_span": 1,
+     "column_span": 1
+    }
+   ],
+   "rows": 4,
+   "columns": 3,
+   "header_rows": 0
+  },
+  {
+   "kind": "caption",
+   "text": "Table 1: Account types and monthly fees",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Merged cells",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "Lists may be nested and their markers can be bullets, numbers or letters.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "table",
+   "text": "",
+   "level": null,
+   "cells": [
+    {
+     "row": 0,
+     "column": 0,
+     "text": "Region",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 1,
+     "text": "Quarter",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 2,
+     "text": "Q1",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 3,
+     "text": "Q2",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 0,
+     "text": "North",
+     "row_span": 2,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 1,
+     "text": "Sales",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 2,
+     "text": "120",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 3,
+     "text": "135",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 1,
+     "text": "Returns",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 2,
+     "text": "4",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 3,
+     "text": "6",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 0,
+     "text": "South",
+     "row_span": 2,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 1,
+     "text": "Sales",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 2,
+     "text": "98",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 3,
+     "text": "110",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 1,
+     "text": "Returns",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 2,
+     "text": "3",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 3,
+     "text": "2",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 0,
+     "text": "Total",
+     "row_span": 1,
+     "column_span": 2
+    },
+    {
+     "row": 5,
+     "column": 2,
+     "text": "225",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 3,
+     "text": "253",
+     "row_span": 1,
+     "column_span": 1
+    }
+   ],
+   "rows": 6,
+   "columns": 4,
+   "header_rows": 0
+  },
+  {
+   "kind": "heading",
+   "text": "Long table across pages",
+   "level": 1,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "paragraph",
+   "text": "The same document can be exported many times without changing its logical structure. A heading usually starts a new section and is followed by one or more paragraphs. Structure is inferred from typography, spacing and the vector graphics drawn on the page.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  },
+  {
+   "kind": "table",
+   "text": "",
+   "level": null,
+   "cells": [
+    {
+     "row": 0,
+     "column": 0,
+     "text": "Code",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 1,
+     "text": "Description",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 2,
+     "text": "Amount",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 0,
+     "column": 3,
+     "text": "Frequency",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 0,
+     "text": "F001",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 1,
+     "text": "Service charge number 1",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 2,
+     "text": "£1.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 1,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 0,
+     "text": "F002",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 1,
+     "text": "Service charge number 2",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 2,
+     "text": "£3.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 2,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 0,
+     "text": "F003",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 1,
+     "text": "Service charge number 3",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 2,
+     "text": "£5.25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 3,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 0,
+     "text": "F004",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 1,
+     "text": "Service charge number 4",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 2,
+     "text": "£7.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 4,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 0,
+     "text": "F005",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 1,
+     "text": "Service charge number 5",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 2,
+     "text": "£8.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 5,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 6,
+     "column": 0,
+     "text": "F006",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 6,
+     "column": 1,
+     "text": "Service charge number 6",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 6,
+     "column": 2,
+     "text": "£10.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 6,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 7,
+     "column": 0,
+     "text": "F007",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 7,
+     "column": 1,
+     "text": "Service charge number 7",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 7,
+     "column": 2,
+     "text": "£12.25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 7,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 8,
+     "column": 0,
+     "text": "F008",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 8,
+     "column": 1,
+     "text": "Service charge number 8",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 8,
+     "column": 2,
+     "text": "£14.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 8,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 9,
+     "column": 0,
+     "text": "F009",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 9,
+     "column": 1,
+     "text": "Service charge number 9",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 9,
+     "column": 2,
+     "text": "£15.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 9,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 10,
+     "column": 0,
+     "text": "F010",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 10,
+     "column": 1,
+     "text": "Service charge number 10",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 10,
+     "column": 2,
+     "text": "£17.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 10,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 11,
+     "column": 0,
+     "text": "F011",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 11,
+     "column": 1,
+     "text": "Service charge number 11",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 11,
+     "column": 2,
+     "text": "£19.25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 11,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 12,
+     "column": 0,
+     "text": "F012",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 12,
+     "column": 1,
+     "text": "Service charge number 12",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 12,
+     "column": 2,
+     "text": "£21.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 12,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 13,
+     "column": 0,
+     "text": "F013",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 13,
+     "column": 1,
+     "text": "Service charge number 13",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 13,
+     "column": 2,
+     "text": "£22.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 13,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 14,
+     "column": 0,
+     "text": "F014",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 14,
+     "column": 1,
+     "text": "Service charge number 14",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 14,
+     "column": 2,
+     "text": "£24.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 14,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 15,
+     "column": 0,
+     "text": "F015",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 15,
+     "column": 1,
+     "text": "Service charge number 15",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 15,
+     "column": 2,
+     "text": "£26.25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 15,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 16,
+     "column": 0,
+     "text": "F016",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 16,
+     "column": 1,
+     "text": "Service charge number 16",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 16,
+     "column": 2,
+     "text": "£28.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 16,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 17,
+     "column": 0,
+     "text": "F017",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 17,
+     "column": 1,
+     "text": "Service charge number 17",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 17,
+     "column": 2,
+     "text": "£29.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 17,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 18,
+     "column": 0,
+     "text": "F018",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 18,
+     "column": 1,
+     "text": "Service charge number 18",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 18,
+     "column": 2,
+     "text": "£31.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 18,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 19,
+     "column": 0,
+     "text": "F019",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 19,
+     "column": 1,
+     "text": "Service charge number 19",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 19,
+     "column": 2,
+     "text": "£33.25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 19,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 20,
+     "column": 0,
+     "text": "F020",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 20,
+     "column": 1,
+     "text": "Service charge number 20",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 20,
+     "column": 2,
+     "text": "£35.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 20,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 21,
+     "column": 0,
+     "text": "F021",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 21,
+     "column": 1,
+     "text": "Service charge number 21",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 21,
+     "column": 2,
+     "text": "£36.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 21,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 22,
+     "column": 0,
+     "text": "F022",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 22,
+     "column": 1,
+     "text": "Service charge number 22",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 22,
+     "column": 2,
+     "text": "£38.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 22,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 23,
+     "column": 0,
+     "text": "F023",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 23,
+     "column": 1,
+     "text": "Service charge number 23",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 23,
+     "column": 2,
+     "text": "£40.25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 23,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 24,
+     "column": 0,
+     "text": "F024",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 24,
+     "column": 1,
+     "text": "Service charge number 24",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 24,
+     "column": 2,
+     "text": "£42.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 24,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 25,
+     "column": 0,
+     "text": "F025",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 25,
+     "column": 1,
+     "text": "Service charge number 25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 25,
+     "column": 2,
+     "text": "£43.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 25,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 26,
+     "column": 0,
+     "text": "F026",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 26,
+     "column": 1,
+     "text": "Service charge number 26",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 26,
+     "column": 2,
+     "text": "£45.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 26,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 27,
+     "column": 0,
+     "text": "F027",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 27,
+     "column": 1,
+     "text": "Service charge number 27",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 27,
+     "column": 2,
+     "text": "£47.25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 27,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 28,
+     "column": 0,
+     "text": "F028",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 28,
+     "column": 1,
+     "text": "Service charge number 28",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 28,
+     "column": 2,
+     "text": "£49.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 28,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 29,
+     "column": 0,
+     "text": "F029",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 29,
+     "column": 1,
+     "text": "Service charge number 29",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 29,
+     "column": 2,
+     "text": "£50.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 29,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 30,
+     "column": 0,
+     "text": "F030",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 30,
+     "column": 1,
+     "text": "Service charge number 30",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 30,
+     "column": 2,
+     "text": "£52.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 30,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 31,
+     "column": 0,
+     "text": "F031",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 31,
+     "column": 1,
+     "text": "Service charge number 31",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 31,
+     "column": 2,
+     "text": "£54.25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 31,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 32,
+     "column": 0,
+     "text": "F032",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 32,
+     "column": 1,
+     "text": "Service charge number 32",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 32,
+     "column": 2,
+     "text": "£56.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 32,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 33,
+     "column": 0,
+     "text": "F033",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 33,
+     "column": 1,
+     "text": "Service charge number 33",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 33,
+     "column": 2,
+     "text": "£57.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 33,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 34,
+     "column": 0,
+     "text": "F034",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 34,
+     "column": 1,
+     "text": "Service charge number 34",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 34,
+     "column": 2,
+     "text": "£59.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 34,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 35,
+     "column": 0,
+     "text": "F035",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 35,
+     "column": 1,
+     "text": "Service charge number 35",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 35,
+     "column": 2,
+     "text": "£61.25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 35,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 36,
+     "column": 0,
+     "text": "F036",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 36,
+     "column": 1,
+     "text": "Service charge number 36",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 36,
+     "column": 2,
+     "text": "£63.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 36,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 37,
+     "column": 0,
+     "text": "F037",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 37,
+     "column": 1,
+     "text": "Service charge number 37",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 37,
+     "column": 2,
+     "text": "£64.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 37,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 38,
+     "column": 0,
+     "text": "F038",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 38,
+     "column": 1,
+     "text": "Service charge number 38",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 38,
+     "column": 2,
+     "text": "£66.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 38,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 39,
+     "column": 0,
+     "text": "F039",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 39,
+     "column": 1,
+     "text": "Service charge number 39",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 39,
+     "column": 2,
+     "text": "£68.25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 39,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 40,
+     "column": 0,
+     "text": "F040",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 40,
+     "column": 1,
+     "text": "Service charge number 40",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 40,
+     "column": 2,
+     "text": "£70.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 40,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 41,
+     "column": 0,
+     "text": "F041",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 41,
+     "column": 1,
+     "text": "Service charge number 41",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 41,
+     "column": 2,
+     "text": "£71.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 41,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 42,
+     "column": 0,
+     "text": "F042",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 42,
+     "column": 1,
+     "text": "Service charge number 42",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 42,
+     "column": 2,
+     "text": "£73.50",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 42,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 43,
+     "column": 0,
+     "text": "F043",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 43,
+     "column": 1,
+     "text": "Service charge number 43",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 43,
+     "column": 2,
+     "text": "£75.25",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 43,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 44,
+     "column": 0,
+     "text": "F044",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 44,
+     "column": 1,
+     "text": "Service charge number 44",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 44,
+     "column": 2,
+     "text": "£77.00",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 44,
+     "column": 3,
+     "text": "Monthly",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 45,
+     "column": 0,
+     "text": "F045",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 45,
+     "column": 1,
+     "text": "Service charge number 45",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 45,
+     "column": 2,
+     "text": "£78.75",
+     "row_span": 1,
+     "column_span": 1
+    },
+    {
+     "row": 45,
+     "column": 3,
+     "text": "Annual",
+     "row_span": 1,
+     "column_span": 1
+    }
+   ],
+   "rows": 46,
+   "columns": 4,
+   "header_rows": 1
+  },
+  {
+   "kind": "paragraph",
+   "text": "The reconstruction pipeline reads every page and records the position of each text run. This paragraph exists to make the page longer and to create realistic line wrapping.",
+   "level": null,
+   "cells": null,
+   "rows": 0,
+   "columns": 0,
+   "header_rows": 0
+  }
+ ],
+ "furniture": [
+  {
+   "kind": "page_header",
+   "text": "S04 tables",
+   "page": null
+  },
+  {
+   "kind": "page_footer",
+   "text": "Page # of #",
+   "page": null
+  }
+ ]
+}
