@@ -7,44 +7,9 @@
     "fonttools": "4.69.1",
     "pikepdf": "10.18.4"
   },
-  "generated": 22,
+  "generated": 5,
   "failed": 0,
   "scenarios": [
-    {
-      "id": "A01",
-      "title": "Basic text and Unicode",
-      "level": "atomic",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "text",
-        "unicode"
-      ],
-      "pdf": "datasets/A01.pdf",
-      "ground_truth": "ground_truth/A01.json",
-      "pdf_sha256": "e6a8ccfb6e16a89f2c6a7b5d6c59e781d31cf6c93aae7c4bd044cbc1e1bfa4c2",
-      "ground_truth_sha256": "ee67cffd1aa0bf1ca5f30608c451c62894406b69cdc4efc601808f674adce376",
-      "pdf_bytes": 34922,
-      "ground_truth_bytes": 228708,
-      "render_seconds": 0.007571749010821804,
-      "reference_seconds": 0.016293424007017165,
-      "fonts": [
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        }
-      ]
-    },
     {
       "id": "A02",
       "title": "Font faces and sizes",
@@ -52,20 +17,15 @@
       "status": "generated",
       "seed": 42,
       "page_count": 66,
-      "tags": [
-        "font",
-        "size",
-        "weight",
-        "italic"
-      ],
+      "tags": ["font", "size", "weight", "italic"],
       "pdf": "datasets/A02.pdf",
       "ground_truth": "ground_truth/A02.json",
       "pdf_sha256": "14d58e79cf6beba9fdfb62c2ebc2247fff772bbfb0378db4c0a7059fad25d2b9",
       "ground_truth_sha256": "27402a07158a980aba542434b1cf37dd458d2f75de10169d917805a3fc856539",
       "pdf_bytes": 1126656,
       "ground_truth_bytes": 19705931,
-      "render_seconds": 0.34826972999144346,
-      "reference_seconds": 1.1303361659811344,
+      "render_seconds": 0.3565769369888585,
+      "reference_seconds": 1.110569275013404,
       "fonts": [
         {
           "face_id": "Arial-Black",
@@ -928,261 +888,21 @@
       ]
     },
     {
-      "id": "A03",
-      "title": "Text and character geometry",
-      "level": "atomic",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "geometry",
-        "character",
-        "glyph"
-      ],
-      "pdf": "datasets/A03.pdf",
-      "ground_truth": "ground_truth/A03.json",
-      "pdf_sha256": "e1bfb60584fb179728b0764efa95b53d463c3b7b1927662862d672de421562b3",
-      "ground_truth_sha256": "2f1b6b527e4dd13677db1cdc8c21451b25ea0a33bf5567dd5f35e22f8bd434b3",
-      "pdf_bytes": 31760,
-      "ground_truth_bytes": 71742,
-      "render_seconds": 0.0038249799981713295,
-      "reference_seconds": 0.0070093299727886915,
-      "fonts": [
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "A04",
-      "title": "Character and word spacing",
-      "level": "atomic",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "character_spacing",
-        "word_spacing"
-      ],
-      "pdf": "datasets/A04.pdf",
-      "ground_truth": "ground_truth/A04.json",
-      "pdf_sha256": "cdb74a70e30285d1f87a41016d98437963232558af35ebb03156626a91ed7550",
-      "ground_truth_sha256": "f18dee565e3f40caf9c641c6aff4d49c82fd3c4fa8e261f26b529d57006bf446",
-      "pdf_bytes": 32054,
-      "ground_truth_bytes": 281634,
-      "render_seconds": 0.004148078995058313,
-      "reference_seconds": 0.010873138991883025,
-      "fonts": [
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "A05",
-      "title": "Foreground color and opacity",
-      "level": "atomic",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "color",
-        "opacity"
-      ],
-      "pdf": "datasets/A05.pdf",
-      "ground_truth": "ground_truth/A05.json",
-      "pdf_sha256": "858ef7a5208a9b5d36e73337a1f39c8032f9207a33534fec4497877f87013abb",
-      "ground_truth_sha256": "1a8014062b9e8022d6365d869e8d17c724382cb685368993f311feb9d8bad835",
-      "pdf_bytes": 31794,
-      "ground_truth_bytes": 212661,
-      "render_seconds": 0.0035644500167109072,
-      "reference_seconds": 0.009116984001593664,
-      "fonts": [
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "A06",
-      "title": "Text backgrounds",
-      "level": "atomic",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "background",
-        "color",
-        "overlap"
-      ],
-      "pdf": "datasets/A06.pdf",
-      "ground_truth": "ground_truth/A06.json",
-      "pdf_sha256": "d45e56ac5ab8fb6c74477c273db0bb94da7748fd6eb71493c06415569bd23711",
-      "ground_truth_sha256": "c79e5ab41e3d525055c111395231788c73ae391d7c703fa716eefb44b9d31595",
-      "pdf_bytes": 31728,
-      "ground_truth_bytes": 167116,
-      "render_seconds": 0.003423669986659661,
-      "reference_seconds": 0.007742799003608525,
-      "fonts": [
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "A07",
-      "title": "Lines and rectangles",
-      "level": "atomic",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "line",
-        "rectangle",
-        "stroke",
-        "dash"
-      ],
-      "pdf": "datasets/A07.pdf",
-      "ground_truth": "ground_truth/A07.json",
-      "pdf_sha256": "a37e5d63a2447c5b31a66246c29c5d2b0b249578d5326a61d181c329b99b3d1f",
-      "ground_truth_sha256": "4c94f4f90f424f1125e1d4b0abaa1d129f2e69f7ef4d2ee2ab83054c21eda03d",
-      "pdf_bytes": 1449,
-      "ground_truth_bytes": 11347,
-      "render_seconds": 0.0009974570129998028,
-      "reference_seconds": 0.00018921901937574148,
-      "fonts": []
-    },
-    {
-      "id": "A08",
-      "title": "Text rotation",
-      "level": "atomic",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "text",
-        "rotation",
-        "geometry"
-      ],
-      "pdf": "datasets/A08.pdf",
-      "ground_truth": "ground_truth/A08.json",
-      "pdf_sha256": "bb629696f855728475363590048efe7ab416c095d4d76babab6de4e05b3d81c9",
-      "ground_truth_sha256": "32978c7c2e24118a1cbf5a6d06a815bf60b24928d9ae22ae6dd3568a01bf42b4",
-      "pdf_bytes": 31676,
-      "ground_truth_bytes": 102385,
-      "render_seconds": 0.00340544999926351,
-      "reference_seconds": 0.006475092988694087,
-      "fonts": [
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "A09",
-      "title": "Page rotation",
-      "level": "atomic",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 4,
-      "tags": [
-        "page",
-        "rotation"
-      ],
-      "pdf": "datasets/A09.pdf",
-      "ground_truth": "ground_truth/A09.json",
-      "pdf_sha256": "935676cee7cb907fc6f6096238580f8a2ee30fae90c630ac4cfe4df1499d390a",
-      "ground_truth_sha256": "bc3d633f989087d0035d56b9c19b4aeddf05ce65144a75795e12fa401c0bce62",
-      "pdf_bytes": 33305,
-      "ground_truth_bytes": 175405,
-      "render_seconds": 0.004017669009044766,
-      "reference_seconds": 0.008669906004797667,
-      "fonts": [
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
       "id": "A10",
       "title": "PDF page geometry",
       "level": "atomic",
       "status": "generated",
       "seed": 42,
       "page_count": 5,
-      "tags": [
-        "mediabox",
-        "cropbox",
-        "userunit"
-      ],
+      "tags": ["mediabox", "cropbox", "userunit"],
       "pdf": "datasets/A10.pdf",
       "ground_truth": "ground_truth/A10.json",
       "pdf_sha256": "a299582f6abe5e02fdf4e4173254f6e7e7577f9d47984472349d35252805d896",
       "ground_truth_sha256": "493366706638c5f92f0f867acccec010b8d3d7313bad4f3887eaf5fa8302ab52",
       "pdf_bytes": 34129,
       "ground_truth_bytes": 114500,
-      "render_seconds": 0.004090547998202965,
-      "reference_seconds": 0.006291362980846316,
+      "render_seconds": 0.004341321997344494,
+      "reference_seconds": 0.006464871985372156,
       "fonts": [
         {
           "face_id": "ArialMT",
@@ -1206,19 +926,15 @@
       "status": "generated",
       "seed": 42,
       "page_count": 1,
-      "tags": [
-        "ligature",
-        "unicode",
-        "symbols"
-      ],
+      "tags": ["ligature", "unicode", "symbols"],
       "pdf": "datasets/A11.pdf",
       "ground_truth": "ground_truth/A11.json",
       "pdf_sha256": "a064ea0aac957861c7141d42a31632fb8866f9cff1c4bc954d9f5fca85d0ed0c",
       "ground_truth_sha256": "4648a21184c44533c4a1a6b9a781992fb82b9adf189597a029669c36168b06b3",
       "pdf_bytes": 19044,
       "ground_truth_bytes": 123043,
-      "render_seconds": 0.003091641003265977,
-      "reference_seconds": 0.017948888998944312,
+      "render_seconds": 0.003076071006944403,
+      "reference_seconds": 0.01743140598409809,
       "fonts": [
         {
           "face_id": "EBGaramond-Regular",
@@ -1236,569 +952,21 @@
       ]
     },
     {
-      "id": "A12",
-      "title": "Selective page extraction",
-      "level": "atomic",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 20,
-      "tags": [
-        "selective_pages",
-        "page_identity"
-      ],
-      "pdf": "datasets/A12.pdf",
-      "ground_truth": "ground_truth/A12.json",
-      "pdf_sha256": "6ed045553e24bc823211ea397bef8b3087a7afa0a63b475d1514d89f47bcf341",
-      "ground_truth_sha256": "cd35ad2e55c0483ae94774a3214909fb2f2f1d56c735cd506433aa50d8e51101",
-      "pdf_bytes": 41632,
-      "ground_truth_bytes": 1057209,
-      "render_seconds": 0.007301809993805364,
-      "reference_seconds": 0.03223518902086653,
-      "fonts": [
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "B01",
-      "title": "Mixed typography",
-      "level": "composite",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "paragraph",
-        "font",
-        "mixed_styles"
-      ],
-      "pdf": "datasets/B01.pdf",
-      "ground_truth": "ground_truth/B01.json",
-      "pdf_sha256": "4148f2dcd1bcb24d2151fc7852c9d350bc28aa8994e422d26b17e6565541e140",
-      "ground_truth_sha256": "2a7e6fef325609a3dd32ca20c006b1b464eb9d3db1eb0d7cb820ae9b3f6f8143",
-      "pdf_bytes": 123656,
-      "ground_truth_bytes": 388284,
-      "render_seconds": 0.012106645997846499,
-      "reference_seconds": 0.04928124198340811,
-      "fonts": [
-        {
-          "face_id": "Arial-BoldMT",
-          "family": "Arial",
-          "style": "Bold",
-          "postscript_name": "Arial-BoldMT",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "4044aa6b5bebbc36980206b45b0aaaaa5681552a48bcadb41746d5d1d71fd7b4",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "Arial-ItalicMT",
-          "family": "Arial",
-          "style": "Italic",
-          "postscript_name": "Arial-ItalicMT",
-          "weight": 400,
-          "width": 5,
-          "italic": true,
-          "sha256": "70ade233175a6a6675e4501461af9326e6f78b1ffdf787ca0da5ab0fc8c9cfd6",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "EBGaramond-Bold",
-          "family": "EB Garamond",
-          "style": "Bold",
-          "postscript_name": "EBGaramond-Bold",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "dcb1e1c69022fb96f6314fd75939a093f68b445e77733455902e0e1f0cd1d772",
-          "subfont_index": null,
-          "license": "OFL-1.1",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "Roboto-Bold",
-          "family": "Roboto",
-          "style": "Bold",
-          "postscript_name": "Roboto-Bold",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "36f3709dea3e3ce3c6aedc058079e55980825f898f1e901d091c73c40de8bab1",
-          "subfont_index": null,
-          "license": "Apache-2.0",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "Roboto-Regular",
-          "family": "Roboto",
-          "style": "Regular",
-          "postscript_name": "Roboto-Regular",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "797e35f7f5d6020a5c6ea13b42ecd668bcfb3bbc4baa0e74773527e5b6cb3174",
-          "subfont_index": null,
-          "license": "Apache-2.0",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "B02",
-      "title": "Multi-column layout",
-      "level": "composite",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "columns",
-        "paragraph",
-        "reading_order"
-      ],
-      "pdf": "datasets/B02.pdf",
-      "ground_truth": "ground_truth/B02.json",
-      "pdf_sha256": "05ba00983475044d9bb788f52abea265a5ff2783c5d78a8822b01f315653306d",
-      "ground_truth_sha256": "23ed8972f1b4c8d00bc47b2fbae996d99022d83f1ae0bf48967a6586e1123e5c",
-      "pdf_bytes": 56028,
-      "ground_truth_bytes": 863389,
-      "render_seconds": 0.0066343309881631285,
-      "reference_seconds": 0.04623056101263501,
-      "fonts": [
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "EBGaramond-Bold",
-          "family": "EB Garamond",
-          "style": "Bold",
-          "postscript_name": "EBGaramond-Bold",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "dcb1e1c69022fb96f6314fd75939a093f68b445e77733455902e0e1f0cd1d772",
-          "subfont_index": null,
-          "license": "OFL-1.1",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "Roboto-Medium",
-          "family": "Roboto",
-          "style": "Medium",
-          "postscript_name": "Roboto-Medium",
-          "weight": 500,
-          "width": 5,
-          "italic": false,
-          "sha256": "7984aafeaf437899ce89b251d2875fc5048cb7d290152eac070239cca7ff726c",
-          "subfont_index": null,
-          "license": "Apache-2.0",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "B03",
-      "title": "Statement of assets",
-      "level": "composite",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "table",
-        "full"
-      ],
-      "pdf": "datasets/B03.pdf",
-      "ground_truth": "ground_truth/B03.json",
-      "pdf_sha256": "894b6c7acc44cb6e686d5b93c040c3c5b4a7d278ffd7b6a009a807a8a94e6aa4",
-      "ground_truth_sha256": "3fc63c47c553e3bb0d5cd4350f51825866e4fce17c72f4cd224c4763a1715ed0",
-      "pdf_bytes": 105982,
-      "ground_truth_bytes": 265825,
-      "render_seconds": 0.011097448994405568,
-      "reference_seconds": 0.0443499060056638,
-      "fonts": [
-        {
-          "face_id": "Arial-BoldMT",
-          "family": "Arial",
-          "style": "Bold",
-          "postscript_name": "Arial-BoldMT",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "4044aa6b5bebbc36980206b45b0aaaaa5681552a48bcadb41746d5d1d71fd7b4",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "Arial-ItalicMT",
-          "family": "Arial",
-          "style": "Italic",
-          "postscript_name": "Arial-ItalicMT",
-          "weight": 400,
-          "width": 5,
-          "italic": true,
-          "sha256": "70ade233175a6a6675e4501461af9326e6f78b1ffdf787ca0da5ab0fc8c9cfd6",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "EBGaramond-Bold",
-          "family": "EB Garamond",
-          "style": "Bold",
-          "postscript_name": "EBGaramond-Bold",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "dcb1e1c69022fb96f6314fd75939a093f68b445e77733455902e0e1f0cd1d772",
-          "subfont_index": null,
-          "license": "OFL-1.1",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "B04",
-      "title": "Statement of assets",
-      "level": "composite",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "table",
-        "none"
-      ],
-      "pdf": "datasets/B04.pdf",
-      "ground_truth": "ground_truth/B04.json",
-      "pdf_sha256": "84ce2f1f19b247b2db84b0c98e49d778478d389c8970156133805f3ee24f3883",
-      "ground_truth_sha256": "b63e931987cfc2296797027e0b02037b280a0026e40cefe60d29042ceb421032",
-      "pdf_bytes": 105644,
-      "ground_truth_bytes": 241712,
-      "render_seconds": 0.010100471001351252,
-      "reference_seconds": 0.02676699499716051,
-      "fonts": [
-        {
-          "face_id": "Arial-BoldMT",
-          "family": "Arial",
-          "style": "Bold",
-          "postscript_name": "Arial-BoldMT",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "4044aa6b5bebbc36980206b45b0aaaaa5681552a48bcadb41746d5d1d71fd7b4",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "Arial-ItalicMT",
-          "family": "Arial",
-          "style": "Italic",
-          "postscript_name": "Arial-ItalicMT",
-          "weight": 400,
-          "width": 5,
-          "italic": true,
-          "sha256": "70ade233175a6a6675e4501461af9326e6f78b1ffdf787ca0da5ab0fc8c9cfd6",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "EBGaramond-Bold",
-          "family": "EB Garamond",
-          "style": "Bold",
-          "postscript_name": "EBGaramond-Bold",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "dcb1e1c69022fb96f6314fd75939a093f68b445e77733455902e0e1f0cd1d772",
-          "subfont_index": null,
-          "license": "OFL-1.1",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "B05",
-      "title": "Statement of assets",
-      "level": "composite",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "table",
-        "horizontal"
-      ],
-      "pdf": "datasets/B05.pdf",
-      "ground_truth": "ground_truth/B05.json",
-      "pdf_sha256": "89da6bf7dbc8d09d508c1891628b985f2873108d17386c675d9e6a8494364245",
-      "ground_truth_sha256": "9ea9bd464eba37e62fdfb8428c272caa85e2ab7b1729821564a33cf52f8e8035",
-      "pdf_bytes": 105941,
-      "ground_truth_bytes": 259981,
-      "render_seconds": 0.01073355000698939,
-      "reference_seconds": 0.027234153996687382,
-      "fonts": [
-        {
-          "face_id": "Arial-BoldMT",
-          "family": "Arial",
-          "style": "Bold",
-          "postscript_name": "Arial-BoldMT",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "4044aa6b5bebbc36980206b45b0aaaaa5681552a48bcadb41746d5d1d71fd7b4",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "Arial-ItalicMT",
-          "family": "Arial",
-          "style": "Italic",
-          "postscript_name": "Arial-ItalicMT",
-          "weight": 400,
-          "width": 5,
-          "italic": true,
-          "sha256": "70ade233175a6a6675e4501461af9326e6f78b1ffdf787ca0da5ab0fc8c9cfd6",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "EBGaramond-Bold",
-          "family": "EB Garamond",
-          "style": "Bold",
-          "postscript_name": "EBGaramond-Bold",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "dcb1e1c69022fb96f6314fd75939a093f68b445e77733455902e0e1f0cd1d772",
-          "subfont_index": null,
-          "license": "OFL-1.1",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "B06",
-      "title": "Merged table cells",
-      "level": "composite",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "table",
-        "row_span",
-        "column_span"
-      ],
-      "pdf": "datasets/B06.pdf",
-      "ground_truth": "ground_truth/B06.json",
-      "pdf_sha256": "8a85fdd47440bdceda4b0de57d2fc09d8b961484e2184105581fd3c9238c11d4",
-      "ground_truth_sha256": "d51ccaf52c4498d7418245a7a65b8a558da65196e88f6d23dac621d451a73264",
-      "pdf_bytes": 78330,
-      "ground_truth_bytes": 208239,
-      "render_seconds": 0.00836847600294277,
-      "reference_seconds": 0.021931839000899345,
-      "fonts": [
-        {
-          "face_id": "Arial-BoldMT",
-          "family": "Arial",
-          "style": "Bold",
-          "postscript_name": "Arial-BoldMT",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "4044aa6b5bebbc36980206b45b0aaaaa5681552a48bcadb41746d5d1d71fd7b4",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "EBGaramond-Bold",
-          "family": "EB Garamond",
-          "style": "Bold",
-          "postscript_name": "EBGaramond-Bold",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "dcb1e1c69022fb96f6314fd75939a093f68b445e77733455902e0e1f0cd1d772",
-          "subfont_index": null,
-          "license": "OFL-1.1",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "B07",
-      "title": "Multi-line table cells",
-      "level": "composite",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "table",
-        "multiline",
-        "wrapping"
-      ],
-      "pdf": "datasets/B07.pdf",
-      "ground_truth": "ground_truth/B07.json",
-      "pdf_sha256": "5528dd27e96e6eae9370d9255eb5dc3932a606ab434c52b51139183447028772",
-      "ground_truth_sha256": "ba41ec62f89e2d928d5e66e655e13bc95744a89e98d88a7d6cb7ce2f5ec6173b",
-      "pdf_bytes": 78416,
-      "ground_truth_bytes": 413165,
-      "render_seconds": 0.008329036994837224,
-      "reference_seconds": 0.027787581988377497,
-      "fonts": [
-        {
-          "face_id": "Arial-BoldMT",
-          "family": "Arial",
-          "style": "Bold",
-          "postscript_name": "Arial-BoldMT",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "4044aa6b5bebbc36980206b45b0aaaaa5681552a48bcadb41746d5d1d71fd7b4",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "EBGaramond-Bold",
-          "family": "EB Garamond",
-          "style": "Bold",
-          "postscript_name": "EBGaramond-Bold",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "dcb1e1c69022fb96f6314fd75939a093f68b445e77733455902e0e1f0cd1d772",
-          "subfont_index": null,
-          "license": "OFL-1.1",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
       "id": "B08",
       "title": "Multi-level table headers",
       "level": "composite",
       "status": "generated",
       "seed": 42,
       "page_count": 1,
-      "tags": [
-        "table",
-        "headers",
-        "hierarchy"
-      ],
+      "tags": ["table", "headers", "hierarchy"],
       "pdf": "datasets/B08.pdf",
       "ground_truth": "ground_truth/B08.json",
       "pdf_sha256": "88645109d0548a46aadc9a6273b1daae02fb14ed3e5f680a5a55f1b3a94c077f",
       "ground_truth_sha256": "c4f2bb671d5be6dbc12c52d75224628021a0b85d9bbfa9d48971070e4bbf8699",
       "pdf_bytes": 78528,
       "ground_truth_bytes": 255033,
-      "render_seconds": 0.008965766028268263,
-      "reference_seconds": 0.0233381139987614,
+      "render_seconds": 0.008937332982895896,
+      "reference_seconds": 0.023766268976032734,
       "fonts": [
         {
           "face_id": "Arial-BoldMT",
@@ -1842,26 +1010,35 @@
       ]
     },
     {
-      "id": "B09",
-      "title": "Superscript and subscript",
-      "level": "composite",
+      "id": "C03",
+      "title": "Multi-page investment table",
+      "level": "complex",
       "status": "generated",
       "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "baseline",
-        "superscript",
-        "subscript"
-      ],
-      "pdf": "datasets/B09.pdf",
-      "ground_truth": "ground_truth/B09.json",
-      "pdf_sha256": "3cf85e7287d91218087c59e26309e51e612fb13a095e888325724c47ea9d3295",
-      "ground_truth_sha256": "ffc256f865d0434a219e891d916ef560f2ee77a59d77bff9b70db76d8a864601",
-      "pdf_bytes": 46913,
-      "ground_truth_bytes": 121200,
-      "render_seconds": 0.005181155982427299,
-      "reference_seconds": 0.015608506015269086,
+      "page_count": 5,
+      "tags": ["table", "pagination", "repeated_headers", "continuation"],
+      "pdf": "datasets/C03.pdf",
+      "ground_truth": "ground_truth/C03.json",
+      "pdf_sha256": "5e34b0b33cdbe17d629e062caadf5f96a263ffc0c2d5170497ed3768de48cf09",
+      "ground_truth_sha256": "e727dbd0aef6d40c40f69542197d07c8c05bb8e06669ee61533d000d5cd86609",
+      "pdf_bytes": 83254,
+      "ground_truth_bytes": 6585889,
+      "render_seconds": 0.03227392098051496,
+      "reference_seconds": 0.18799923799815588,
       "fonts": [
+        {
+          "face_id": "Arial-BoldMT",
+          "family": "Arial",
+          "style": "Bold",
+          "postscript_name": "Arial-BoldMT",
+          "weight": 700,
+          "width": 5,
+          "italic": false,
+          "sha256": "4044aa6b5bebbc36980206b45b0aaaaa5681552a48bcadb41746d5d1d71fd7b4",
+          "subfont_index": null,
+          "license": "Microsoft Core Fonts EULA",
+          "embedding_flags": 0
+        },
         {
           "face_id": "ArialMT",
           "family": "Arial",
@@ -1873,69 +1050,6 @@
           "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
           "subfont_index": null,
           "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "EBGaramond-Bold",
-          "family": "EB Garamond",
-          "style": "Bold",
-          "postscript_name": "EBGaramond-Bold",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "dcb1e1c69022fb96f6314fd75939a093f68b445e77733455902e0e1f0cd1d772",
-          "subfont_index": null,
-          "license": "OFL-1.1",
-          "embedding_flags": 0
-        }
-      ]
-    },
-    {
-      "id": "B10",
-      "title": "Overlapping elements",
-      "level": "composite",
-      "status": "generated",
-      "seed": 42,
-      "page_count": 1,
-      "tags": [
-        "overlap",
-        "opacity",
-        "duplicates",
-        "occlusion"
-      ],
-      "pdf": "datasets/B10.pdf",
-      "ground_truth": "ground_truth/B10.json",
-      "pdf_sha256": "1d5e4b02381e46c557cd4432b3cb2e0a50717cb5830346cd95ce411c471049c2",
-      "ground_truth_sha256": "9e2078b5a834fbdc3bb43c0510642d6be1b1cdc6628242d52ecb023207227941",
-      "pdf_bytes": 55915,
-      "ground_truth_bytes": 143978,
-      "render_seconds": 0.0062034720031078905,
-      "reference_seconds": 0.042401342012453824,
-      "fonts": [
-        {
-          "face_id": "ArialMT",
-          "family": "Arial",
-          "style": "Regular",
-          "postscript_name": "ArialMT",
-          "weight": 400,
-          "width": 5,
-          "italic": false,
-          "sha256": "35c0f3559d8db569e36c31095b8a60d441643d95f59139de40e23fada819b833",
-          "subfont_index": null,
-          "license": "Microsoft Core Fonts EULA",
-          "embedding_flags": 0
-        },
-        {
-          "face_id": "EBGaramond-Bold",
-          "family": "EB Garamond",
-          "style": "Bold",
-          "postscript_name": "EBGaramond-Bold",
-          "weight": 700,
-          "width": 5,
-          "italic": false,
-          "sha256": "dcb1e1c69022fb96f6314fd75939a093f68b445e77733455902e0e1f0cd1d772",
-          "subfont_index": null,
-          "license": "OFL-1.1",
           "embedding_flags": 0
         },
         {

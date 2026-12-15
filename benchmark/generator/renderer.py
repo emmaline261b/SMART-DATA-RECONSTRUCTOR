@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from pathlib import Path
+from collections.abc import Callable
+from typing import cast
 
 import pikepdf
 
@@ -62,7 +64,12 @@ class PDFRenderer:
             subfontIndex=face.subfont_index or 0,
         )
 
-        pdfmetrics.registerFont(font)
+        register_font = cast(
+            Callable[[TTFont], None],
+            pdfmetrics.registerFont,  # pyright: ignore[reportUnknownMemberType]
+        )
+
+        register_font(font)
 
         self._registered_fonts[face_id] = font_name
 

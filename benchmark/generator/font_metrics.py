@@ -2,14 +2,50 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from math import cos, radians, sin
+from typing import Protocol, cast
+from collections.abc import Mapping
 
-from fontTools.pens.boundsPen import BoundsPen
-from fontTools.ttLib import TTFont
+from fontTools.pens.boundsPen import BoundsPen  # pyright: ignore[reportMissingTypeStubs]
+from fontTools.ttLib import TTFont  # pyright: ignore[reportMissingTypeStubs]
 
 from src.udm.geometry import BoundingBox, Point
 
 from .font_registry import FontFace, FontRegistry
 from .specification import TextSpec
+
+
+class _HeadTable(Protocol):
+    unitsPerEm: int
+
+
+class _HorizontalHeader(Protocol):
+    ascent: int
+    descent: int
+    lineGap: int
+
+
+class _HorizontalMetrics(Protocol):
+    metrics: Mapping[str, tuple[int, int]]
+
+
+class _Glyph(Protocol):
+    def draw(self, pen: BoundsPen) -> None: ...
+
+
+class _BoundsResult(Protocol):
+    bounds: tuple[float, float, float, float] | None
+
+
+class _MetricsFont(Protocol):
+    def getBestCmap(self) -> dict[int, str] | None: ...
+
+    def getGlyphSet(self) -> Mapping[str, _Glyph]: ...
+
+    def getGlyphID(self, glyphName: str) -> int: ...
+
+    def __getitem__(self, tag: str) -> object: ...
+
+    def close(self) -> None: ...
 
 
 @dataclass(frozen=True, slots=True)
@@ -118,13 +154,16 @@ class FontMetricsReader:
         if face.variable:
             raise ValueError(f"Static font required: {face.face_id}")
 
-        self._font = open_font(face)
+        self._font = cast(_MetricsFont, open_font(face))
         self._cmap = self._font.getBestCmap() or {}
         self._glyph_set = self._font.getGlyphSet()
-        self._horizontal_metrics = self._font["hmtx"].metrics
+        self._horizontal_metrics = cast(
+            _HorizontalMetrics,
+            self._font["hmtx"],
+        ).metrics
 
-        head = self._font["head"]
-        hhea = self._font["hhea"]
+        head = cast(_HeadTable, self._font["head"])
+        hhea = cast(_HorizontalHeader, self._font["hhea"])
 
         self.metrics = FontMetrics(
             units_per_em=int(head.unitsPerEm),
@@ -165,8 +204,10 @@ class FontMetricsReader:
 
         ink_bounds = None
 
-        if pen.bounds is not None:
-            x0, y0, x1, y1 = pen.bounds
+        bounds = cast(_BoundsResult, pen).bounds
+
+        if bounds is not None:
+            x0, y0, x1, y1 = bounds
 
             ink_bounds = BoundingBox(
                 x0=float(x0),

@@ -4,9 +4,31 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 from platform import system
-from typing import Literal
+from typing import Literal, Protocol, cast
 
-from fontTools.ttLib import TTCollection, TTFont
+from fontTools.ttLib import TTCollection, TTFont  # pyright: ignore[reportMissingTypeStubs]
+
+class _OS2Table(Protocol):
+    fsSelection: int
+    usWeightClass: int
+    usWidthClass: int
+    fsType: int
+
+
+class _VariationAxis(Protocol):
+    axisTag: str
+    defaultValue: float
+
+
+class _VariationTable(Protocol):
+    axes: list[_VariationAxis]
+
+
+class _FontCollection(Protocol):
+    fonts: list[TTFont]
+
+    def close(self) -> None: ...
+
 
 type OutlineFormat = Literal[
     "TrueType",
@@ -177,14 +199,19 @@ def read_font_face(
     if not is_target_family(family):
         return None
 
-    os2 = font["OS/2"]
+    os2 = cast(_OS2Table, font["OS/2"])
 
     italic = bool(os2.fsSelection & 0x0001)
 
     optical_size = None
 
     if "fvar" in font:
-        for axis in font["fvar"].axes:
+        variations = cast(
+            _VariationTable,
+            font["fvar"],
+        )
+
+        for axis in variations.axes:
             if axis.axisTag == "opsz":
                 optical_size = float(axis.defaultValue)
 
@@ -308,7 +335,7 @@ class FontRegistry:
         checksum = sha256(path.read_bytes()).hexdigest()
 
         if path.suffix.lower() == ".ttc":
-            collection = TTCollection(path)
+            collection = cast(_FontCollection, TTCollection(path))
 
             try:
                 for index, font in enumerate(collection.fonts):

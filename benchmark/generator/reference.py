@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from typing import Literal
+
 from src.udm.geometry import (
     BoundingBox,
     CharacterGeometry,
@@ -43,7 +45,7 @@ class PageTransform:
 
         self.crop = page.crop_box or self.media
 
-        self.rotation = page.rotation
+        self.rotation: Literal[0, 90, 180, 270] = page.rotation
         self.scale = page.user_unit
 
         if self.scale <= 0:

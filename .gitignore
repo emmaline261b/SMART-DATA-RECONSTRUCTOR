@@ -30,3 +30,5 @@ logs/
 benchmark/generator/fonts/**/*.ttf
 benchmark/generator/fonts/**/*.otf
 benchmark/generator/fonts/**/*.ttc
+
+benchmark/

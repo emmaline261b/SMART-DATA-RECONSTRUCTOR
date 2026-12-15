@@ -571,3 +571,58 @@ Composite benchmark verification:
 - macOS-specific font compatibility remains unverified.
 - Native word-spacing operator coverage is incomplete.
 - Font weight metadata requires semantic normalization.
+
+## Update — 2026-12-15
+
+### Synthetic PDF Benchmark Generator
+
+Status: IMPLEMENTED AND VERIFIED
+
+Implemented a synthetic benchmark generator for evaluating
+physical PDF reconstruction engines against independently
+generated reference data.
+
+#### Implemented components
+
+- Font discovery and registry.
+- Static font compatibility and embedding checks.
+- Font and glyph metrics extraction.
+- Declarative document specification.
+- Reusable document layout utilities.
+- PDF rendering using ReportLab.
+- PDF page geometry configuration using pikepdf.
+- Reference UDM generation using FontTools metrics.
+- Character-level and glyph-level reference geometry.
+- Scenario selection through a CLI.
+- Generation manifests with SHA-256 checksums,
+  dependency versions and execution times.
+
+#### Benchmark dataset
+
+| Category  | Scenarios |
+| --------- | --------: |
+| Atomic    |        12 |
+| Composite |        10 |
+| Complex   |         8 |
+| Total     |        30 |
+
+- Total pages: 736
+- Compatible font faces on Linux: 66
+- PDF dataset size: approximately 3.9 MB
+- Reference dataset size: approximately 421 MB
+- Generation failures: 0
+
+#### Generator workflow
+
+```mermaid
+flowchart TD
+    A[Scenario specification] --> B[Document layout]
+    F[Font registry] --> C[PDF renderer]
+    F --> D[Reference generator]
+    B --> C
+    B --> D
+    C --> E[Synthetic PDF]
+    D --> G[Reference UDM JSON]
+    E --> H[Generation manifest]
+    G --> H
+```

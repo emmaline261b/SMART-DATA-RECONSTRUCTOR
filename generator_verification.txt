@@ -1,0 +1,16 @@
+========== COMPILATION ==========
+========== STRICT TYPE CHECK ==========
+0 errors, 0 warnings, 0 informations
+========== RUNTIME VERIFICATION ==========
+========== BENCHMARK GENERATION ==========
+OK | A02 | 66 pages
+OK | A10 | 5 pages
+OK | A11 | 1 pages
+OK | B08 | 1 pages
+OK | C03 | 5 pages
+------------------------------------------
+Generated: 5
+Failed: 0
+Manifest: /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/benchmark/reports/generation_manifest.json
+========== END ==========
+========== END ==========
