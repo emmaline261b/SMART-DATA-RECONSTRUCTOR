@@ -707,3 +707,56 @@ Limitations:
 - Edit distance has quadratic time complexity.
 - Performance measurements remain pending.
 - No final engine selection has been made.
+
+### Benchmark Evaluation Framework — Stage III
+
+Date: 2026-12-15
+
+Status: IMPLEMENTED AND VERIFIED
+
+Implemented:
+
+- Isolated reconstruction worker processes.
+- Process-tree RSS monitoring, including JVM processes.
+- Adapter initialization and reconstruction timing.
+- Independent comparison timing.
+- Worker timeout and process termination.
+- RapidFuzz-based Levenshtein distance.
+- JSON, CSV and Markdown reporting.
+- Benchmark CLI with scenario and engine selection.
+- Repeated executions and shallow/deep reconstruction modes.
+- Failure isolation and incremental report generation.
+
+Dependencies:
+
+- RapidFuzz 3.14.7 — MIT
+- psutil 7.2.2 — BSD-3-Clause
+
+Verification:
+
+- Python compilation: PASS
+- Strict Pyright analysis: PASS
+- Dependency consistency: PASS
+- Benchmark executions: 18/18 successful
+- Scenarios: A01, A10, B08
+- Engines: all six registered adapters
+- Dependency lock updated.
+
+Findings:
+
+- A10 exposed substantial coordinate discrepancies.
+- B08 demonstrated differences in extraction order.
+- PDFBox has higher startup and memory overhead.
+- Successful execution does not imply reconstruction accuracy.
+
+Outstanding limitations:
+
+- Coordinate transformation discrepancies.
+- Placeholder geometry handling.
+- Bounding box semantic differences.
+- Glyph-level evaluation.
+- Sampled rather than exact peak memory measurements.
+- Statistical aggregation of repeated executions.
+- Selective page reconstruction benchmarking.
+
+No final engine selection has been made.
