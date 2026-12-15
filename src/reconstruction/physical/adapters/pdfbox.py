@@ -338,6 +338,7 @@ class PDFBoxAdapter:
                 bbox=bbox,
                 style_id=style_id,
                 rotation=0.0,
+                bbox_kind="estimated",
             )
         )
 

@@ -1,6 +1,13 @@
 from dataclasses import dataclass
 from typing import Literal
 
+type BoundingBoxKind = Literal[
+    "typographic",
+    "ink",
+    "estimated",
+    "unknown",
+]
+
 
 @dataclass(frozen=True, slots=True)
 class BoundingBox:
@@ -42,19 +49,48 @@ class CharacterGeometry:
     """Geometry of a character within a text fragment."""
 
     text_offset: int
-    bbox: BoundingBox
+    bbox: BoundingBox | None
 
     origin: Point | None = None
+    bbox_kind: BoundingBoxKind | None = None
+
+    def __post_init__(self) -> None:
+
+        if self.bbox is None:
+            if self.bbox_kind is not None:
+                raise ValueError("Missing bounding box cannot have a kind")
+
+        elif self.bbox_kind is None:
+            object.__setattr__(
+                self,
+                "bbox_kind",
+                "unknown",
+            )
 
 
 @dataclass(frozen=True, slots=True)
 class GlyphGeometry:
     """Geometry of a rendered glyph."""
 
-    bbox: BoundingBox
+    bbox: BoundingBox | None
 
     glyph_id: int | None = None
     origin: Point | None = None
 
     text_start: int | None = None
     text_end: int | None = None
+
+    bbox_kind: BoundingBoxKind | None = None
+
+    def __post_init__(self) -> None:
+
+        if self.bbox is None:
+            if self.bbox_kind is not None:
+                raise ValueError("Missing bounding box cannot have a kind")
+
+        elif self.bbox_kind is None:
+            object.__setattr__(
+                self,
+                "bbox_kind",
+                "unknown",
+            )

@@ -24,7 +24,6 @@ from ..geometry import (
     make_bbox,
     make_page_geometry,
     normalize_rotation,
-    pdf_point_to_udm,
 )
 
 
@@ -153,13 +152,6 @@ class PyPDFAdapter:
                         cm,
                     )
 
-                    origin = pdf_point_to_udm(
-                        matrix[4] * user_unit,
-                        matrix[5] * user_unit,
-                        scaled_crop_box,
-                        rotation,
-                    )
-
                     effective_font_size = (
                         abs(font_size) * hypot(matrix[2], matrix[3]) * user_unit
                     )
@@ -189,21 +181,11 @@ class PyPDFAdapter:
                         )
                     ) % 360
 
-                    # Only the reported text origin is known.
-                    # This is not a measured text bounding box.
-
-                    bbox = make_bbox(
-                        origin.x,
-                        origin.y,
-                        origin.x,
-                        origin.y,
-                    )
-
                     physical_page.text_fragments.append(
                         TextFragment(
                             id=fragment_id,
                             text=text,
-                            bbox=bbox,
+                            bbox=None,
                             style_id=style_id,
                             rotation=text_rotation,
                         )
@@ -213,9 +195,8 @@ class PyPDFAdapter:
                         ExtractionIssue(
                             code="text_bbox_unavailable",
                             message=(
-                                "Only the reported text origin "
-                                "is available. The bounding box "
-                                "has zero width and height."
+                                "Text bounding box is not available "
+                                "from the current extraction method."
                             ),
                             page_number=page_number,
                             element_id=fragment_id,

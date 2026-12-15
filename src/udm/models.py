@@ -44,7 +44,7 @@ class ReconstructionScope:
 class UnifiedDocument:
     """Unified representation of a reconstructed document."""
 
-    schema_version: Literal["1.0"] = "1.0"
+    schema_version: Literal["1.1"] = "1.1"
 
     physical: PhysicalDocument = field(default_factory=PhysicalDocument)
 

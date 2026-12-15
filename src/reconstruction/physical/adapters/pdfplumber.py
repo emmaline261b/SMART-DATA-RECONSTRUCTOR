@@ -178,6 +178,7 @@ class PDFPlumberAdapter:
                                 bbox=bbox,
                                 style_id=style_id,
                                 rotation=self._rotation(char.get("matrix")),
+                                bbox_kind="typographic",
                             )
                         )
 

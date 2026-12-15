@@ -3,6 +3,7 @@ from typing import Literal
 
 from .geometry import (
     BoundingBox,
+    BoundingBoxKind,
     PageGeometry,
     CharacterGeometry,
     GlyphGeometry,
@@ -20,10 +21,27 @@ class TextFragment:
 
     id: str
     text: str
-    bbox: BoundingBox
+    bbox: BoundingBox | None
 
     style_id: str | None = None
     rotation: float | None = None
+    bbox_kind: BoundingBoxKind | None = None
+
+    def __post_init__(self) -> None:
+
+        if self.bbox is None:
+
+            if self.bbox_kind is not None:
+
+                raise ValueError("Missing bounding box cannot have a kind")
+
+        elif self.bbox_kind is None:
+
+            object.__setattr__(
+                self,
+                "bbox_kind",
+                "unknown",
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -116,4 +134,6 @@ class PhysicalDocument:
 
     styles: StyleRegistry = field(default_factory=StyleRegistry)
 
-    resources: dict[str, DocumentResource] = field(default_factory=dict[str, DocumentResource])
+    resources: dict[str, DocumentResource] = field(
+        default_factory=dict[str, DocumentResource]
+    )

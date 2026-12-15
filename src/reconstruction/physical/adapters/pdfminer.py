@@ -245,6 +245,7 @@ class PDFMinerAdapter:
                                 bbox=bbox,
                                 style_id=style_id,
                                 rotation=rotation_angle,
+                                bbox_kind="typographic",
                             )
                         )
 

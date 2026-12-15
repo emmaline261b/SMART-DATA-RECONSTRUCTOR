@@ -213,6 +213,7 @@ class ReferenceGenerator:
                                 bbox=transform.bbox(metrics.typographic_bbox),
                                 style_id=style_id,
                                 rotation=(element.rotation + page_spec.rotation) % 360,
+                                bbox_kind="typographic",
                             )
 
                             page.text_fragments.append(fragment)
@@ -222,20 +223,29 @@ class ReferenceGenerator:
                                     text_offset=character.text_offset,
                                     bbox=transform.bbox(character.typographic_bbox),
                                     origin=transform.point(character.origin),
+                                    bbox_kind="typographic",
                                 )
                                 for character in metrics.characters
                             )
 
                             glyphs = tuple(
                                 GlyphGeometry(
-                                    bbox=transform.bbox(character.ink_bbox),
+                                    bbox=(
+                                        transform.bbox(character.ink_bbox)
+                                        if character.ink_bbox is not None
+                                        else None
+                                    ),
                                     glyph_id=None,
                                     origin=transform.point(character.origin),
                                     text_start=character.text_offset,
                                     text_end=character.text_offset + 1,
+                                    bbox_kind=(
+                                        "ink"
+                                        if character.ink_bbox is not None
+                                        else None
+                                    ),
                                 )
                                 for character in metrics.characters
-                                if character.ink_bbox is not None
                             )
 
                             details = page.text_geometry_details
