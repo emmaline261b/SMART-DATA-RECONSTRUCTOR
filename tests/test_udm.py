@@ -382,7 +382,7 @@ class TestUDM:
         result = to_dict(document)
 
         assert result["__type__"] == "UnifiedDocument"
-        assert result["schema_version"] == "1.0"
+        assert result["schema_version"] == "1.1"
 
     def test_json_serialization(
         self,
@@ -391,7 +391,7 @@ class TestUDM:
 
         result = json.loads(to_json(document))
 
-        assert result["schema_version"] == "1.0"
+        assert result["schema_version"] == "1.1"
 
         paragraph = result["logical"]["elements"]["logical.paragraph_1"]
 
