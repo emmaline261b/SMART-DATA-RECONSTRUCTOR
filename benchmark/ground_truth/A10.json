@@ -1,0 +1,3628 @@
+{
+  "__type__": "UnifiedDocument",
+  "schema_version": "1.0",
+  "physical": {
+    "__type__": "PhysicalDocument",
+    "pages": [
+      {
+        "__type__": "PhysicalPage",
+        "id": "physical.page_1",
+        "page_number": 1,
+        "geometry": {
+          "__type__": "PageGeometry",
+          "width": 595.2756,
+          "height": 841.8898,
+          "rotation": 0
+        },
+        "text_fragments": [
+          {
+            "__type__": "TextFragment",
+            "id": "physical.page_1.text_1",
+            "text": "Page geometry sample",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 100.0,
+              "y0": 110.947265625,
+              "x1": 202.83203125,
+              "y1": 122.119140625
+            },
+            "style_id": "style.text_1",
+            "rotation": 0.0
+          }
+        ],
+        "graphic_elements": [
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.rectangle_1",
+            "kind": "rectangle",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 100.0,
+              "y0": 150.0,
+              "x1": 300.0,
+              "y1": 250.0
+            },
+            "style_id": "style.graphic_1",
+            "resource_id": null
+          }
+        ],
+        "text_geometry_details": {
+          "physical.page_1.text_1": {
+            "__type__": "TextGeometryDetails",
+            "fragment_id": "physical.page_1.text_1",
+            "characters": [
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 0,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 100.0,
+                  "y0": 110.947265625,
+                  "x1": 106.669921875,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 100.0,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 1,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 106.669921875,
+                  "y0": 110.947265625,
+                  "x1": 112.2314453125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 106.669921875,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 2,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 112.2314453125,
+                  "y0": 110.947265625,
+                  "x1": 117.79296875,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 112.2314453125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 3,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 117.79296875,
+                  "y0": 110.947265625,
+                  "x1": 123.3544921875,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 117.79296875,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 4,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 123.3544921875,
+                  "y0": 110.947265625,
+                  "x1": 126.1328125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 123.3544921875,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 5,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 126.1328125,
+                  "y0": 110.947265625,
+                  "x1": 131.6943359375,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 126.1328125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 6,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 131.6943359375,
+                  "y0": 110.947265625,
+                  "x1": 137.255859375,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 131.6943359375,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 7,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 137.255859375,
+                  "y0": 110.947265625,
+                  "x1": 142.8173828125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 137.255859375,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 8,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 142.8173828125,
+                  "y0": 110.947265625,
+                  "x1": 151.1474609375,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 142.8173828125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 9,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 151.1474609375,
+                  "y0": 110.947265625,
+                  "x1": 156.708984375,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 151.1474609375,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 10,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 156.708984375,
+                  "y0": 110.947265625,
+                  "x1": 159.4873046875,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 156.708984375,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 11,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 159.4873046875,
+                  "y0": 110.947265625,
+                  "x1": 162.8173828125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 159.4873046875,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 12,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 162.8173828125,
+                  "y0": 110.947265625,
+                  "x1": 167.8173828125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 162.8173828125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 13,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 167.8173828125,
+                  "y0": 110.947265625,
+                  "x1": 170.595703125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 167.8173828125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 14,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 170.595703125,
+                  "y0": 110.947265625,
+                  "x1": 175.595703125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 170.595703125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 15,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 175.595703125,
+                  "y0": 110.947265625,
+                  "x1": 181.1572265625,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 175.595703125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 16,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 181.1572265625,
+                  "y0": 110.947265625,
+                  "x1": 189.4873046875,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 181.1572265625,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 17,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 189.4873046875,
+                  "y0": 110.947265625,
+                  "x1": 195.048828125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 189.4873046875,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 18,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 195.048828125,
+                  "y0": 110.947265625,
+                  "x1": 197.2705078125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 195.048828125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 19,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 197.2705078125,
+                  "y0": 110.947265625,
+                  "x1": 202.83203125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 197.2705078125,
+                  "y": 120.0
+                }
+              }
+            ],
+            "glyphs": [
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 100.771484375,
+                  "y0": 112.841796875,
+                  "x1": 106.2353515625,
+                  "y1": 120.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 100.0,
+                  "y": 120.0
+                },
+                "text_start": 0,
+                "text_end": 1
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 107.03125,
+                  "y0": 114.697265625,
+                  "x1": 111.806640625,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 106.669921875,
+                  "y": 120.0
+                },
+                "text_start": 1,
+                "text_end": 2
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 112.5537109375,
+                  "y0": 114.697265625,
+                  "x1": 117.1240234375,
+                  "y1": 122.1044921875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 112.2314453125,
+                  "y": 120.0
+                },
+                "text_start": 2,
+                "text_end": 3
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 118.1591796875,
+                  "y0": 114.697265625,
+                  "x1": 122.939453125,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 117.79296875,
+                  "y": 120.0
+                },
+                "text_start": 3,
+                "text_end": 4
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 126.455078125,
+                  "y0": 114.697265625,
+                  "x1": 131.025390625,
+                  "y1": 122.1044921875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 126.1328125,
+                  "y": 120.0
+                },
+                "text_start": 5,
+                "text_end": 6
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 132.060546875,
+                  "y0": 114.697265625,
+                  "x1": 136.8408203125,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 131.6943359375,
+                  "y": 120.0
+                },
+                "text_start": 6,
+                "text_end": 7
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 137.587890625,
+                  "y0": 114.697265625,
+                  "x1": 142.4462890625,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 137.255859375,
+                  "y": 120.0
+                },
+                "text_start": 7,
+                "text_end": 8
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 143.4765625,
+                  "y0": 114.697265625,
+                  "x1": 150.5029296875,
+                  "y1": 120.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 142.8173828125,
+                  "y": 120.0
+                },
+                "text_start": 8,
+                "text_end": 9
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 151.513671875,
+                  "y0": 114.697265625,
+                  "x1": 156.2939453125,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 151.1474609375,
+                  "y": 120.0
+                },
+                "text_start": 9,
+                "text_end": 10
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 156.884765625,
+                  "y0": 113.0029296875,
+                  "x1": 159.4140625,
+                  "y1": 120.068359375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 156.708984375,
+                  "y": 120.0
+                },
+                "text_start": 10,
+                "text_end": 11
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 160.13671875,
+                  "y0": 114.697265625,
+                  "x1": 162.9541015625,
+                  "y1": 120.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 159.4873046875,
+                  "y": 120.0
+                },
+                "text_start": 11,
+                "text_end": 12
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 162.978515625,
+                  "y0": 114.814453125,
+                  "x1": 167.7294921875,
+                  "y1": 122.1044921875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 162.8173828125,
+                  "y": 120.0
+                },
+                "text_start": 12,
+                "text_end": 13
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 170.9033203125,
+                  "y0": 114.697265625,
+                  "x1": 175.2099609375,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 170.595703125,
+                  "y": 120.0
+                },
+                "text_start": 14,
+                "text_end": 15
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 175.95703125,
+                  "y0": 114.697265625,
+                  "x1": 180.732421875,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 175.595703125,
+                  "y": 120.0
+                },
+                "text_start": 15,
+                "text_end": 16
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 181.81640625,
+                  "y0": 114.697265625,
+                  "x1": 188.8427734375,
+                  "y1": 120.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 181.1572265625,
+                  "y": 120.0
+                },
+                "text_start": 16,
+                "text_end": 17
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 190.146484375,
+                  "y0": 114.697265625,
+                  "x1": 194.6484375,
+                  "y1": 121.9873046875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 189.4873046875,
+                  "y": 120.0
+                },
+                "text_start": 17,
+                "text_end": 18
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 195.6884765625,
+                  "y0": 112.841796875,
+                  "x1": 196.5673828125,
+                  "y1": 120.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 195.048828125,
+                  "y": 120.0
+                },
+                "text_start": 18,
+                "text_end": 19
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 197.63671875,
+                  "y0": 114.697265625,
+                  "x1": 202.4169921875,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 197.2705078125,
+                  "y": 120.0
+                },
+                "text_start": 19,
+                "text_end": 20
+              }
+            ]
+          }
+        }
+      },
+      {
+        "__type__": "PhysicalPage",
+        "id": "physical.page_2",
+        "page_number": 2,
+        "geometry": {
+          "__type__": "PageGeometry",
+          "width": 600.0,
+          "height": 800.0,
+          "rotation": 0
+        },
+        "text_fragments": [
+          {
+            "__type__": "TextFragment",
+            "id": "physical.page_2.text_1",
+            "text": "Page geometry sample",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 100.0,
+              "y0": 110.947265625,
+              "x1": 202.83203125,
+              "y1": 122.119140625
+            },
+            "style_id": "style.text_1",
+            "rotation": 0.0
+          }
+        ],
+        "graphic_elements": [
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_2.rectangle_1",
+            "kind": "rectangle",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 100.0,
+              "y0": 150.0,
+              "x1": 300.0,
+              "y1": 250.0
+            },
+            "style_id": "style.graphic_1",
+            "resource_id": null
+          }
+        ],
+        "text_geometry_details": {
+          "physical.page_2.text_1": {
+            "__type__": "TextGeometryDetails",
+            "fragment_id": "physical.page_2.text_1",
+            "characters": [
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 0,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 100.0,
+                  "y0": 110.947265625,
+                  "x1": 106.669921875,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 100.0,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 1,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 106.669921875,
+                  "y0": 110.947265625,
+                  "x1": 112.2314453125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 106.669921875,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 2,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 112.2314453125,
+                  "y0": 110.947265625,
+                  "x1": 117.79296875,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 112.2314453125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 3,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 117.79296875,
+                  "y0": 110.947265625,
+                  "x1": 123.3544921875,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 117.79296875,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 4,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 123.3544921875,
+                  "y0": 110.947265625,
+                  "x1": 126.1328125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 123.3544921875,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 5,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 126.1328125,
+                  "y0": 110.947265625,
+                  "x1": 131.6943359375,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 126.1328125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 6,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 131.6943359375,
+                  "y0": 110.947265625,
+                  "x1": 137.255859375,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 131.6943359375,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 7,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 137.255859375,
+                  "y0": 110.947265625,
+                  "x1": 142.8173828125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 137.255859375,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 8,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 142.8173828125,
+                  "y0": 110.947265625,
+                  "x1": 151.1474609375,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 142.8173828125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 9,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 151.1474609375,
+                  "y0": 110.947265625,
+                  "x1": 156.708984375,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 151.1474609375,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 10,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 156.708984375,
+                  "y0": 110.947265625,
+                  "x1": 159.4873046875,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 156.708984375,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 11,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 159.4873046875,
+                  "y0": 110.947265625,
+                  "x1": 162.8173828125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 159.4873046875,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 12,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 162.8173828125,
+                  "y0": 110.947265625,
+                  "x1": 167.8173828125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 162.8173828125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 13,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 167.8173828125,
+                  "y0": 110.947265625,
+                  "x1": 170.595703125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 167.8173828125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 14,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 170.595703125,
+                  "y0": 110.947265625,
+                  "x1": 175.595703125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 170.595703125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 15,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 175.595703125,
+                  "y0": 110.947265625,
+                  "x1": 181.1572265625,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 175.595703125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 16,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 181.1572265625,
+                  "y0": 110.947265625,
+                  "x1": 189.4873046875,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 181.1572265625,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 17,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 189.4873046875,
+                  "y0": 110.947265625,
+                  "x1": 195.048828125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 189.4873046875,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 18,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 195.048828125,
+                  "y0": 110.947265625,
+                  "x1": 197.2705078125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 195.048828125,
+                  "y": 120.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 19,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 197.2705078125,
+                  "y0": 110.947265625,
+                  "x1": 202.83203125,
+                  "y1": 122.119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 197.2705078125,
+                  "y": 120.0
+                }
+              }
+            ],
+            "glyphs": [
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 100.771484375,
+                  "y0": 112.841796875,
+                  "x1": 106.2353515625,
+                  "y1": 120.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 100.0,
+                  "y": 120.0
+                },
+                "text_start": 0,
+                "text_end": 1
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 107.03125,
+                  "y0": 114.697265625,
+                  "x1": 111.806640625,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 106.669921875,
+                  "y": 120.0
+                },
+                "text_start": 1,
+                "text_end": 2
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 112.5537109375,
+                  "y0": 114.697265625,
+                  "x1": 117.1240234375,
+                  "y1": 122.1044921875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 112.2314453125,
+                  "y": 120.0
+                },
+                "text_start": 2,
+                "text_end": 3
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 118.1591796875,
+                  "y0": 114.697265625,
+                  "x1": 122.939453125,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 117.79296875,
+                  "y": 120.0
+                },
+                "text_start": 3,
+                "text_end": 4
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 126.455078125,
+                  "y0": 114.697265625,
+                  "x1": 131.025390625,
+                  "y1": 122.1044921875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 126.1328125,
+                  "y": 120.0
+                },
+                "text_start": 5,
+                "text_end": 6
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 132.060546875,
+                  "y0": 114.697265625,
+                  "x1": 136.8408203125,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 131.6943359375,
+                  "y": 120.0
+                },
+                "text_start": 6,
+                "text_end": 7
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 137.587890625,
+                  "y0": 114.697265625,
+                  "x1": 142.4462890625,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 137.255859375,
+                  "y": 120.0
+                },
+                "text_start": 7,
+                "text_end": 8
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 143.4765625,
+                  "y0": 114.697265625,
+                  "x1": 150.5029296875,
+                  "y1": 120.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 142.8173828125,
+                  "y": 120.0
+                },
+                "text_start": 8,
+                "text_end": 9
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 151.513671875,
+                  "y0": 114.697265625,
+                  "x1": 156.2939453125,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 151.1474609375,
+                  "y": 120.0
+                },
+                "text_start": 9,
+                "text_end": 10
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 156.884765625,
+                  "y0": 113.0029296875,
+                  "x1": 159.4140625,
+                  "y1": 120.068359375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 156.708984375,
+                  "y": 120.0
+                },
+                "text_start": 10,
+                "text_end": 11
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 160.13671875,
+                  "y0": 114.697265625,
+                  "x1": 162.9541015625,
+                  "y1": 120.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 159.4873046875,
+                  "y": 120.0
+                },
+                "text_start": 11,
+                "text_end": 12
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 162.978515625,
+                  "y0": 114.814453125,
+                  "x1": 167.7294921875,
+                  "y1": 122.1044921875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 162.8173828125,
+                  "y": 120.0
+                },
+                "text_start": 12,
+                "text_end": 13
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 170.9033203125,
+                  "y0": 114.697265625,
+                  "x1": 175.2099609375,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 170.595703125,
+                  "y": 120.0
+                },
+                "text_start": 14,
+                "text_end": 15
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 175.95703125,
+                  "y0": 114.697265625,
+                  "x1": 180.732421875,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 175.595703125,
+                  "y": 120.0
+                },
+                "text_start": 15,
+                "text_end": 16
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 181.81640625,
+                  "y0": 114.697265625,
+                  "x1": 188.8427734375,
+                  "y1": 120.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 181.1572265625,
+                  "y": 120.0
+                },
+                "text_start": 16,
+                "text_end": 17
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 190.146484375,
+                  "y0": 114.697265625,
+                  "x1": 194.6484375,
+                  "y1": 121.9873046875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 189.4873046875,
+                  "y": 120.0
+                },
+                "text_start": 17,
+                "text_end": 18
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 195.6884765625,
+                  "y0": 112.841796875,
+                  "x1": 196.5673828125,
+                  "y1": 120.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 195.048828125,
+                  "y": 120.0
+                },
+                "text_start": 18,
+                "text_end": 19
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 197.63671875,
+                  "y0": 114.697265625,
+                  "x1": 202.4169921875,
+                  "y1": 120.1171875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 197.2705078125,
+                  "y": 120.0
+                },
+                "text_start": 19,
+                "text_end": 20
+              }
+            ]
+          }
+        }
+      },
+      {
+        "__type__": "PhysicalPage",
+        "id": "physical.page_3",
+        "page_number": 3,
+        "geometry": {
+          "__type__": "PageGeometry",
+          "width": 510.0,
+          "height": 740.0,
+          "rotation": 0
+        },
+        "text_fragments": [
+          {
+            "__type__": "TextFragment",
+            "id": "physical.page_3.text_1",
+            "text": "Page geometry sample",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 60.0,
+              "y0": 59.05746562499996,
+              "x1": 162.83203125,
+              "y1": 70.22934062499996
+            },
+            "style_id": "style.text_1",
+            "rotation": 0.0
+          }
+        ],
+        "graphic_elements": [
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_3.rectangle_1",
+            "kind": "rectangle",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 60.0,
+              "y0": 98.11019999999996,
+              "x1": 260.0,
+              "y1": 198.11019999999996
+            },
+            "style_id": "style.graphic_1",
+            "resource_id": null
+          }
+        ],
+        "text_geometry_details": {
+          "physical.page_3.text_1": {
+            "__type__": "TextGeometryDetails",
+            "fragment_id": "physical.page_3.text_1",
+            "characters": [
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 0,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 60.0,
+                  "y0": 59.05746562499996,
+                  "x1": 66.669921875,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 60.0,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 1,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 66.669921875,
+                  "y0": 59.05746562499996,
+                  "x1": 72.2314453125,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 66.669921875,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 2,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 72.2314453125,
+                  "y0": 59.05746562499996,
+                  "x1": 77.79296875,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 72.2314453125,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 3,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 77.79296875,
+                  "y0": 59.05746562499996,
+                  "x1": 83.3544921875,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 77.79296875,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 4,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 83.3544921875,
+                  "y0": 59.05746562499996,
+                  "x1": 86.1328125,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 83.3544921875,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 5,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 86.1328125,
+                  "y0": 59.05746562499996,
+                  "x1": 91.6943359375,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 86.1328125,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 6,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 91.6943359375,
+                  "y0": 59.05746562499996,
+                  "x1": 97.255859375,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 91.6943359375,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 7,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 97.255859375,
+                  "y0": 59.05746562499996,
+                  "x1": 102.8173828125,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 97.255859375,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 8,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 102.8173828125,
+                  "y0": 59.05746562499996,
+                  "x1": 111.1474609375,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 102.8173828125,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 9,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 111.1474609375,
+                  "y0": 59.05746562499996,
+                  "x1": 116.708984375,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 111.1474609375,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 10,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 116.708984375,
+                  "y0": 59.05746562499996,
+                  "x1": 119.4873046875,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 116.708984375,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 11,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 119.4873046875,
+                  "y0": 59.05746562499996,
+                  "x1": 122.8173828125,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 119.4873046875,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 12,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 122.8173828125,
+                  "y0": 59.05746562499996,
+                  "x1": 127.8173828125,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 122.8173828125,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 13,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 127.8173828125,
+                  "y0": 59.05746562499996,
+                  "x1": 130.595703125,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 127.8173828125,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 14,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 130.595703125,
+                  "y0": 59.05746562499996,
+                  "x1": 135.595703125,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 130.595703125,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 15,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 135.595703125,
+                  "y0": 59.05746562499996,
+                  "x1": 141.1572265625,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 135.595703125,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 16,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 141.1572265625,
+                  "y0": 59.05746562499996,
+                  "x1": 149.4873046875,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 141.1572265625,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 17,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 149.4873046875,
+                  "y0": 59.05746562499996,
+                  "x1": 155.048828125,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 149.4873046875,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 18,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 155.048828125,
+                  "y0": 59.05746562499996,
+                  "x1": 157.2705078125,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 155.048828125,
+                  "y": 68.11019999999996
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 19,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 157.2705078125,
+                  "y0": 59.05746562499996,
+                  "x1": 162.83203125,
+                  "y1": 70.22934062499996
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 157.2705078125,
+                  "y": 68.11019999999996
+                }
+              }
+            ],
+            "glyphs": [
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 60.771484375,
+                  "y0": 60.95199687499996,
+                  "x1": 66.2353515625,
+                  "y1": 68.11019999999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 60.0,
+                  "y": 68.11019999999996
+                },
+                "text_start": 0,
+                "text_end": 1
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 67.03125,
+                  "y0": 62.80746562499996,
+                  "x1": 71.806640625,
+                  "y1": 68.22738749999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 66.669921875,
+                  "y": 68.11019999999996
+                },
+                "text_start": 1,
+                "text_end": 2
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 72.5537109375,
+                  "y0": 62.80746562499996,
+                  "x1": 77.1240234375,
+                  "y1": 70.21469218749996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 72.2314453125,
+                  "y": 68.11019999999996
+                },
+                "text_start": 2,
+                "text_end": 3
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 78.1591796875,
+                  "y0": 62.80746562499996,
+                  "x1": 82.939453125,
+                  "y1": 68.22738749999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 77.79296875,
+                  "y": 68.11019999999996
+                },
+                "text_start": 3,
+                "text_end": 4
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 86.455078125,
+                  "y0": 62.80746562499996,
+                  "x1": 91.025390625,
+                  "y1": 70.21469218749996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 86.1328125,
+                  "y": 68.11019999999996
+                },
+                "text_start": 5,
+                "text_end": 6
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 92.060546875,
+                  "y0": 62.80746562499996,
+                  "x1": 96.8408203125,
+                  "y1": 68.22738749999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 91.6943359375,
+                  "y": 68.11019999999996
+                },
+                "text_start": 6,
+                "text_end": 7
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 97.587890625,
+                  "y0": 62.80746562499996,
+                  "x1": 102.4462890625,
+                  "y1": 68.22738749999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 97.255859375,
+                  "y": 68.11019999999996
+                },
+                "text_start": 7,
+                "text_end": 8
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 103.4765625,
+                  "y0": 62.80746562499996,
+                  "x1": 110.5029296875,
+                  "y1": 68.11019999999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 102.8173828125,
+                  "y": 68.11019999999996
+                },
+                "text_start": 8,
+                "text_end": 9
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 111.513671875,
+                  "y0": 62.80746562499996,
+                  "x1": 116.2939453125,
+                  "y1": 68.22738749999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 111.1474609375,
+                  "y": 68.11019999999996
+                },
+                "text_start": 9,
+                "text_end": 10
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 116.884765625,
+                  "y0": 61.11312968749996,
+                  "x1": 119.4140625,
+                  "y1": 68.17855937499996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 116.708984375,
+                  "y": 68.11019999999996
+                },
+                "text_start": 10,
+                "text_end": 11
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 120.13671875,
+                  "y0": 62.80746562499996,
+                  "x1": 122.9541015625,
+                  "y1": 68.11019999999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 119.4873046875,
+                  "y": 68.11019999999996
+                },
+                "text_start": 11,
+                "text_end": 12
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 122.978515625,
+                  "y0": 62.92465312499996,
+                  "x1": 127.7294921875,
+                  "y1": 70.21469218749996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 122.8173828125,
+                  "y": 68.11019999999996
+                },
+                "text_start": 12,
+                "text_end": 13
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 130.9033203125,
+                  "y0": 62.80746562499996,
+                  "x1": 135.2099609375,
+                  "y1": 68.22738749999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 130.595703125,
+                  "y": 68.11019999999996
+                },
+                "text_start": 14,
+                "text_end": 15
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 135.95703125,
+                  "y0": 62.80746562499996,
+                  "x1": 140.732421875,
+                  "y1": 68.22738749999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 135.595703125,
+                  "y": 68.11019999999996
+                },
+                "text_start": 15,
+                "text_end": 16
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 141.81640625,
+                  "y0": 62.80746562499996,
+                  "x1": 148.8427734375,
+                  "y1": 68.11019999999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 141.1572265625,
+                  "y": 68.11019999999996
+                },
+                "text_start": 16,
+                "text_end": 17
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 150.146484375,
+                  "y0": 62.80746562499996,
+                  "x1": 154.6484375,
+                  "y1": 70.09750468749996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 149.4873046875,
+                  "y": 68.11019999999996
+                },
+                "text_start": 17,
+                "text_end": 18
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 155.6884765625,
+                  "y0": 60.95199687499996,
+                  "x1": 156.5673828125,
+                  "y1": 68.11019999999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 155.048828125,
+                  "y": 68.11019999999996
+                },
+                "text_start": 18,
+                "text_end": 19
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 157.63671875,
+                  "y0": 62.80746562499996,
+                  "x1": 162.4169921875,
+                  "y1": 68.22738749999996
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 157.2705078125,
+                  "y": 68.11019999999996
+                },
+                "text_start": 19,
+                "text_end": 20
+              }
+            ]
+          }
+        }
+      },
+      {
+        "__type__": "PhysicalPage",
+        "id": "physical.page_4",
+        "page_number": 4,
+        "geometry": {
+          "__type__": "PageGeometry",
+          "width": 1190.5512,
+          "height": 1683.7796,
+          "rotation": 0
+        },
+        "text_fragments": [
+          {
+            "__type__": "TextFragment",
+            "id": "physical.page_4.text_1",
+            "text": "Page geometry sample",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 200.0,
+              "y0": 221.89453125,
+              "x1": 405.6640625,
+              "y1": 244.23828125
+            },
+            "style_id": "style.text_2",
+            "rotation": 0.0
+          }
+        ],
+        "graphic_elements": [
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_4.rectangle_1",
+            "kind": "rectangle",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 200.0,
+              "y0": 300.0,
+              "x1": 600.0,
+              "y1": 500.0
+            },
+            "style_id": "style.graphic_2",
+            "resource_id": null
+          }
+        ],
+        "text_geometry_details": {
+          "physical.page_4.text_1": {
+            "__type__": "TextGeometryDetails",
+            "fragment_id": "physical.page_4.text_1",
+            "characters": [
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 0,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 200.0,
+                  "y0": 221.89453125,
+                  "x1": 213.33984375,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 200.0,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 1,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 213.33984375,
+                  "y0": 221.89453125,
+                  "x1": 224.462890625,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 213.33984375,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 2,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 224.462890625,
+                  "y0": 221.89453125,
+                  "x1": 235.5859375,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 224.462890625,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 3,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 235.5859375,
+                  "y0": 221.89453125,
+                  "x1": 246.708984375,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 235.5859375,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 4,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 246.708984375,
+                  "y0": 221.89453125,
+                  "x1": 252.265625,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 246.708984375,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 5,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 252.265625,
+                  "y0": 221.89453125,
+                  "x1": 263.388671875,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 252.265625,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 6,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 263.388671875,
+                  "y0": 221.89453125,
+                  "x1": 274.51171875,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 263.388671875,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 7,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 274.51171875,
+                  "y0": 221.89453125,
+                  "x1": 285.634765625,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 274.51171875,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 8,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 285.634765625,
+                  "y0": 221.89453125,
+                  "x1": 302.294921875,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 285.634765625,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 9,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 302.294921875,
+                  "y0": 221.89453125,
+                  "x1": 313.41796875,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 302.294921875,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 10,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 313.41796875,
+                  "y0": 221.89453125,
+                  "x1": 318.974609375,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 313.41796875,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 11,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 318.974609375,
+                  "y0": 221.89453125,
+                  "x1": 325.634765625,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 318.974609375,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 12,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 325.634765625,
+                  "y0": 221.89453125,
+                  "x1": 335.634765625,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 325.634765625,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 13,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 335.634765625,
+                  "y0": 221.89453125,
+                  "x1": 341.19140625,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 335.634765625,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 14,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 341.19140625,
+                  "y0": 221.89453125,
+                  "x1": 351.19140625,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 341.19140625,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 15,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 351.19140625,
+                  "y0": 221.89453125,
+                  "x1": 362.314453125,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 351.19140625,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 16,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 362.314453125,
+                  "y0": 221.89453125,
+                  "x1": 378.974609375,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 362.314453125,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 17,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 378.974609375,
+                  "y0": 221.89453125,
+                  "x1": 390.09765625,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 378.974609375,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 18,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 390.09765625,
+                  "y0": 221.89453125,
+                  "x1": 394.541015625,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 390.09765625,
+                  "y": 240.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 19,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 394.541015625,
+                  "y0": 221.89453125,
+                  "x1": 405.6640625,
+                  "y1": 244.23828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 394.541015625,
+                  "y": 240.0
+                }
+              }
+            ],
+            "glyphs": [
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 201.54296875,
+                  "y0": 225.68359375,
+                  "x1": 212.470703125,
+                  "y1": 240.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 200.0,
+                  "y": 240.0
+                },
+                "text_start": 0,
+                "text_end": 1
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 214.0625,
+                  "y0": 229.39453125,
+                  "x1": 223.61328125,
+                  "y1": 240.234375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 213.33984375,
+                  "y": 240.0
+                },
+                "text_start": 1,
+                "text_end": 2
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 225.107421875,
+                  "y0": 229.39453125,
+                  "x1": 234.248046875,
+                  "y1": 244.208984375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 224.462890625,
+                  "y": 240.0
+                },
+                "text_start": 2,
+                "text_end": 3
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 236.318359375,
+                  "y0": 229.39453125,
+                  "x1": 245.87890625,
+                  "y1": 240.234375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 235.5859375,
+                  "y": 240.0
+                },
+                "text_start": 3,
+                "text_end": 4
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 252.91015625,
+                  "y0": 229.39453125,
+                  "x1": 262.05078125,
+                  "y1": 244.208984375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 252.265625,
+                  "y": 240.0
+                },
+                "text_start": 5,
+                "text_end": 6
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 264.12109375,
+                  "y0": 229.39453125,
+                  "x1": 273.681640625,
+                  "y1": 240.234375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 263.388671875,
+                  "y": 240.0
+                },
+                "text_start": 6,
+                "text_end": 7
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 275.17578125,
+                  "y0": 229.39453125,
+                  "x1": 284.892578125,
+                  "y1": 240.234375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 274.51171875,
+                  "y": 240.0
+                },
+                "text_start": 7,
+                "text_end": 8
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 286.953125,
+                  "y0": 229.39453125,
+                  "x1": 301.005859375,
+                  "y1": 240.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 285.634765625,
+                  "y": 240.0
+                },
+                "text_start": 8,
+                "text_end": 9
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 303.02734375,
+                  "y0": 229.39453125,
+                  "x1": 312.587890625,
+                  "y1": 240.234375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 302.294921875,
+                  "y": 240.0
+                },
+                "text_start": 9,
+                "text_end": 10
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 313.76953125,
+                  "y0": 226.005859375,
+                  "x1": 318.828125,
+                  "y1": 240.13671875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 313.41796875,
+                  "y": 240.0
+                },
+                "text_start": 10,
+                "text_end": 11
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 320.2734375,
+                  "y0": 229.39453125,
+                  "x1": 325.908203125,
+                  "y1": 240.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 318.974609375,
+                  "y": 240.0
+                },
+                "text_start": 11,
+                "text_end": 12
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 325.95703125,
+                  "y0": 229.62890625,
+                  "x1": 335.458984375,
+                  "y1": 244.208984375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 325.634765625,
+                  "y": 240.0
+                },
+                "text_start": 12,
+                "text_end": 13
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 341.806640625,
+                  "y0": 229.39453125,
+                  "x1": 350.419921875,
+                  "y1": 240.234375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 341.19140625,
+                  "y": 240.0
+                },
+                "text_start": 14,
+                "text_end": 15
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 351.9140625,
+                  "y0": 229.39453125,
+                  "x1": 361.46484375,
+                  "y1": 240.234375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 351.19140625,
+                  "y": 240.0
+                },
+                "text_start": 15,
+                "text_end": 16
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 363.6328125,
+                  "y0": 229.39453125,
+                  "x1": 377.685546875,
+                  "y1": 240.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 362.314453125,
+                  "y": 240.0
+                },
+                "text_start": 16,
+                "text_end": 17
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 380.29296875,
+                  "y0": 229.39453125,
+                  "x1": 389.296875,
+                  "y1": 243.974609375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 378.974609375,
+                  "y": 240.0
+                },
+                "text_start": 17,
+                "text_end": 18
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 391.376953125,
+                  "y0": 225.68359375,
+                  "x1": 393.134765625,
+                  "y1": 240.0
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 390.09765625,
+                  "y": 240.0
+                },
+                "text_start": 18,
+                "text_end": 19
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 395.2734375,
+                  "y0": 229.39453125,
+                  "x1": 404.833984375,
+                  "y1": 240.234375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 394.541015625,
+                  "y": 240.0
+                },
+                "text_start": 19,
+                "text_end": 20
+              }
+            ]
+          }
+        }
+      },
+      {
+        "__type__": "PhysicalPage",
+        "id": "physical.page_5",
+        "page_number": 5,
+        "geometry": {
+          "__type__": "PageGeometry",
+          "width": 1080.0,
+          "height": 780.0,
+          "rotation": 90
+        },
+        "text_fragments": [
+          {
+            "__type__": "TextFragment",
+            "id": "physical.page_5.text_1",
+            "text": "Page geometry sample",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 956.8212890625,
+              "y0": 90.0,
+              "x1": 973.5791015625,
+              "y1": 244.248046875
+            },
+            "style_id": "style.text_3",
+            "rotation": 90.0
+          }
+        ],
+        "graphic_elements": [
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_5.rectangle_1",
+            "kind": "rectangle",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 765.0,
+              "y0": 90.0,
+              "x1": 915.0,
+              "y1": 390.0
+            },
+            "style_id": "style.graphic_3",
+            "resource_id": null
+          }
+        ],
+        "text_geometry_details": {
+          "physical.page_5.text_1": {
+            "__type__": "TextGeometryDetails",
+            "fragment_id": "physical.page_5.text_1",
+            "characters": [
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 0,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 90.0,
+                  "x1": 973.5791015625,
+                  "y1": 100.0048828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 90.0
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 1,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 100.0048828125,
+                  "x1": 973.5791015625,
+                  "y1": 108.34716796875
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 100.0048828125
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 2,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 108.34716796875,
+                  "x1": 973.5791015625,
+                  "y1": 116.689453125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 108.34716796875
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 3,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 116.689453125,
+                  "x1": 973.5791015625,
+                  "y1": 125.03173828125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 116.689453125
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 4,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 125.03173828125,
+                  "x1": 973.5791015625,
+                  "y1": 129.19921875
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 125.03173828125
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 5,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 129.19921875,
+                  "x1": 973.5791015625,
+                  "y1": 137.54150390625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 129.19921875
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 6,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 137.54150390625,
+                  "x1": 973.5791015625,
+                  "y1": 145.8837890625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 137.54150390625
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 7,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 145.8837890625,
+                  "x1": 973.5791015625,
+                  "y1": 154.22607421875
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 145.8837890625
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 8,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 154.22607421875,
+                  "x1": 973.5791015625,
+                  "y1": 166.72119140625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 154.22607421875
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 9,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 166.72119140625,
+                  "x1": 973.5791015625,
+                  "y1": 175.0634765625
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 166.72119140625
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 10,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 175.0634765625,
+                  "x1": 973.5791015625,
+                  "y1": 179.23095703125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 175.0634765625
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 11,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 179.23095703125,
+                  "x1": 973.5791015625,
+                  "y1": 184.22607421875
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 179.23095703125
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 12,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 184.22607421875,
+                  "x1": 973.5791015625,
+                  "y1": 191.72607421875
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 184.22607421875
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 13,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 191.72607421875,
+                  "x1": 973.5791015625,
+                  "y1": 195.8935546875
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 191.72607421875
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 14,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 195.8935546875,
+                  "x1": 973.5791015625,
+                  "y1": 203.3935546875
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 195.8935546875
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 15,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 203.3935546875,
+                  "x1": 973.5791015625,
+                  "y1": 211.73583984375
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 203.3935546875
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 16,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 211.73583984375,
+                  "x1": 973.5791015625,
+                  "y1": 224.23095703125
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 211.73583984375
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 17,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 224.23095703125,
+                  "x1": 973.5791015625,
+                  "y1": 232.5732421875
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 224.23095703125
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 18,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 232.5732421875,
+                  "x1": 973.5791015625,
+                  "y1": 235.90576171875
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 232.5732421875
+                }
+              },
+              {
+                "__type__": "CharacterGeometry",
+                "text_offset": 19,
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.8212890625,
+                  "y0": 235.90576171875,
+                  "x1": 973.5791015625,
+                  "y1": 244.248046875
+                },
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 235.90576171875
+                }
+              }
+            ],
+            "glyphs": [
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 960.0,
+                  "y0": 91.1572265625,
+                  "x1": 970.7373046875,
+                  "y1": 99.35302734375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 90.0
+                },
+                "text_start": 0,
+                "text_end": 1
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 959.82421875,
+                  "y0": 100.546875,
+                  "x1": 967.9541015625,
+                  "y1": 107.7099609375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 100.0048828125
+                },
+                "text_start": 1,
+                "text_end": 2
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.84326171875,
+                  "y0": 108.83056640625,
+                  "x1": 967.9541015625,
+                  "y1": 115.68603515625
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 108.34716796875
+                },
+                "text_start": 2,
+                "text_end": 3
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 959.82421875,
+                  "y0": 117.23876953125,
+                  "x1": 967.9541015625,
+                  "y1": 124.4091796875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 116.689453125
+                },
+                "text_start": 3,
+                "text_end": 4
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.84326171875,
+                  "y0": 129.6826171875,
+                  "x1": 967.9541015625,
+                  "y1": 136.5380859375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 129.19921875
+                },
+                "text_start": 5,
+                "text_end": 6
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 959.82421875,
+                  "y0": 138.0908203125,
+                  "x1": 967.9541015625,
+                  "y1": 145.26123046875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 137.54150390625
+                },
+                "text_start": 6,
+                "text_end": 7
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 959.82421875,
+                  "y0": 146.3818359375,
+                  "x1": 967.9541015625,
+                  "y1": 153.66943359375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 145.8837890625
+                },
+                "text_start": 7,
+                "text_end": 8
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 960.0,
+                  "y0": 155.21484375,
+                  "x1": 967.9541015625,
+                  "y1": 165.75439453125
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 154.22607421875
+                },
+                "text_start": 8,
+                "text_end": 9
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 959.82421875,
+                  "y0": 167.2705078125,
+                  "x1": 967.9541015625,
+                  "y1": 174.44091796875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 166.72119140625
+                },
+                "text_start": 9,
+                "text_end": 10
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 959.8974609375,
+                  "y0": 175.3271484375,
+                  "x1": 970.49560546875,
+                  "y1": 179.12109375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 175.0634765625
+                },
+                "text_start": 10,
+                "text_end": 11
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 960.0,
+                  "y0": 180.205078125,
+                  "x1": 967.9541015625,
+                  "y1": 184.43115234375
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 179.23095703125
+                },
+                "text_start": 11,
+                "text_end": 12
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 956.84326171875,
+                  "y0": 184.4677734375,
+                  "x1": 967.7783203125,
+                  "y1": 191.59423828125
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 184.22607421875
+                },
+                "text_start": 12,
+                "text_end": 13
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 959.82421875,
+                  "y0": 196.35498046875,
+                  "x1": 967.9541015625,
+                  "y1": 202.81494140625
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 195.8935546875
+                },
+                "text_start": 14,
+                "text_end": 15
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 959.82421875,
+                  "y0": 203.935546875,
+                  "x1": 967.9541015625,
+                  "y1": 211.0986328125
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 203.3935546875
+                },
+                "text_start": 15,
+                "text_end": 16
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 960.0,
+                  "y0": 212.724609375,
+                  "x1": 967.9541015625,
+                  "y1": 223.26416015625
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 211.73583984375
+                },
+                "text_start": 16,
+                "text_end": 17
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 957.01904296875,
+                  "y0": 225.2197265625,
+                  "x1": 967.9541015625,
+                  "y1": 231.97265625
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 224.23095703125
+                },
+                "text_start": 17,
+                "text_end": 18
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 960.0,
+                  "y0": 233.53271484375,
+                  "x1": 970.7373046875,
+                  "y1": 234.85107421875
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 232.5732421875
+                },
+                "text_start": 18,
+                "text_end": 19
+              },
+              {
+                "__type__": "GlyphGeometry",
+                "bbox": {
+                  "__type__": "BoundingBox",
+                  "x0": 959.82421875,
+                  "y0": 236.455078125,
+                  "x1": 967.9541015625,
+                  "y1": 243.62548828125
+                },
+                "glyph_id": null,
+                "origin": {
+                  "__type__": "Point",
+                  "x": 960.0,
+                  "y": 235.90576171875
+                },
+                "text_start": 19,
+                "text_end": 20
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "styles": {
+      "__type__": "StyleRegistry",
+      "text_styles": {
+        "style.text_1": {
+          "__type__": "TextStyle",
+          "font_name": "ArialMT",
+          "font_size": 10.0,
+          "bold": false,
+          "italic": false,
+          "underline": null,
+          "strikethrough": null,
+          "foreground_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "background_color": null,
+          "baseline_shift": 0.0,
+          "character_spacing": 0.0,
+          "word_spacing": 0.0,
+          "vertical_position": null
+        },
+        "style.text_2": {
+          "__type__": "TextStyle",
+          "font_name": "ArialMT",
+          "font_size": 20.0,
+          "bold": false,
+          "italic": false,
+          "underline": null,
+          "strikethrough": null,
+          "foreground_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "background_color": null,
+          "baseline_shift": 0.0,
+          "character_spacing": 0.0,
+          "word_spacing": 0.0,
+          "vertical_position": null
+        },
+        "style.text_3": {
+          "__type__": "TextStyle",
+          "font_name": "ArialMT",
+          "font_size": 15.0,
+          "bold": false,
+          "italic": false,
+          "underline": null,
+          "strikethrough": null,
+          "foreground_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "background_color": null,
+          "baseline_shift": 0.0,
+          "character_spacing": 0.0,
+          "word_spacing": 0.0,
+          "vertical_position": null
+        }
+      },
+      "graphic_styles": {
+        "style.graphic_1": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 1.0,
+          "dash_pattern": []
+        },
+        "style.graphic_2": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 2.0,
+          "dash_pattern": []
+        },
+        "style.graphic_3": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 1.5,
+          "dash_pattern": []
+        }
+      }
+    },
+    "resources": {}
+  },
+  "logical": {
+    "__type__": "LogicalDocument",
+    "elements": {},
+    "content_ids": [],
+    "page_decoration_ids": [],
+    "styles": {
+      "__type__": "LogicalStyleRegistry",
+      "paragraph_styles": {},
+      "cell_styles": {},
+      "table_styles": {},
+      "page_layouts": {}
+    }
+  },
+  "metadata": {
+    "__type__": "ReconstructionMetadata",
+    "properties": {}
+  },
+  "scope": {
+    "__type__": "ReconstructionScope",
+    "kind": "document",
+    "page_numbers": [],
+    "regions": [],
+    "element_ids": []
+  }
+}

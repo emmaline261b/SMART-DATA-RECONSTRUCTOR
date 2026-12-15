@@ -25,3 +25,8 @@ checkpoints/
 # Logs
 logs/
 *.log
+
+# Benchmark font binaries
+benchmark/generator/fonts/**/*.ttf
+benchmark/generator/fonts/**/*.otf
+benchmark/generator/fonts/**/*.ttc

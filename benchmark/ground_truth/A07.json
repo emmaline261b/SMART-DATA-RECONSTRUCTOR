@@ -1,0 +1,428 @@
+{
+  "__type__": "UnifiedDocument",
+  "schema_version": "1.0",
+  "physical": {
+    "__type__": "PhysicalDocument",
+    "pages": [
+      {
+        "__type__": "PhysicalPage",
+        "id": "physical.page_1",
+        "page_number": 1,
+        "geometry": {
+          "__type__": "PageGeometry",
+          "width": 595.2756,
+          "height": 841.8898,
+          "rotation": 0
+        },
+        "text_fragments": [],
+        "graphic_elements": [
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.line_1",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 50.0,
+              "x1": 300.0,
+              "y1": 50.0
+            },
+            "style_id": "style.graphic_1",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.line_2",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 80.0,
+              "x1": 300.0,
+              "y1": 80.0
+            },
+            "style_id": "style.graphic_2",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.line_3",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 110.0,
+              "x1": 300.0,
+              "y1": 110.0
+            },
+            "style_id": "style.graphic_3",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.line_4",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 140.0,
+              "x1": 300.0,
+              "y1": 140.0
+            },
+            "style_id": "style.graphic_4",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.line_5",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 170.0,
+              "x1": 300.0,
+              "y1": 170.0
+            },
+            "style_id": "style.graphic_5",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.line_6",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 200.0,
+              "x1": 300.0,
+              "y1": 200.0
+            },
+            "style_id": "style.graphic_6",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.dash_1",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 270.0,
+              "x1": 300.0,
+              "y1": 270.0
+            },
+            "style_id": "style.graphic_4",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.dash_2",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 300.0,
+              "x1": 300.0,
+              "y1": 300.0
+            },
+            "style_id": "style.graphic_7",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.dash_3",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 330.0,
+              "x1": 300.0,
+              "y1": 330.0
+            },
+            "style_id": "style.graphic_8",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.dash_4",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 360.0,
+              "x1": 300.0,
+              "y1": 360.0
+            },
+            "style_id": "style.graphic_9",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.vertical",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 350.0,
+              "y0": 50.0,
+              "x1": 350.0,
+              "y1": 230.0
+            },
+            "style_id": "style.graphic_4",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.diagonal",
+            "kind": "line",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 400.0,
+              "y0": 50.0,
+              "x1": 500.0,
+              "y1": 230.0
+            },
+            "style_id": "style.graphic_4",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.outline_rectangle",
+            "kind": "rectangle",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 430.0,
+              "x1": 250.0,
+              "y1": 510.0
+            },
+            "style_id": "style.graphic_4",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.filled_rectangle",
+            "kind": "rectangle",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 300.0,
+              "y0": 430.0,
+              "x1": 500.0,
+              "y1": 510.0
+            },
+            "style_id": "style.graphic_10",
+            "resource_id": null
+          },
+          {
+            "__type__": "GraphicElement",
+            "id": "physical.page_1.combined_rectangle",
+            "kind": "rectangle",
+            "bbox": {
+              "__type__": "BoundingBox",
+              "x0": 50.0,
+              "y0": 550.0,
+              "x1": 250.0,
+              "y1": 630.0
+            },
+            "style_id": "style.graphic_11",
+            "resource_id": null
+          }
+        ],
+        "text_geometry_details": {}
+      }
+    ],
+    "styles": {
+      "__type__": "StyleRegistry",
+      "text_styles": {},
+      "graphic_styles": {
+        "style.graphic_1": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 0.25,
+          "dash_pattern": []
+        },
+        "style.graphic_2": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 0.5,
+          "dash_pattern": []
+        },
+        "style.graphic_3": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 0.75,
+          "dash_pattern": []
+        },
+        "style.graphic_4": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 1.0,
+          "dash_pattern": []
+        },
+        "style.graphic_5": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 2.0,
+          "dash_pattern": []
+        },
+        "style.graphic_6": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 4.0,
+          "dash_pattern": []
+        },
+        "style.graphic_7": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 1.0,
+          "dash_pattern": [
+            3.0,
+            2.0
+          ]
+        },
+        "style.graphic_8": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 1.0,
+          "dash_pattern": [
+            1.0,
+            2.0
+          ]
+        },
+        "style.graphic_9": {
+          "__type__": "GraphicStyle",
+          "fill_color": null,
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.0,
+            "green": 0.0,
+            "blue": 0.0,
+            "opacity": 1.0
+          },
+          "stroke_width": 1.0,
+          "dash_pattern": [
+            6.0,
+            2.0,
+            1.0,
+            2.0
+          ]
+        },
+        "style.graphic_10": {
+          "__type__": "GraphicStyle",
+          "fill_color": {
+            "__type__": "Color",
+            "red": 0.08,
+            "green": 0.15,
+            "blue": 0.3,
+            "opacity": 1.0
+          },
+          "stroke_color": null,
+          "stroke_width": null,
+          "dash_pattern": []
+        },
+        "style.graphic_11": {
+          "__type__": "GraphicStyle",
+          "fill_color": {
+            "__type__": "Color",
+            "red": 0.92,
+            "green": 0.92,
+            "blue": 0.92,
+            "opacity": 1.0
+          },
+          "stroke_color": {
+            "__type__": "Color",
+            "red": 0.7,
+            "green": 0.05,
+            "blue": 0.2,
+            "opacity": 1.0
+          },
+          "stroke_width": 2.0,
+          "dash_pattern": [
+            4.0,
+            2.0
+          ]
+        }
+      }
+    },
+    "resources": {}
+  },
+  "logical": {
+    "__type__": "LogicalDocument",
+    "elements": {},
+    "content_ids": [],
+    "page_decoration_ids": [],
+    "styles": {
+      "__type__": "LogicalStyleRegistry",
+      "paragraph_styles": {},
+      "cell_styles": {},
+      "table_styles": {},
+      "page_layouts": {}
+    }
+  },
+  "metadata": {
+    "__type__": "ReconstructionMetadata",
+    "properties": {}
+  },
+  "scope": {
+    "__type__": "ReconstructionScope",
+    "kind": "document",
+    "page_numbers": [],
+    "regions": [],
+    "element_ids": []
+  }
+}
