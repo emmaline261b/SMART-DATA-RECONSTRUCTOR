@@ -1,14 +1,9 @@
 {
- "pdf": "LG.pdf",
- "page": 20,
- "bbox": [
-  72.6,
-  319.4,
-  351.0,
-  516.8
- ],
- "header_rows": 3,
- "status": "draft",
- "draft_source": "heron + alignment",
- "notes": ""
+  "pdf": "LG.pdf",
+  "page": 20,
+  "bbox": [72.6, 319.4, 351.0, 516.8],
+  "header_rows": 2,
+  "status": "checked",
+  "draft_source": "heron + alignment",
+  "notes": "Heading above table: 'Statement of Change in Net Assets attributable to Unitholders for the year ended 15 December 2025'. Multi-line labels were split into several rows in the draft. Period headers span both £ columns of each year (components + totals)."
 }

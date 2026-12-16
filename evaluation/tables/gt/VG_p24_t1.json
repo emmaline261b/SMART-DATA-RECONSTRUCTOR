@@ -1,14 +1,9 @@
 {
- "pdf": "VG.pdf",
- "page": 24,
- "bbox": [
-  43.9,
-  112.6,
-  549.2,
-  294.0
- ],
- "header_rows": 3,
- "status": "draft",
- "draft_source": "heron + alignment",
- "notes": ""
+  "pdf": "VG.pdf",
+  "page": 24,
+  "bbox": [43.9, 112.6, 549.2, 294.0],
+  "header_rows": 1,
+  "status": "checked",
+  "draft_source": "heron + alignment",
+  "notes": "Footnote removed from 'Note' header."
 }

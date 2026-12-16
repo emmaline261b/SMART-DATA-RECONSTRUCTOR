@@ -1,11 +1,18 @@
-Accounting Year ending,15/12/25,15/12/24,15/12/23
-,(pence,(pence,(pence
-,per unit),per unit),per unit)
+Accounting Year ending,15/12/25 (pence per unit),15/12/24 (pence per unit),15/12/23 (pence per unit)
 Opening net asset value per unit,275.28,211.04,179.87
 Return before operating charges*,44.57,67.71,34.79
-Operating charges,,,
-(calculated on average price),(1.45),(1.29),(1.02)
+Operating charges (calculated on average price),(1.45),(1.29),(1.02)
 Return after operating charges*,43.12,66.42,33.77
 Distributions on income units,(2.17),(2.18),(2.60)
 Closing net asset value per unit,316.23,275.28,211.04
 * after direct transaction costs of**:,0.01,0.03,0.05
+Performance,,,
+Return after charges,15.66%,31.47%,18.77%
+Other Information,,,
+Closing net asset value (£),"793,426","856,403","786,562"
+Closing number of units,"250,901","311,102","372,709"
+Operating charges,0.52%,0.52%,0.52%
+Direct transaction costs,0.00%,0.01%,0.03%
+Prices,,,
+Highest unit price,326.50p,276.10p,213.60p
+Lowest unit price,224.50p,210.70p,177.70p

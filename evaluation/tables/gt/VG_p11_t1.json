@@ -1,14 +1,10 @@
 {
- "pdf": "VG.pdf",
- "page": 11,
- "bbox": [
-  43.9,
-  103.7,
-  545.9,
-  590.5
- ],
- "header_rows": 3,
- "status": "draft",
- "draft_source": "heron + alignment",
- "notes": ""
+  "pdf": "VG.pdf",
+  "page": 11,
+  "bbox": [43.9, 103.7, 545.9, 352.0],
+  "header_rows": 1,
+  "status": "checked",
+  "draft_source": "heron + alignment",
+  "context": ["Performance Comparative Table", "GBP Acc"],
+  "notes": "Page holds two share classes (GBP Acc, GBP Inc) under one header; split into t1/t2. Footnotes 1–7 and * removed from labels."
 }

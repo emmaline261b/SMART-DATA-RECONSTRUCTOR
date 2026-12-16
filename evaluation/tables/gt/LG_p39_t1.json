@@ -1,14 +1,15 @@
 {
- "pdf": "LG.pdf",
- "page": 39,
- "bbox": [
-  73.2,
-  105.7,
-  347.4,
-  231.5
- ],
- "header_rows": 3,
- "status": "draft",
- "draft_source": "heron + alignment",
- "notes": ""
+  "pdf": "LG.pdf",
+  "page": 39,
+  "bbox": [73.2, 105.7, 347.4, 231.5],
+  "header_rows": 1,
+  "status": "checked",
+  "draft_source": "heron + alignment",
+  "context": [
+    "Trust Information",
+    "Comparative Tables",
+    "R-Class Distribution Units",
+    "Change in Net Asset Value per Unit"
+  ],
+  "notes": "Draft split one table into 4 boxes (t1–t4), merged into t1. Section rows: Performance, Other Information, Prices. Footnotes removed: ** on transaction costs label, † on Operating charges, 1 on Prices."
 }

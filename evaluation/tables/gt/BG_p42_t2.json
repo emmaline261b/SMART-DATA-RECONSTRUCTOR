@@ -1,14 +1,9 @@
 {
- "pdf": "BG.pdf",
- "page": 42,
- "bbox": [
-  43.6,
-  515.4,
-  564.9,
-  665.5
- ],
- "header_rows": 3,
- "status": "draft",
- "draft_source": "heron + alignment",
- "notes": ""
+  "pdf": "BG.pdf",
+  "page": 42,
+  "bbox": [43.6, 515.4, 564.9, 665.5],
+  "header_rows": 2,
+  "status": "checked",
+  "draft_source": "heron + alignment",
+  "notes": "Period header spans both £'000 columns. Unlabelled subtotal row (7,841). '-' = nil (first period)."
 }
