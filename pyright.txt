@@ -1,0 +1,102 @@
+/home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:89:13 - error: Type of "used" is partially unknown
+    Type of "used" is "set[Unknown | str] | set[Unknown]" (reportUnknownVariableType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:90:13 - error: Type of "_mark_underlines" is partially unknown
+    Type of "_mark_underlines" is "(lines: list[Line], graphics: list[Unknown]) -> None" (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:119:9 - error: Type of "rules" is partially unknown
+    Type of "rules" is "list[Unknown]" (reportUnknownVariableType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:119:18 - error: Type of "bbox" is unknown (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:119:29 - error: Type of "g" is unknown (reportUnknownVariableType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:119:46 - error: Type of "kind" is unknown (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:119:68 - error: Type of "bbox" is unknown (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:119:68 - error: Type of "height" is unknown (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:121:17 - error: Type of "rule" is unknown (reportUnknownVariableType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:123:36 - error: Type of "center_y" is unknown (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:124:25 - error: Type of "x0" is unknown (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:125:25 - error: Type of "x1" is unknown (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/logical/builder.py:126:25 - error: Type of "width" is unknown (reportUnknownMemberType)
+/home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:5:8 - error: Stub file not found for "pypdfium2" (reportMissingTypeStubs)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:6:8 - error: Stub file not found for "pypdfium2.raw" (reportMissingTypeStubs)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:65:28 - error: Argument type is unknown
+    Argument corresponds to parameter "x0" in function "make_bbox" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:65:28 - error: Argument type is unknown
+    Argument corresponds to parameter "y0" in function "make_bbox" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:65:28 - error: Argument type is unknown
+    Argument corresponds to parameter "x1" in function "make_bbox" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:65:28 - error: Argument type is unknown
+    Argument corresponds to parameter "y1" in function "make_bbox" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:89:42 - error: Argument type is partially unknown
+    Argument corresponds to parameter "x0" in function "make_bbox"
+    Argument type is "Unknown | float" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:89:42 - error: Argument type is partially unknown
+    Argument corresponds to parameter "y0" in function "make_bbox"
+    Argument type is "Unknown | float" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:89:42 - error: Argument type is partially unknown
+    Argument corresponds to parameter "x1" in function "make_bbox"
+    Argument type is "Unknown | float" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:89:42 - error: Argument type is partially unknown
+    Argument corresponds to parameter "y1" in function "make_bbox"
+    Argument type is "Unknown | float" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:89:53 - error: Type of "get_charbox" is partially unknown
+    Type of "get_charbox" is "(index: Unknown, loose: bool = False) -> tuple[Unknown | float, Unknown | float, Unknown | float, Unknown | float]" (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:102:25 - error: Type of "obj" is partially unknown
+    Type of "obj" is "PdfObject | Unknown" (reportUnknownVariableType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:102:32 - error: Type of "get_objects" is partially unknown
+    Type of "get_objects" is "(filter: Unknown | None = None, max_depth: int = 15, form: Unknown | None = None, level: int = 0, textpage: Unknown | None = None) -> Generator[PdfObject | Unknown, Unknown, None]" (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:103:58 - error: Type of "get_bounds" is partially unknown
+    Type of "get_bounds" is "(() -> tuple[float, float, float, float]) | Unknown" (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:103:58 - error: Argument type is partially unknown
+    Argument corresponds to parameter "x0" in function "make_bbox"
+    Argument type is "float | Unknown" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:103:58 - error: Argument type is partially unknown
+    Argument corresponds to parameter "y0" in function "make_bbox"
+    Argument type is "float | Unknown" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:103:58 - error: Argument type is partially unknown
+    Argument corresponds to parameter "x1" in function "make_bbox"
+    Argument type is "float | Unknown" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:103:58 - error: Argument type is partially unknown
+    Argument corresponds to parameter "y1" in function "make_bbox"
+    Argument type is "float | Unknown" (reportUnknownArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:105:28 - error: Type of "type" is unknown (reportUnknownMemberType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:105:32 - error: Cannot access attribute "type" for class "PdfObject"
+    Attribute "type" is unknown (reportAttributeAccessIssue)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfium.py:111:50 - error: Type of "raw" is partially unknown
+    Type of "raw" is "Any | Unknown" (reportUnknownMemberType)
+/home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfminer.py
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfminer.py:85:22 - error: Unnecessary "cast" call; type is already "LTPage" (reportUnnecessaryCast)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pdfminer.py:90:59 - error: Argument of type "int" cannot be assigned to parameter "rotation" of type "PageRotation" in function "__init__"
+    Type "int" is not assignable to type "PageRotation"
+      "int" is not assignable to type "Literal[0]"
+      "int" is not assignable to type "Literal[90]"
+      "int" is not assignable to type "Literal[180]"
+      "int" is not assignable to type "Literal[270]" (reportArgumentType)
+/home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pikepdf.py
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pikepdf.py:370:16 - error: Unnecessary isinstance call; "Dictionary" is always an instance of "Dictionary" (reportUnnecessaryIsInstance)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pikepdf.py:374:31 - error: Argument of type "Object | None" cannot be assigned to parameter "x" of type "ConvertibleToInt" in function "__new__"
+    Type "Object | None" is not assignable to type "ConvertibleToInt"
+      Type "None" is not assignable to type "ConvertibleToInt"
+        "None" is not assignable to "str"
+        "None" is incompatible with protocol "Buffer"
+          "__buffer__" is not present
+        "None" is incompatible with protocol "SupportsInt"
+          "__int__" is not present
+        "None" is incompatible with protocol "SupportsIndex"
+    ... (reportArgumentType)
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pikepdf.py:374:31 - error: Argument of type "Object | None" cannot be assigned to parameter "x" of type "ConvertibleToInt" in function "__new__"
+    Type "Object | None" is not assignable to type "ConvertibleToInt"
+      Type "None" is not assignable to type "ConvertibleToInt"
+        "None" is not assignable to "str"
+        "None" is incompatible with protocol "Buffer"
+          "__buffer__" is not present
+        "None" is incompatible with protocol "SupportsInt"
+          "__int__" is not present
+        "None" is incompatible with protocol "SupportsIndex" (reportArgumentType)
+/home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pypdf.py
+  /home/emmaline261/PycharmProjects/SMART-DATA-RECONSTRUCTOR/src/reconstruction/physical/adapters/pypdf.py:91:54 - error: Argument of type "int" cannot be assigned to parameter "rotation" of type "PageRotation" in function "pdf_point_to_udm"
+    Type "int" is not assignable to type "PageRotation"
+      "int" is not assignable to type "Literal[0]"
+      "int" is not assignable to type "Literal[90]"
+      "int" is not assignable to type "Literal[180]"
+      "int" is not assignable to type "Literal[270]" (reportArgumentType)
+40 errors, 0 warnings, 0 informations
