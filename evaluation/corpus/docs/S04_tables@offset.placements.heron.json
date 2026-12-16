@@ -1,0 +1,262 @@
+{
+ "format": "sdr-layout-placements/1",
+ "pdf": "S04_tables@offset.pdf",
+ "pdf_sha256": "2b923adf17c352a8a5bd241bbc440d40e7e2ff2e8ffdac11577591ff6e78404b",
+ "detector": "heron",
+ "model_id": "docling-project/docling-layout-heron",
+ "threshold": 0.5,
+ "pages": [
+  {
+   "page": 1,
+   "width": 612.0,
+   "height": 792.0,
+   "placements": [
+    {
+     "kind": "page_header",
+     "label": "page_header",
+     "confidence": 0.8301,
+     "bbox": [
+      89.89,
+      35.2,
+      127.58,
+      43.0
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.7069,
+     "bbox": [
+      89.48,
+      71.22,
+      156.7,
+      96.76
+     ]
+    },
+    {
+     "kind": "title",
+     "label": "title",
+     "confidence": 0.6492,
+     "bbox": [
+      89.48,
+      71.22,
+      156.7,
+      96.76
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.9169,
+     "bbox": [
+      89.65,
+      131.89,
+      162.11,
+      145.74
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9121,
+     "bbox": [
+      89.64,
+      151.61,
+      443.92,
+      161.86
+     ]
+    },
+    {
+     "kind": "table",
+     "label": "table",
+     "confidence": 0.9873,
+     "bbox": [
+      83.71,
+      175.11,
+      517.02,
+      224.16
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.6936,
+     "bbox": [
+      90.0,
+      223.24,
+      264.52,
+      232.54
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.8975,
+     "bbox": [
+      89.65,
+      258.09,
+      163.65,
+      271.68
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9134,
+     "bbox": [
+      89.34,
+      277.3,
+      412.41,
+      287.32
+     ]
+    },
+    {
+     "kind": "table",
+     "label": "table",
+     "confidence": 0.9894,
+     "bbox": [
+      83.92,
+      301.18,
+      516.81,
+      373.89
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.9261,
+     "bbox": [
+      89.57,
+      397.4,
+      226.71,
+      410.84
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9699,
+     "bbox": [
+      89.39,
+      416.92,
+      498.8,
+      453.18
+     ]
+    },
+    {
+     "kind": "table",
+     "label": "table",
+     "confidence": 0.99,
+     "bbox": [
+      83.66,
+      467.05,
+      516.93,
+      711.81
+     ]
+    },
+    {
+     "kind": "page_footer",
+     "label": "page_footer",
+     "confidence": 0.7677,
+     "bbox": [
+      284.18,
+      744.51,
+      327.26,
+      753.83
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "width": 612.0,
+   "height": 792.0,
+   "placements": [
+    {
+     "kind": "page_header",
+     "label": "page_header",
+     "confidence": 0.6591,
+     "bbox": [
+      90.08,
+      35.35,
+      127.59,
+      43.53
+     ]
+    },
+    {
+     "kind": "table",
+     "label": "table",
+     "confidence": 0.9632,
+     "bbox": [
+      83.63,
+      71.7,
+      516.98,
+      719.61
+     ]
+    },
+    {
+     "kind": "page_footer",
+     "label": "page_footer",
+     "confidence": 0.7038,
+     "bbox": [
+      284.29,
+      745.75,
+      327.51,
+      754.9
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "width": 612.0,
+   "height": 792.0,
+   "placements": [
+    {
+     "kind": "page_header",
+     "label": "page_header",
+     "confidence": 0.8974,
+     "bbox": [
+      89.93,
+      34.9,
+      127.55,
+      43.1
+     ]
+    },
+    {
+     "kind": "table",
+     "label": "table",
+     "confidence": 0.9774,
+     "bbox": [
+      83.82,
+      71.77,
+      516.96,
+      168.12
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9176,
+     "bbox": [
+      89.56,
+      167.51,
+      495.56,
+      190.65
+     ]
+    },
+    {
+     "kind": "page_footer",
+     "label": "page_footer",
+     "confidence": 0.9081,
+     "bbox": [
+      284.18,
+      744.51,
+      327.26,
+      753.88
+     ]
+    }
+   ]
+  }
+ ]
+}

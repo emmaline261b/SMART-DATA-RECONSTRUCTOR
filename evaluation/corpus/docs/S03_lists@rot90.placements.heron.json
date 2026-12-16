@@ -1,0 +1,442 @@
+{
+ "format": "sdr-layout-placements/1",
+ "pdf": "S03_lists@rot90.pdf",
+ "pdf_sha256": "5c6001275bb583c14dfe85313f2c3ee85431d306f90570c8814f7778765d6fd9",
+ "detector": "heron",
+ "model_id": "docling-project/docling-layout-heron",
+ "threshold": 0.5,
+ "pages": [
+  {
+   "page": 1,
+   "width": 612.0,
+   "height": 792.0,
+   "placements": [
+    {
+     "kind": "page_header",
+     "label": "page_header",
+     "confidence": 0.8538,
+     "bbox": [
+      89.83,
+      34.89,
+      119.85,
+      43.08
+     ]
+    },
+    {
+     "kind": "title",
+     "label": "title",
+     "confidence": 0.7887,
+     "bbox": [
+      89.99,
+      71.53,
+      338.5,
+      96.4
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.5591,
+     "bbox": [
+      89.99,
+      71.53,
+      338.5,
+      96.4
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.9213,
+     "bbox": [
+      89.66,
+      131.75,
+      186.79,
+      145.7
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9125,
+     "bbox": [
+      89.73,
+      151.49,
+      257.08,
+      162.27
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9286,
+     "bbox": [
+      89.46,
+      175.2,
+      187.67,
+      185.79
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9337,
+     "bbox": [
+      89.55,
+      188.88,
+      189.98,
+      199.83
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9372,
+     "bbox": [
+      89.6,
+      202.85,
+      164.07,
+      213.83
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9424,
+     "bbox": [
+      89.52,
+      216.95,
+      177.09,
+      227.71
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9442,
+     "bbox": [
+      89.76,
+      241.18,
+      505.93,
+      265.36
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.9026,
+     "bbox": [
+      89.71,
+      293.39,
+      185.69,
+      306.67
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9359,
+     "bbox": [
+      89.8,
+      312.04,
+      359.05,
+      322.79
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9684,
+     "bbox": [
+      89.71,
+      326.05,
+      509.82,
+      350.71
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9404,
+     "bbox": [
+      89.58,
+      353.75,
+      370.72,
+      364.66
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9411,
+     "bbox": [
+      89.54,
+      368.14,
+      236.42,
+      378.89
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.9079,
+     "bbox": [
+      89.71,
+      405.99,
+      151.53,
+      419.91
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.8869,
+     "bbox": [
+      89.5,
+      425.74,
+      471.08,
+      436.43
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9293,
+     "bbox": [
+      89.47,
+      449.66,
+      172.46,
+      460.43
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9319,
+     "bbox": [
+      107.4,
+      473.26,
+      195.54,
+      483.96
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9355,
+     "bbox": [
+      107.57,
+      487.27,
+      198.49,
+      497.97
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9288,
+     "bbox": [
+      125.48,
+      511.37,
+      168.7,
+      521.89
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9337,
+     "bbox": [
+      125.57,
+      525.23,
+      196.11,
+      535.96
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9313,
+     "bbox": [
+      89.51,
+      549.26,
+      166.52,
+      559.99
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9348,
+     "bbox": [
+      107.4,
+      572.8,
+      231.92,
+      583.6
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9301,
+     "bbox": [
+      107.48,
+      586.98,
+      156.98,
+      597.58
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9332,
+     "bbox": [
+      125.36,
+      610.83,
+      203.19,
+      621.44
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9307,
+     "bbox": [
+      89.36,
+      634.82,
+      151.68,
+      645.59
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.924,
+     "bbox": [
+      89.73,
+      673.06,
+      266.28,
+      686.9
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.8195,
+     "bbox": [
+      89.68,
+      692.24,
+      251.43,
+      703.03
+     ]
+    },
+    {
+     "kind": "page_footer",
+     "label": "page_footer",
+     "confidence": 0.5328,
+     "bbox": [
+      302.58,
+      743.19,
+      308.89,
+      753.95
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "width": 612.0,
+   "height": 792.0,
+   "placements": [
+    {
+     "kind": "page_header",
+     "label": "page_header",
+     "confidence": 0.942,
+     "bbox": [
+      89.7,
+      34.71,
+      119.92,
+      43.17
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9465,
+     "bbox": [
+      107.55,
+      71.23,
+      212.64,
+      81.77
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.947,
+     "bbox": [
+      107.42,
+      84.84,
+      197.45,
+      95.6
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9358,
+     "bbox": [
+      89.67,
+      108.65,
+      189.88,
+      119.25
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9458,
+     "bbox": [
+      107.37,
+      132.43,
+      195.77,
+      143.08
+     ]
+    },
+    {
+     "kind": "list_item",
+     "label": "list_item",
+     "confidence": 0.9408,
+     "bbox": [
+      89.53,
+      156.57,
+      249.12,
+      167.16
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9787,
+     "bbox": [
+      89.6,
+      180.5,
+      519.14,
+      232.72
+     ]
+    },
+    {
+     "kind": "page_footer",
+     "label": "page_footer",
+     "confidence": 0.6093,
+     "bbox": [
+      302.59,
+      743.36,
+      308.99,
+      754.04
+     ]
+    }
+   ]
+  }
+ ]
+}

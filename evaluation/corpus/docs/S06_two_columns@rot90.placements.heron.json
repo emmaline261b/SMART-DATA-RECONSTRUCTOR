@@ -1,0 +1,244 @@
+{
+ "format": "sdr-layout-placements/1",
+ "pdf": "S06_two_columns@rot90.pdf",
+ "pdf_sha256": "aa450b2f321661b8981dc0f5271bb90efd60eafb2040118c3c9da3da416abeca",
+ "detector": "heron",
+ "model_id": "docling-project/docling-layout-heron",
+ "threshold": 0.5,
+ "pages": [
+  {
+   "page": 1,
+   "width": 612.0,
+   "height": 792.0,
+   "placements": [
+    {
+     "kind": "page_header",
+     "label": "page_header",
+     "confidence": 0.8772,
+     "bbox": [
+      89.97,
+      37.11,
+      178.04,
+      45.2
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.8946,
+     "bbox": [
+      89.75,
+      77.78,
+      348.63,
+      102.34
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9653,
+     "bbox": [
+      89.8,
+      124.78,
+      511.17,
+      160.14
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.8681,
+     "bbox": [
+      89.66,
+      174.39,
+      171.88,
+      186.94
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.8678,
+     "bbox": [
+      317.77,
+      174.85,
+      400.05,
+      186.94
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9806,
+     "bbox": [
+      317.93,
+      191.51,
+      519.52,
+      302.2
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9811,
+     "bbox": [
+      89.88,
+      191.58,
+      292.97,
+      302.98
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9801,
+     "bbox": [
+      89.84,
+      315.45,
+      293.8,
+      414.25
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9807,
+     "bbox": [
+      317.71,
+      315.47,
+      519.77,
+      452.07
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.8726,
+     "bbox": [
+      89.6,
+      428.55,
+      171.76,
+      440.85
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9796,
+     "bbox": [
+      89.66,
+      445.41,
+      292.19,
+      556.77
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.8773,
+     "bbox": [
+      317.7,
+      466.49,
+      399.78,
+      478.97
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9799,
+     "bbox": [
+      317.93,
+      483.36,
+      519.93,
+      594.71
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9815,
+     "bbox": [
+      89.75,
+      569.63,
+      293.01,
+      706.66
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9782,
+     "bbox": [
+      317.7,
+      607.94,
+      521.21,
+      719.21
+     ]
+    },
+    {
+     "kind": "page_footer",
+     "label": "page_footer",
+     "confidence": 0.7797,
+     "bbox": [
+      302.89,
+      746.73,
+      309.0,
+      756.48
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "width": 612.0,
+   "height": 792.0,
+   "placements": [
+    {
+     "kind": "page_header",
+     "label": "page_header",
+     "confidence": 0.9298,
+     "bbox": [
+      89.62,
+      34.87,
+      177.59,
+      43.12
+     ]
+    },
+    {
+     "kind": "section_header",
+     "label": "section_header",
+     "confidence": 0.928,
+     "bbox": [
+      89.52,
+      71.88,
+      212.05,
+      85.27
+     ]
+    },
+    {
+     "kind": "text",
+     "label": "text",
+     "confidence": 0.9774,
+     "bbox": [
+      89.4,
+      89.95,
+      512.91,
+      151.26
+     ]
+    },
+    {
+     "kind": "page_footer",
+     "label": "page_footer",
+     "confidence": 0.6095,
+     "bbox": [
+      302.47,
+      743.76,
+      308.52,
+      754.05
+     ]
+    }
+   ]
+  }
+ ]
+}
