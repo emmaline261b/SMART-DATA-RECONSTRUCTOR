@@ -15,7 +15,7 @@ __pycache__/
 
 # Data and generated documents
 data/
-outputs/
+#outputs/
 temp/
 
 # AI models and checkpoints

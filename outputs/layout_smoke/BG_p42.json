@@ -1,0 +1,87 @@
+{
+ "pdf": "BG.pdf",
+ "page": 42,
+ "model": "docling-project/docling-layout-heron",
+ "regions": [
+  {
+   "label": "page_header",
+   "score": 0.926,
+   "bbox_pt": [
+    44.8,
+    55.9,
+    249.3,
+    66.3
+   ]
+  },
+  {
+   "label": "page_header",
+   "score": 0.898,
+   "bbox_pt": [
+    484.9,
+    55.9,
+    563.8,
+    65.8
+   ]
+  },
+  {
+   "label": "section_header",
+   "score": 0.921,
+   "bbox_pt": [
+    44.6,
+    149.0,
+    227.9,
+    168.9
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.864,
+   "bbox_pt": [
+    44.5,
+    235.9,
+    320.1,
+    245.4
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.98,
+   "bbox_pt": [
+    43.6,
+    257.6,
+    564.9,
+    443.9
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.849,
+   "bbox_pt": [
+    44.5,
+    493.7,
+    498.4,
+    503.5
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.978,
+   "bbox_pt": [
+    43.6,
+    515.4,
+    564.9,
+    665.5
+   ]
+  },
+  {
+   "label": "page_footer",
+   "score": 0.887,
+   "bbox_pt": [
+    44.4,
+    795.9,
+    55.5,
+    804.5
+   ]
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "pdf": "GDOCS.pdf",
+ "page": 6,
+ "model": "docling-project/docling-layout-heron",
+ "regions": [
+  {
+   "label": "list_item",
+   "score": 0.74,
+   "bbox_pt": [
+    89.6,
+    70.5,
+    178.0,
+    87.2
+   ]
+  },
+  {
+   "label": "section_header",
+   "score": 0.524,
+   "bbox_pt": [
+    89.6,
+    70.5,
+    178.0,
+    87.2
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.934,
+   "bbox_pt": [
+    71.5,
+    112.6,
+    530.2,
+    167.3
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.61,
+   "bbox_pt": [
+    76.3,
+    205.6,
+    534.7,
+    287.4
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.586,
+   "bbox_pt": [
+    76.3,
+    205.6,
+    534.7,
+    287.4
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.804,
+   "bbox_pt": [
+    71.3,
+    336.5,
+    535.0,
+    435.3
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.772,
+   "bbox_pt": [
+    71.6,
+    453.0,
+    527.3,
+    522.1
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.727,
+   "bbox_pt": [
+    71.6,
+    539.9,
+    515.5,
+    595.5
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.647,
+   "bbox_pt": [
+    76.7,
+    618.1,
+    534.3,
+    653.4
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.549,
+   "bbox_pt": [
+    76.7,
+    618.1,
+    534.3,
+    653.4
+   ]
+  },
+  {
+   "label": "page_footer",
+   "score": 0.785,
+   "bbox_pt": [
+    487.7,
+    740.4,
+    539.3,
+    752.4
+   ]
+  }
+ ]
+}

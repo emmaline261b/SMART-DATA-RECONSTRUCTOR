@@ -1,0 +1,167 @@
+{
+ "pdf": "BG.pdf",
+ "page": 48,
+ "model": "docling-project/docling-layout-heron",
+ "regions": [
+  {
+   "label": "page_header",
+   "score": 0.931,
+   "bbox_pt": [
+    44.8,
+    56.2,
+    249.3,
+    66.2
+   ]
+  },
+  {
+   "label": "page_header",
+   "score": 0.919,
+   "bbox_pt": [
+    484.9,
+    56.2,
+    563.8,
+    66.0
+   ]
+  },
+  {
+   "label": "section_header",
+   "score": 0.854,
+   "bbox_pt": [
+    44.1,
+    149.7,
+    386.5,
+    168.9
+   ]
+  },
+  {
+   "label": "section_header",
+   "score": 0.793,
+   "bbox_pt": [
+    44.4,
+    235.4,
+    143.1,
+    243.4
+   ]
+  },
+  {
+   "label": "list_item",
+   "score": 0.511,
+   "bbox_pt": [
+    44.4,
+    235.4,
+    143.1,
+    243.4
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.818,
+   "bbox_pt": [
+    65.4,
+    252.6,
+    204.0,
+    260.2
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.936,
+   "bbox_pt": [
+    64.7,
+    253.0,
+    565.3,
+    394.9
+   ]
+  },
+  {
+   "label": "section_header",
+   "score": 0.781,
+   "bbox_pt": [
+    44.4,
+    428.7,
+    113.9,
+    436.8
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.917,
+   "bbox_pt": [
+    64.2,
+    438.0,
+    565.8,
+    533.4
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.92,
+   "bbox_pt": [
+    65.3,
+    550.2,
+    562.8,
+    567.8
+   ]
+  },
+  {
+   "label": "section_header",
+   "score": 0.765,
+   "bbox_pt": [
+    44.6,
+    587.0,
+    304.5,
+    594.9
+   ]
+  },
+  {
+   "label": "list_item",
+   "score": 0.544,
+   "bbox_pt": [
+    44.6,
+    587.0,
+    304.5,
+    594.9
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.877,
+   "bbox_pt": [
+    65.0,
+    594.9,
+    565.2,
+    664.3
+   ]
+  },
+  {
+   "label": "section_header",
+   "score": 0.726,
+   "bbox_pt": [
+    44.4,
+    680.0,
+    95.5,
+    688.1
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.909,
+   "bbox_pt": [
+    64.4,
+    690.3,
+    565.3,
+    784.8
+   ]
+  },
+  {
+   "label": "page_footer",
+   "score": 0.897,
+   "bbox_pt": [
+    44.6,
+    796.5,
+    55.7,
+    805.6
+   ]
+  }
+ ]
+}

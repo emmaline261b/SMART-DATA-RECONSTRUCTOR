@@ -1,0 +1,47 @@
+{
+ "pdf": "BG.pdf",
+ "page": 2,
+ "model": "docling-project/docling-layout-heron",
+ "regions": [
+  {
+   "label": "page_header",
+   "score": 0.846,
+   "bbox_pt": [
+    44.7,
+    55.1,
+    244.4,
+    64.3
+   ]
+  },
+  {
+   "label": "page_header",
+   "score": 0.922,
+   "bbox_pt": [
+    484.6,
+    55.1,
+    563.5,
+    64.1
+   ]
+  },
+  {
+   "label": "document_index",
+   "score": 0.923,
+   "bbox_pt": [
+    43.8,
+    156.4,
+    425.3,
+    365.1
+   ]
+  },
+  {
+   "label": "footnote",
+   "score": 0.772,
+   "bbox_pt": [
+    44.1,
+    740.1,
+    424.9,
+    758.2
+   ]
+  }
+ ]
+}

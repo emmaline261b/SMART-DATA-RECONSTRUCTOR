@@ -1,0 +1,37 @@
+{
+ "pdf": "GDOCS.pdf",
+ "page": 2,
+ "model": "docling-project/docling-layout-heron",
+ "regions": [
+  {
+   "label": "section_header",
+   "score": 0.789,
+   "bbox_pt": [
+    71.6,
+    68.3,
+    171.4,
+    87.0
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.666,
+   "bbox_pt": [
+    71.8,
+    113.6,
+    306.1,
+    189.4
+   ]
+  },
+  {
+   "label": "page_footer",
+   "score": 0.838,
+   "bbox_pt": [
+    487.8,
+    740.1,
+    539.4,
+    752.2
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "pdf": "VG.pdf",
+ "page": 20,
+ "model": "docling-project/docling-layout-heron",
+ "regions": [
+  {
+   "label": "page_header",
+   "score": 0.888,
+   "bbox_pt": [
+    44.5,
+    20.2,
+    230.2,
+    27.5
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.98,
+   "bbox_pt": [
+    43.8,
+    83.0,
+    546.2,
+    797.3
+   ]
+  },
+  {
+   "label": "page_footer",
+   "score": 0.843,
+   "bbox_pt": [
+    291.6,
+    818.3,
+    298.9,
+    825.4
+   ]
+  }
+ ]
+}

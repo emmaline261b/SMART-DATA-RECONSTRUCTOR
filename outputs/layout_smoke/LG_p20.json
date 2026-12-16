@@ -1,0 +1,127 @@
+{
+ "pdf": "LG.pdf",
+ "page": 20,
+ "model": "docling-project/docling-layout-heron",
+ "regions": [
+  {
+   "label": "section_header",
+   "score": 0.823,
+   "bbox_pt": [
+    73.6,
+    28.3,
+    173.3,
+    36.9
+   ]
+  },
+  {
+   "label": "page_header",
+   "score": 0.5,
+   "bbox_pt": [
+    73.6,
+    28.3,
+    173.3,
+    36.9
+   ]
+  },
+  {
+   "label": "section_header",
+   "score": 0.583,
+   "bbox_pt": [
+    73.0,
+    61.8,
+    220.7,
+    79.6
+   ]
+  },
+  {
+   "label": "section_header",
+   "score": 0.644,
+   "bbox_pt": [
+    73.1,
+    61.9,
+    169.1,
+    68.8
+   ]
+  },
+  {
+   "label": "text",
+   "score": 0.57,
+   "bbox_pt": [
+    73.1,
+    71.5,
+    220.7,
+    79.6
+   ]
+  },
+  {
+   "label": "section_header",
+   "score": 0.563,
+   "bbox_pt": [
+    73.1,
+    71.5,
+    220.7,
+    79.6
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.652,
+   "bbox_pt": [
+    165.5,
+    82.0,
+    351.3,
+    290.3
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.676,
+   "bbox_pt": [
+    72.4,
+    82.9,
+    351.0,
+    289.7
+   ]
+  },
+  {
+   "label": "section_header",
+   "score": 0.783,
+   "bbox_pt": [
+    73.2,
+    298.9,
+    265.6,
+    316.5
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.526,
+   "bbox_pt": [
+    165.6,
+    318.7,
+    351.3,
+    516.8
+   ]
+  },
+  {
+   "label": "table",
+   "score": 0.869,
+   "bbox_pt": [
+    72.6,
+    319.4,
+    351.0,
+    516.8
+   ]
+  },
+  {
+   "label": "page_footer",
+   "score": 0.849,
+   "bbox_pt": [
+    73.8,
+    573.7,
+    80.9,
+    579.1
+   ]
+  }
+ ]
+}
