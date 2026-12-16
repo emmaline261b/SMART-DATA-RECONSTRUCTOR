@@ -36,3 +36,6 @@ evaluation/results/generator/fonts/**/*.ttc
 
 # Evaluation output (regenerate with python -m evaluation.compare)
 evaluation/results/
+
+benchmark/
+./benchmark/
