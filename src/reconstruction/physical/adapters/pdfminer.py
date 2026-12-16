@@ -10,11 +10,9 @@ from pdfminer.layout import (
     LTComponent,
     LTContainer,
     LTCurve,
-
     LTImage,
     LTItem,
     LTLine,
-    LTPage,
     LTRect,
 )
 from pdfminer.pdfpage import PDFPage
@@ -31,7 +29,7 @@ from ..base import (
     ReconstructionResult,
     select_pages,
 )
-from ..geometry import normalize_rotation
+from ..geometry import PageRotation, normalize_rotation
 
 
 class PDFMinerAdapter:
@@ -71,7 +69,7 @@ class PDFMinerAdapter:
         issues: list[ExtractionIssue] = []
 
         with path.open("rb") as source:
-            rotations = [normalize_rotation(page.rotate) for page in PDFPage.get_pages(source)]
+            rotations: list[PageRotation] = [normalize_rotation(page.rotate) for page in PDFPage.get_pages(source)]
 
         selected = select_pages(len(rotations), options)
 
@@ -82,7 +80,6 @@ class PDFMinerAdapter:
         )
 
         for page_number, layout in zip(selected, layouts, strict=True):
-            layout = cast(LTPage, layout)
             left, top = layout.x0, layout.y1
 
             assembler = PageAssembler(

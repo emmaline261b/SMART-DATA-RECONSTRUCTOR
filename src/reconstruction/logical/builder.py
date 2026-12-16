@@ -30,7 +30,7 @@ from src.udm.logical import (
     Table,
     TableCell,
 )
-from src.udm.physical import PhysicalDocument, PhysicalPage
+from src.udm.physical import GraphicElement, PhysicalDocument, PhysicalPage
 from src.udm.text import join_fragments
 
 from .hierarchy import nest_sections
@@ -86,7 +86,9 @@ class StructureBuilder:
             borderless, lines = detect_borderless_tables(page.page_number, lines, page.geometry.width)
             tables.extend(borderless)
 
-            used = set().union(*(t.used_graphic_ids for t in tables)) if tables else set()
+            used: set[str] = set()
+            for table in tables:
+                used |= table.used_graphic_ids
             self._mark_underlines(lines, [g for g in page.graphic_elements if g.id not in used])
             pages.append((page, lines, tables))
 
@@ -115,7 +117,7 @@ class StructureBuilder:
     # ========================================================
 
     @staticmethod
-    def _mark_underlines(lines: list[Line], graphics: list) -> None:  # type: ignore[type-arg]
+    def _mark_underlines(lines: list[Line], graphics: list[GraphicElement]) -> None:
         rules = [g.bbox for g in graphics if g.kind != "image" and g.bbox.height <= 2.0]
         for line in lines:
             for rule in rules:

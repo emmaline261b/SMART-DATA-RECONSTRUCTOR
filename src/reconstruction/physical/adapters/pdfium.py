@@ -1,9 +1,11 @@
 import ctypes
+from collections.abc import Callable, Iterator
 from importlib.metadata import version
 from pathlib import Path
+from typing import Any, cast
 
-import pypdfium2 as pdfium
-import pypdfium2.raw as raw
+import pypdfium2 as pdfium  # pyright: ignore[reportMissingTypeStubs]
+import pypdfium2.raw as raw  # pyright: ignore[reportMissingTypeStubs]
 
 from src.udm.physical import PhysicalDocument
 from src.udm.styles import TextStyle
@@ -62,7 +64,7 @@ class PDFiumAdapter:
                 page = pdf[page_number - 1]
 
                 try:
-                    crop = make_bbox(*page.get_bbox())
+                    crop = make_bbox(*cast(tuple[float, float, float, float], page.get_bbox()))
                     rotation = normalize_rotation(page.get_rotation())
                     assembler = PageAssembler(
                         page_number,
@@ -86,7 +88,8 @@ class PDFiumAdapter:
                             if raw.FPDFText_GetLooseCharBox(text_page.raw, index, ctypes.byref(rect)):
                                 native = make_bbox(rect.left, rect.bottom, rect.right, rect.top)
                             else:
-                                native = make_bbox(*text_page.get_charbox(index))
+                                get_charbox = cast(Callable[[int], tuple[float, float, float, float]], text_page.get_charbox)
+                                native = make_bbox(*get_charbox(index))
                             box = pdf_bbox_to_udm(native, crop, rotation)
 
                             assembler.add_char(
@@ -99,8 +102,11 @@ class PDFiumAdapter:
                     finally:
                         text_page.close()
 
-                    for obj in page.get_objects(filter=[raw.FPDF_PAGEOBJ_PATH, raw.FPDF_PAGEOBJ_IMAGE]):
-                        box = pdf_bbox_to_udm(make_bbox(*obj.get_bounds()), crop, rotation)
+                    # pypdfium2 ships no type stubs: page objects are handled as Any.
+                    get_objects = cast(Callable[..., Iterator[Any]], page.get_objects)
+                    for obj in get_objects(filter=[raw.FPDF_PAGEOBJ_PATH, raw.FPDF_PAGEOBJ_IMAGE]):
+                        bounds = cast(tuple[float, float, float, float], obj.get_bounds())
+                        box = pdf_bbox_to_udm(make_bbox(*bounds), crop, rotation)
 
                         if obj.type == raw.FPDF_PAGEOBJ_IMAGE:
                             assembler.add_graphic(RawGraphic(box.x0, box.y0, box.x1, box.y1, kind="image"))

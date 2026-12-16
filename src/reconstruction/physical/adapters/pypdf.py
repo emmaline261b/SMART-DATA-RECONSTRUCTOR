@@ -17,7 +17,7 @@ from ..base import (
     ReconstructionResult,
     select_pages,
 )
-from ..geometry import make_bbox, make_page_geometry, normalize_rotation, pdf_point_to_udm
+from ..geometry import PageRotation, make_bbox, make_page_geometry, normalize_rotation, pdf_point_to_udm
 
 type Matrix = tuple[float, float, float, float, float, float]
 
@@ -78,7 +78,7 @@ class PyPDFAdapter:
 
         for page_number in select_pages(len(reader.pages), options):
             page = reader.pages[page_number - 1]
-            rotation = normalize_rotation(page.rotation)
+            rotation: PageRotation = normalize_rotation(page.rotation)
             crop = make_bbox(
                 float(page.cropbox.left),
                 float(page.cropbox.bottom),

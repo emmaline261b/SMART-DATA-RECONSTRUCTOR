@@ -367,18 +367,19 @@ class _StructureReader:
                     first_page = first_page or current_page
                 return
 
-            if isinstance(node, pikepdf.Dictionary):
-                node_type = str(node.get("/Type", ""))
-                current_page = self._page_of(node, current_page)
-                if node_type == "/MCR":
-                    visit(int(node.get("/MCID")), current_page)
-                    return
-                if node_type == "/OBJR":
-                    return
-                if skip and self._role(node) in skip:
-                    return
-                for kid in self._kids(node.get("/K")):
-                    visit(kid, current_page)
+            node_type = str(node.get("/Type", ""))
+            current_page = self._page_of(node, current_page)
+            if node_type == "/MCR":
+                mcid = node.get("/MCID")
+                if mcid is not None:  # a malformed /MCR without /MCID is skipped
+                    visit(int(mcid), current_page)
+                return
+            if node_type == "/OBJR":
+                return
+            if skip and self._role(node) in skip:
+                return
+            for kid in self._kids(node.get("/K")):
+                visit(kid, current_page)
 
         visit(element, page)
         return " ".join("".join(parts).split()), first_page
