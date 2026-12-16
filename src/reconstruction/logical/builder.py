@@ -1,18 +1,26 @@
-"""Heuristic builder of the logical UDM layer from the physical layer.
+"""Builder of the logical UDM layer from the physical layer.
 
 Pipeline (per document):
 
-1. tables      – ruled tables from vector graphics, then borderless tables
-2. lines       – remaining fragments grouped into lines
-3. furniture   – repeated lines in the top/bottom margin and page numbers
-4. order       – reading order per page (column-aware band/gutter cutting)
-5. blocks      – lines grouped into paragraphs / list items
-6. classify    – headings (+ levels), captions, lists, paragraphs
-7. hierarchy   – sections nested by heading level
+0. watermarks  – diagonal or very light, oversized text is dropped
+1. placements  – if a layout model located elements on the page (see
+                 ``src.reconstruction.layout``), text inside each placement
+                 is handled according to its kind: page header/footer,
+                 table, section header, title, list item, footnote,
+                 caption, table of contents, text
+2. tables      – (text outside placements) ruled tables from vector
+                 graphics, then borderless tables
+3. lines       – remaining fragments grouped into lines
+4. furniture   – repeated lines in the top/bottom margin and page numbers
+5. order       – reading order per page (column-aware band/gutter cutting)
+6. blocks      – lines grouped into paragraphs / list items
+7. classify    – headings (+ levels), captions, lists, paragraphs
+8. hierarchy   – sections nested by heading level
 
-The builder only uses signals every engine can provide (text, boxes,
-font size/weight/slant/colour and rules), so it works the same for every
-physical engine.
+Without placements the builder is purely heuristic (steps 0, 2-8). With
+placements the model decides *what* an element is; typography still
+decides heading levels, and reading order, sections and tables spanning
+pages are always computed here (the model sees one page at a time).
 """
 
 import re
@@ -24,18 +32,29 @@ from src.udm.logical import (
     DocumentList,
     ListItem,
     LogicalDocument,
+    Note,
     PageDecoration,
     Paragraph,
     ParagraphKind,
     Table,
     TableCell,
+    TableOfContents,
+    TableOfContentsEntry,
 )
-from src.udm.physical import GraphicElement, PhysicalDocument, PhysicalPage
+from src.udm.geometry import BoundingBox
+from src.udm.physical import GraphicElement, LayoutPlacement, PhysicalDocument, PhysicalPage, TextFragment
 from src.udm.text import join_fragments
 
 from .hierarchy import nest_sections
 from .lines import Line, build_lines, list_marker
-from .tables import DetectedTable, assign_fragments, detect_borderless_tables, detect_ruled_tables
+from .placements import assign_to_placements, clean_placements, remove_watermarks
+from .tables import (
+    DetectedTable,
+    assign_fragments,
+    detect_borderless_tables,
+    detect_ruled_tables,
+    table_in_placement,
+)
 
 _PAGE_NUMBER = re.compile(
     r"^\s*(?:page|p\.|strona|seite)?\s*[\divxlc]+\s*(?:(?:of|/|z|von)\s*\d+)?\s*$", re.I
@@ -43,8 +62,45 @@ _PAGE_NUMBER = re.compile(
 _CAPTION = re.compile(r"^(?:table|figure|fig\.|chart|tabela|rysunek)\s*\d+[.:]?\s", re.I)
 _NUMBERING = re.compile(r"^\s*(\d+(?:\.\d+)*)\.?\s+\S")
 _SENTENCE_END = re.compile(r"[.!?;:][\"'”’)]*$")
+_TOC_PAGE = re.compile(r"(?:\.{2,}|\s)\s*([0-9ivxlc]+)\s*$", re.I)
 
-type Item = Line | DetectedTable
+# Placement kinds whose text is read as ordinary paragraphs.
+_TEXT_KINDS = {"text", "key_value_region", "form", "code", "formula", "checkbox", "other"}
+# Placement kinds that become exactly one block.
+_SINGLE_BLOCK_KINDS = {"title", "section_header", "list_item", "footnote", "caption", "document_index"}
+
+
+@dataclass(slots=True)
+class _Placed:
+    """Text inside one layout placement, kept together in reading order."""
+
+    kind: str
+    placement: LayoutPlacement
+    lines: list[Line]
+    alternative: str | None = None  # second kind the model hesitated about
+
+    @property
+    def page(self) -> int:
+        return self.lines[0].page
+
+    @property
+    def x0(self) -> float:
+        return min(line.x0 for line in self.lines)
+
+    @property
+    def y0(self) -> float:
+        return min(line.y0 for line in self.lines)
+
+    @property
+    def x1(self) -> float:
+        return max(line.x1 for line in self.lines)
+
+    @property
+    def y1(self) -> float:
+        return max(line.y1 for line in self.lines)
+
+
+type Item = Line | DetectedTable | _Placed
 
 
 @dataclass(slots=True)
@@ -53,6 +109,10 @@ class _Block:
     lines: list[Line] = field(default_factory=list[Line])
     table: DetectedTable | None = None
     marker: str | None = None
+    # Kind decided by a layout model (None = decide heuristically).
+    forced: str | None = None
+    placement_id: str | None = None
+    alternative: str | None = None
 
     @property
     def text(self) -> str:
@@ -64,9 +124,18 @@ class _Block:
 
 
 class StructureBuilder:
-    def __init__(self, physical: PhysicalDocument, *, margin_band: float = 0.09) -> None:
+    def __init__(
+        self,
+        physical: PhysicalDocument,
+        *,
+        margin_band: float = 0.09,
+        use_placements: bool = True,
+        min_placement_confidence: float = 0.5,
+    ) -> None:
         self.physical = physical
         self.margin_band = margin_band
+        self.use_placements = use_placements
+        self.min_placement_confidence = min_placement_confidence
         self.logical = LogicalDocument()
         self._counter = 0
 
@@ -74,32 +143,59 @@ class StructureBuilder:
 
     def build(self) -> LogicalDocument:
         pages: list[tuple[PhysicalPage, list[Line], list[DetectedTable]]] = []
+        placed_by_page: dict[int, list[_Placed]] = {}
+        styles = self.physical.styles
 
         for page in self.physical.pages:
-            fragments = list(page.text_fragments)
-            tables = detect_ruled_tables(page.page_number, page.graphic_elements)
-            for table in tables:
-                fragments = assign_fragments(table, fragments)
-            tables = [t for t in tables if any(cell.fragments for cell in t.cells)]
+            fragments = remove_watermarks(list(page.text_fragments), styles)
+            tables: list[DetectedTable] = []
+            placed: list[_Placed] = []
 
-            lines = build_lines(page, fragments, self.physical.styles)
+            placements, alternatives = (
+                clean_placements(page.layout_placements, min_confidence=self.min_placement_confidence)
+                if self.use_placements else ([], {})
+            )
+            if placements:
+                assigned, fragments = assign_to_placements(fragments, placements)
+                for placement in placements:
+                    item = self._from_placement(page, placement, assigned[placement.id])
+                    if isinstance(item, DetectedTable):
+                        tables.append(item)
+                    elif item is not None:
+                        item.alternative = alternatives.get(placement.id)
+                        placed.append(item)
+
+            ruled = detect_ruled_tables(page.page_number, page.graphic_elements)
+            for table in ruled:
+                if any(_inside(table.bbox, t.bbox) for t in tables):
+                    continue
+                fragments = assign_fragments(table, fragments)
+                if any(cell.fragments for cell in table.cells):
+                    tables.append(table)
+
+            lines = build_lines(page, fragments, styles)
             borderless, lines = detect_borderless_tables(page.page_number, lines, page.geometry.width)
             tables.extend(borderless)
 
             used: set[str] = set()
             for table in tables:
                 used |= table.used_graphic_ids
-            self._mark_underlines(lines, [g for g in page.graphic_elements if g.id not in used])
+            free_graphics = [g for g in page.graphic_elements if g.id not in used]
+            self._mark_underlines(lines + [l for p in placed for l in p.lines], free_graphics)
             pages.append((page, lines, tables))
+            placed_by_page[page.page_number] = placed
 
         body_pages = self._extract_furniture(pages)
 
         ordered: list[Item] = []
         for page, lines, tables in body_pages:
-            ordered.extend(self._reading_order([*lines, *tables]))
+            ordered.extend(self._reading_order([*lines, *tables, *placed_by_page.get(page.page_number, [])]))
         ordered = self._merge_continued_tables(ordered)
 
-        body_lines = [item for item in ordered if isinstance(item, Line)]
+        body_lines = [item for item in ordered if isinstance(item, Line)] + [
+            line for item in ordered if isinstance(item, _Placed) and item.kind in _TEXT_KINDS for line in item.lines
+        ]
+        body_lines.sort(key=lambda l: (l.page, l.y0, l.x0))
         self._body_size, self._body_color = self._body_style(body_lines)
         self._gap_threshold = self._paragraph_gap(body_lines)
 
@@ -111,6 +207,59 @@ class StructureBuilder:
     def _id(self, prefix: str) -> str:
         self._counter += 1
         return f"logical.{prefix}_{self._counter}"
+
+    # ========================================================
+    # PLACEMENTS
+    # ========================================================
+
+    def _from_placement(
+        self,
+        page: PhysicalPage,
+        placement: LayoutPlacement,
+        fragments: list[TextFragment],
+    ) -> "_Placed | DetectedTable | None":
+        """Turn the text inside one placement into a table, a page
+        decoration (stored immediately) or a ``_Placed`` block."""
+
+        if not fragments:
+            return None
+        styles = self.physical.styles
+
+        if placement.kind in ("page_header", "page_footer"):
+            lines = sorted(build_lines(page, fragments, styles), key=lambda l: (l.y0, l.x0))
+            text = " ".join(line.text for line in lines)
+            kind = "page_number" if _PAGE_NUMBER.match(text) else placement.kind
+            decoration = PageDecoration(
+                self._id("decoration"),
+                "page_number" if kind == "page_number" else ("page_header" if kind == "page_header" else "page_footer"),
+                [fid for line in lines for fid in line.fragment_ids],
+                page.page_number,
+                placement.id,
+            )
+            self.logical.page_decoration_ids.append(self.logical.add(decoration))
+            return None
+
+        if placement.kind == "picture":
+            return None  # labels inside charts and logos are not body text
+
+        if placement.kind == "table":
+            pieces = build_lines(page, fragments, styles, split_gap=0.8)
+            table = table_in_placement(page.page_number, placement.bbox, pieces, page.graphic_elements)
+            if table is not None:
+                table.placement_id = placement.id
+                return table
+            kind = "text"  # no usable structure: keep the text
+        else:
+            kind = placement.kind
+
+        # In a table of contents the title and its page number are far apart
+        # on one row: keep the whole row as one line.
+        split_gap = 1000.0 if kind == "document_index" else 1.5
+        lines = build_lines(page, fragments, styles, split_gap=split_gap)
+        if not lines:
+            return None
+        lines.sort(key=lambda l: (round(l.y0), l.x0))
+        return _Placed(kind, placement, lines)
 
     # ========================================================
     # UNDERLINES
@@ -336,6 +485,24 @@ class StructureBuilder:
                 blocks.append(_Block("table", table=item))
                 continue
 
+            if isinstance(item, _Placed):
+                for index, block in enumerate(self._placed_blocks(item)):
+                    previous = blocks[-1] if blocks else None
+                    if (
+                        index == 0
+                        and block.forced == "text"
+                        and previous is not None
+                        and previous.kind == "text"
+                        and previous.forced in (None, "text")
+                        and previous.marker is None
+                        and self._continues(previous.lines[-1], block.first)
+                    ):
+                        previous.lines.extend(block.lines)  # paragraph across a page/column break
+                        continue
+                    blocks.append(block)
+                current = blocks[-1] if blocks and blocks[-1].forced == "text" else None
+                continue
+
             line = item
             marker = list_marker(line.text)
 
@@ -371,6 +538,34 @@ class StructureBuilder:
             blocks.append(current)
 
         return blocks
+
+    def _placed_blocks(self, item: _Placed) -> list[_Block]:
+        placement_id = item.placement.id
+        if item.kind in _SINGLE_BLOCK_KINDS:
+            marker = list_marker(item.lines[0].text) if item.kind == "list_item" else None
+            if item.kind == "list_item" and marker is None:
+                marker = ""  # bullet drawn as a picture: still a list item
+            return [_Block("text", list(item.lines), marker=marker, forced=item.kind, placement_id=placement_id,
+                           alternative=item.alternative)]
+
+        # Text-like placements may hold several paragraphs or list items.
+        blocks = self._group(list(item.lines))
+        for block in blocks:
+            block.forced = "list_item" if block.marker is not None else "text"
+            block.placement_id = placement_id
+        return blocks
+
+    def _continues(self, last: Line, line: Line) -> bool:
+        """``line`` continues the paragraph ending with ``last`` across a
+        page or column break."""
+
+        jumped = line.page != last.page or line.y0 < last.y0 - 1
+        return (
+            jumped
+            and self._same_style(last, line)
+            and not _SENTENCE_END.search(last.text)
+            and list_marker(line.text) is None
+        )
 
     def _looks_like_heading_line(self, line: Line) -> bool:
         return line.size >= self._body_size + 1 or (line.bold and len(line.text) < 120)
@@ -421,16 +616,45 @@ class StructureBuilder:
         score = size * 10 + bold * 4 + caps * 3 + coloured * 2 + underline * 1 - italic * 1
         return (score, -depth)
 
+    def _resolve_uncertain_headings(self, blocks: list[_Block]) -> None:
+        """A heading the model was unsure about (it also saw text or a list
+        item there) is kept only if its typography looks like a heading."""
+
+        for block in blocks:
+            if block.forced not in ("title", "section_header") or block.alternative is None:
+                continue
+            first = block.first
+            text = block.text.strip()
+            coloured = first.color not in (None, self._body_color, "#000000")
+            looks_like_heading = (
+                len(block.lines) <= 2
+                and not re.search(r"[.!?:;,][\"'”’)]*$", text)
+                and (first.size >= self._body_size + 1.0 or first.bold or first.caps or coloured)
+            )
+            if not looks_like_heading:
+                block.forced = block.alternative
+                if block.forced == "list_item" and block.marker is None:
+                    block.marker = list_marker(text) or ""
+
     def _emit(self, blocks: list[_Block]) -> list[str]:
+        self._resolve_uncertain_headings(blocks)
         headings = {
             index
             for index, block in enumerate(blocks)
-            if self._heading_candidate(block, blocks[index + 1] if index + 1 < len(blocks) else None)
+            if block.forced in ("title", "section_header")
+            or (
+                block.forced is None
+                and self._heading_candidate(block, blocks[index + 1] if index + 1 < len(blocks) else None)
+            )
         }
 
-        # Title: the most prominent heading on page 1 if it is clearly larger.
-        title_index: int | None = None
-        first_page = [i for i in headings if blocks[i].first.page == blocks[0].first.page] if blocks else []
+        # Title: the first placement the model calls a title; otherwise the
+        # most prominent heading on page 1 if it is clearly larger.
+        title_index: int | None = next((i for i, b in enumerate(blocks) if b.forced == "title"), None)
+        first_page = (
+            [i for i in headings if blocks[i].kind == "text" and blocks[i].first.page == blocks[0].first.page]
+            if blocks and title_index is None and blocks[0].kind == "text" else []
+        )
         if first_page:
             candidate = max(first_page, key=lambda i: blocks[i].first.size)
             others = [blocks[i].first.size for i in headings if i != candidate]
@@ -475,13 +699,31 @@ class StructureBuilder:
                     refs,
                     heading_level=0 if is_title else levels[self._style_key(block)],
                     page_number=page,
+                    placement_id=block.placement_id,
                 )
                 block_ids.append(self.logical.add(paragraph))
                 continue
 
+            if block.forced == "footnote":
+                note = Note(self._id("note"), "footnote", refs, placement_id=block.placement_id)
+                self.logical.note_ids.append(self.logical.add(note))
+                continue
+
+            if block.forced == "document_index":
+                close_list()
+                block_ids.append(self.logical.add(self._table_of_contents(block)))
+                continue
+
+            if block.forced == "caption":
+                close_list()
+                block_ids.append(self.logical.add(
+                    Paragraph(self._id("caption"), "caption", refs, page_number=page, placement_id=block.placement_id)
+                ))
+                continue
+
             if block.marker is not None:
                 if pending_list is None:
-                    ordered = block.marker.rstrip(".)").lstrip("(").isalnum()
+                    ordered = bool(block.marker) and block.marker.rstrip(".)").lstrip("(").isalnum()
                     pending_list = DocumentList(self._id("list"), "ordered" if ordered else "unordered")
                 x = block.first.x0
                 level = next((n for n, known in enumerate(list_x) if abs(known - x) <= 6), None)
@@ -489,15 +731,49 @@ class StructureBuilder:
                     list_x.append(x)
                     list_x.sort()
                     level = list_x.index(x)
-                pending_list.items.append(ListItem(self._id("item"), refs, marker=block.marker, level=level))
+                pending_list.items.append(
+                    ListItem(self._id("item"), refs, marker=block.marker or None, level=level,
+                             placement_id=block.placement_id)
+                )
                 continue
 
             close_list()
             kind: ParagraphKind = "caption" if _CAPTION.match(block.text) else "paragraph"
-            block_ids.append(self.logical.add(Paragraph(self._id("paragraph"), kind, refs, page_number=page)))
+            block_ids.append(self.logical.add(
+                Paragraph(self._id("paragraph"), kind, refs, page_number=page, placement_id=block.placement_id)
+            ))
 
         close_list()
         return block_ids
+
+    def _table_of_contents(self, block: _Block) -> TableOfContents:
+        """Entries of a table of contents.
+
+        When most lines end with a page number, a line without one is the
+        first part of a wrapped title and continues into the next line.
+        When few lines carry page numbers (e.g. a TOC of links), every line
+        is an entry.
+        """
+
+        toc = TableOfContents(self._id("toc"), page_number=block.first.page, placement_id=block.placement_id)
+        lines = sorted(block.lines, key=lambda l: (round(l.y0), l.x0))
+        numbered = sum(1 for line in lines if _TOC_PAGE.search(line.text))
+        wraps = numbered >= 0.5 * len(lines)
+
+        pending: list[str] = []
+        for index, line in enumerate(lines):
+            pending.extend(line.fragment_ids)
+            match = _TOC_PAGE.search(line.text)
+            following = lines[index + 1] if index + 1 < len(lines) else None
+            # A line without a page number styled differently from the next
+            # one (e.g. the "Contents" title) does not wrap into it.
+            standalone = following is not None and not self._same_style(line, following)
+            if match or not wraps or standalone:
+                toc.entries.append(TableOfContentsEntry(self._id("toc_entry"), pending, match.group(1) if match else None))
+                pending = []
+        if pending:
+            toc.entries.append(TableOfContentsEntry(self._id("toc_entry"), pending, None))
+        return toc
 
     def _table(self, detected: DetectedTable) -> Table:
         table = Table(
@@ -505,6 +781,8 @@ class StructureBuilder:
             row_count=detected.rows,
             column_count=detected.columns,
             page_numbers=sorted(set(detected.pages or [detected.page])),
+            placement_id=detected.placement_id,
+            structure_source="rules" if detected.ruled else "alignment",
         )
         for cell in detected.cells:
             table.cells.append(
@@ -517,6 +795,9 @@ class StructureBuilder:
                     [f.id for f in cell.fragments],
                 )
             )
+        if detected.header_rows is not None:
+            table.header_rows = list(range(detected.header_rows))
+            return table
         styles = self.physical.styles.text_styles
         first_row = [c for c in detected.cells if c.row == 0 and c.fragments]
         if first_row and all(
@@ -526,5 +807,17 @@ class StructureBuilder:
         return table
 
 
-def build_logical(physical: PhysicalDocument) -> LogicalDocument:
-    return StructureBuilder(physical).build()
+def _inside(inner: BoundingBox, outer: BoundingBox, tolerance: float = 3.0) -> bool:
+    return (
+        inner.x0 >= outer.x0 - tolerance
+        and inner.y0 >= outer.y0 - tolerance
+        and inner.x1 <= outer.x1 + tolerance
+        and inner.y1 <= outer.y1 + tolerance
+    )
+
+
+def build_logical(physical: PhysicalDocument, *, use_placements: bool = True) -> LogicalDocument:
+    """Build the logical layer. Placements on the pages are used unless
+    ``use_placements`` is False (pure heuristics, the baseline)."""
+
+    return StructureBuilder(physical, use_placements=use_placements).build()

@@ -16,6 +16,7 @@ has nothing to measure (e.g. no tables).
 | table_f1        | Are tables found?                                               |
 | table_cells     | Share of ground-truth cells reproduced at the same (row, col)   |
 | furniture_f1    | Are headers/footers/page numbers separated from the body?       |
+| toc_f1          | Are table-of-contents entries found (not mistaken for headings)? |
 """
 
 import re
@@ -34,11 +35,13 @@ _MARKER = re.compile(
 _QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", " ": " ", "­": ""})
 
 HEADING_KINDS = ("title", "heading")
-TEXT_KINDS = ("title", "heading", "paragraph", "list_item", "caption", "note")
+TEXT_KINDS = ("title", "heading", "paragraph", "list_item", "caption", "note", "toc_entry")
+_DOT_LEADER = re.compile(r"\s*(?:\.\s*){3,}")
 
 
 def normalize(text: str, *, strip_marker: bool = False) -> str:
     text = unicodedata.normalize("NFKC", text).translate(_QUOTES).lower()
+    text = _DOT_LEADER.sub(" ", text)  # "Contents ....... 12" -> "contents 12"
     text = " ".join(text.split())
     if strip_marker:
         text = _MARKER.sub("", text, count=1)
@@ -268,7 +271,7 @@ def score_document(gt: Outline, pred: Outline) -> DocumentScore:
         m["hierarchy"] = None if not gt_h else 0.0
 
     # --- paragraphs and lists -------------------------------------------------
-    for kind, name in (("paragraph", "paragraph_f1"), ("list_item", "list_f1")):
+    for kind, name in (("paragraph", "paragraph_f1"), ("list_item", "list_f1"), ("toc_entry", "toc_f1")):
         gt_k = [i for i, b in enumerate(gt_text) if b.kind == kind]
         pred_k = {j for j, b in enumerate(pred_text) if b.kind == kind}
         hits = [(i, pairs[i]) for i in gt_k if i in pairs and pairs[i] in pred_k]

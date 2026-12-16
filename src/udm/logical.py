@@ -27,6 +27,8 @@ class Paragraph:
 
     page_number: int | None = None
 
+    placement_id: str | None = None  # layout placement it was built from
+
 
 # ============================================================
 # LISTS
@@ -41,6 +43,8 @@ class ListItem:
 
     marker: str | None = None
     level: int = 0
+
+    placement_id: str | None = None
 
 
 @dataclass(slots=True)
@@ -85,6 +89,12 @@ class Table:
 
     caption_id: str | None = None
 
+    placement_id: str | None = None
+
+    # How rows/columns were found: "rules" (drawn lines) or "alignment"
+    # (positions of text). Lets consumers judge how far to trust cells.
+    structure_source: Literal["rules", "alignment"] | None = None
+
     def cell_at(self, row: int, column: int) -> TableCell | None:
         """Return the cell covering (row, column), honouring spans."""
 
@@ -113,6 +123,8 @@ class PageDecoration:
 
     page_number: int | None = None
 
+    placement_id: str | None = None
+
 
 @dataclass(slots=True)
 class Note:
@@ -123,6 +135,33 @@ class Note:
     source_references: list[str] = field(default_factory=list[str])
 
     marker: str | None = None
+
+    placement_id: str | None = None
+
+
+# ============================================================
+# TABLE OF CONTENTS
+# ============================================================
+
+
+@dataclass(slots=True)
+class TableOfContentsEntry:
+    id: str
+
+    source_references: list[str] = field(default_factory=list[str])
+
+    target_page: str | None = None  # page label as printed, e.g. "17"
+
+
+@dataclass(slots=True)
+class TableOfContents:
+    id: str
+
+    entries: list[TableOfContentsEntry] = field(default_factory=list[TableOfContentsEntry])
+
+    page_number: int | None = None
+
+    placement_id: str | None = None
 
 
 # ============================================================
@@ -148,7 +187,7 @@ class Section:
 
 
 type LogicalElement = (
-    Paragraph | DocumentList | Table | PageDecoration | Note | Section
+    Paragraph | DocumentList | Table | PageDecoration | Note | TableOfContents | Section
 )
 
 

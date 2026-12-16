@@ -10,9 +10,11 @@ from .logical import (
     Section,
     Table,
     TableCell,
+    TableOfContents,
+    TableOfContentsEntry,
 )
 from .models import PageRegion, ReconstructionScope, UnifiedDocument
-from .physical import GraphicElement, PhysicalDocument, PhysicalPage, TextFragment
+from .physical import GraphicElement, LayoutPlacement, PhysicalDocument, PhysicalPage, PlacementKind, TextFragment
 from .serialization import to_dict, to_json
 from .styles import StyleRegistry, TextStyle
 
@@ -20,6 +22,7 @@ __all__ = [
     "BoundingBox",
     "DocumentList",
     "GraphicElement",
+    "LayoutPlacement",
     "ListItem",
     "LogicalDocument",
     "LogicalElement",
@@ -30,12 +33,15 @@ __all__ = [
     "Paragraph",
     "PhysicalDocument",
     "PhysicalPage",
+    "PlacementKind",
     "Point",
     "ReconstructionScope",
     "Section",
     "StyleRegistry",
     "Table",
     "TableCell",
+    "TableOfContents",
+    "TableOfContentsEntry",
     "TextFragment",
     "TextStyle",
     "UnifiedDocument",

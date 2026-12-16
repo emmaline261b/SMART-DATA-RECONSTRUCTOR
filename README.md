@@ -25,7 +25,7 @@ pip install pdfplumber python-docx pikepdf pytest
 # pikepdf is used only by the corpus builder (robustness variants)
 
 python -m pytest                      # unit + end-to-end tests
-python -m evaluation.compare          # compare all engines -> evaluation/results/report.md
+python -m evaluation.compare          # compare configurations -> evaluation/results/report.md
 python -m evaluation.compare --pdf some.pdf --engines pdfplumber   # outline of any PDF
 python -m evaluation.corpus.build     # rebuild DOCX -> PDF test corpus (needs LibreOffice)
 ```
@@ -37,6 +37,31 @@ javac -cp tools/pdfbox/pdfbox-app-3.0.8.jar -d tools/pdfbox \
     tools/pdfbox/PhysicalDocumentReader.java tools/pdfbox/GraphicsReader.java
 ```
 
+### Layout model (Docling heron)
+
+A small local layout model (`docling-project/docling-layout-heron`, Apache-2.0,
+~43 M parameters, RT-DETRv2) locates elements on each page: page header and
+footer, title, section header, table, text, list item, footnote, caption,
+table of contents, key-value area. These are stored as **placements**
+(`LayoutPlacement`). Text always comes from pdfplumber; the model only says
+what kind of element occupies an area of the page.
+
+```bash
+pip install transformers                       # plus torch with CUDA
+# 1. run the model once (GPU); writes <pdf>.placements.heron.json next to each PDF
+python -m src.reconstruction.layout.detect data/reports/*.pdf
+python -m src.reconstruction.layout.detect evaluation/corpus/docs/*.pdf
+# 2. everything else runs without GPU and reads the stored placements
+python -m evaluation.compare                   # baseline vs +heron
+python -m evaluation.visualize data/reports/VG.pdf --pages 11   # outputs/structure/VG_p11_heron.png
+python -m evaluation.compare --pdf data/reports/VG.pdf --layout heron   # outline of any PDF
+```
+
+Placement files are tied to the PDF by its SHA-256, so rebuilding a corpus
+document invalidates them. Add ready PDF+DOCX pairs (e.g. exported from
+Google Docs) without rebuilding the corpus:
+`python -m evaluation.corpus.build --external <folder> --no-scenarios`.
+
 ## Architecture
 
 ```mermaid
@@ -45,6 +70,8 @@ flowchart LR
     E --> A["Shared assembly<br/>chars → style runs"]
     A --> P["Physical UDM<br/>runs + rules + styles"]
     P --> B["Structure builder<br/>(heuristics)"]
+    PDF --> R["Page images"] --> M["Layout model (heron)<br/>placements"]
+    M --> B
     B --> L["Logical UDM<br/>sections, headings, lists, tables"]
     L --> O["Outline / JSON / Markdown"]
 ```
@@ -53,7 +80,8 @@ flowchart LR
 | --- | --- |
 | `src/udm` | Unified Document Model: physical layer (text runs, rules, styles), logical layer (paragraphs, headings, lists, tables, page furniture, sections), metadata, JSON serialisation |
 | `src/reconstruction/physical` | Engine adapters (pdfplumber, PDFBox). Adapters only report characters and vector graphics; `assembly.py` turns them into style-homogeneous runs the same way for every engine |
-| `src/reconstruction/logical` | Heuristic structure builder: ruled + borderless tables, lines, page furniture, column-aware reading order, paragraphs, lists, heading detection and levels, section nesting |
+| `src/reconstruction/layout` | Layout models: Heron detector, label normalisation, placement files (JSON) and attaching them to the UDM, `detect` CLI |
+| `src/reconstruction/logical` | Structure builder: watermark filter, fusion of placements with text, ruled / borderless / placement tables, page furniture, column-aware reading order, paragraphs, lists, table of contents, heading detection and levels, section nesting. Without placements it is purely heuristic (the baseline) |
 | `evaluation/corpus` | DOCX test-document generator (10 scenarios), DOCX → tagged PDF via LibreOffice, robustness variants |
 | `evaluation` | Ground truth read from DOCX semantics, outline format, structure metrics, engine comparison and report |
 
@@ -819,4 +847,50 @@ Changes:
 - Removed the `untagged` robustness variant (only relevant to pikepdf).
 - Dependencies: pypdf and pypdfium2 dropped; pikepdf kept for the corpus
   builder only.
+
+
+## Update — 2026-12-16 (b)
+
+### 35 — Layout model placements fused with text (no table-structure model yet)
+
+Status: IMPLEMENTED; full measurement pending (needs placements for the
+whole corpus, produced on the GPU machine)
+
+Added:
+
+- UDM: `LayoutPlacement` on physical pages (kind, box, confidence, model);
+  `placement_id` on logical elements (provenance); `TableOfContents`;
+  `Table.structure_source` ("rules" / "alignment"); `TextFragment.rotation`.
+- `src/reconstruction/layout`: Heron detector, placement files, `detect` CLI.
+- Builder:
+  - watermark filter (diagonal text; very light, oversized text) in both modes;
+  - placements decide the kind of element: page header/footer (with the fund
+    name as page context), title, section header, table, list item,
+    footnote, caption, table of contents, text;
+  - when the model hesitates between two kinds for one area: table beats
+    text; a heading is kept only if its typography looks like a heading;
+  - tables inside a table placement: rules if they form a grid, otherwise
+    a projection of text extents (handles right-aligned numbers). This is
+    the **baseline** for a table-structure model;
+  - heading levels, reading order, sections and tables across pages are
+    still computed by SDR.
+- Ground truth: Word complex fields (`fldChar`) and TOC content controls
+  (`w:sdt`); new `toc_entry` kind and `toc_f1` metric.
+- Comparison: configurations `pdfplumber` (baseline) and
+  `pdfplumber+heron`; averages only over documents where every
+  configuration ran. `evaluation.visualize` draws the built structure on
+  the page.
+- Corpus: `X_UKFees_gdocs` (Google Docs export) added via `--external`.
+
+First observations (placements from the smoke test, 20 pages):
+
+- Vanguard / Baillie Gifford / L&G comparative tables: complete rows and
+  columns with the model; without it the tables fall apart.
+- Google Docs document: baseline 0.43; with placements on only 5 of 14
+  pages already 0.64.
+- Weak spots of the alignment baseline, visible on L&G: cells wrapping
+  onto two lines become two rows ("Operating charges / (calculated on
+  average price)").
+- Footnote markers in superscript are glued to the text ("Operating
+  Charges2", "100.001" = 100.00 + footnote 1). Not solved yet.
 

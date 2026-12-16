@@ -29,20 +29,26 @@ from PIL import Image, ImageDraw
 MODEL_NAME = "docling-project/docling-layout-heron"
 RENDER_SCALE = 2.0  # 1 pt -> 2 px (144 dpi)
 
+# Keys are normalised labels (lower case, "_" separators): the model reports
+# e.g. "section_header" while its model card writes "Section-header".
 COLORS = {
-    "Title": (220, 20, 60),
-    "Section-header": (255, 140, 0),
-    "Page-header": (128, 0, 128),
-    "Page-footer": (128, 0, 128),
-    "Table": (0, 128, 0),
-    "Text": (30, 144, 255),
-    "List-item": (0, 191, 191),
-    "Footnote": (139, 69, 19),
-    "Caption": (199, 21, 133),
-    "Picture": (128, 128, 128),
-    "Document Index": (184, 134, 11),
-    "Key-Value Region": (85, 107, 47),
+    "title": (220, 20, 60),
+    "section_header": (255, 140, 0),
+    "page_header": (128, 0, 128),
+    "page_footer": (128, 0, 128),
+    "table": (0, 128, 0),
+    "text": (30, 144, 255),
+    "list_item": (0, 191, 191),
+    "footnote": (139, 69, 19),
+    "caption": (199, 21, 133),
+    "picture": (128, 128, 128),
+    "document_index": (184, 134, 11),
+    "key_value_region": (85, 107, 47),
 }
+
+
+def _color(label: str) -> tuple[int, int, int]:
+    return COLORS.get(label.strip().lower().replace("-", "_").replace(" ", "_"), (0, 0, 0))
 
 
 def render(pdf: Any, page_number: int) -> Image.Image:
@@ -95,7 +101,7 @@ def draw(image: Image.Image, regions: list[dict[str, Any]]) -> Image.Image:
     overlay = Image.new("RGBA", canvas.size, (0, 0, 0, 0))
     pen = ImageDraw.Draw(overlay)
     for region in regions:
-        color = COLORS.get(region["label"], (0, 0, 0))
+        color = _color(region["label"])
         x0, y0, x1, y1 = (v * RENDER_SCALE for v in region["bbox_pt"])
         pen.rectangle((x0, y0, x1, y1), outline=(*color, 255), width=3, fill=(*color, 40))
         caption = f"{region['label']} {region['score']:.2f}"

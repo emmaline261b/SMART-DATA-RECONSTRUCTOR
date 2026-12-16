@@ -18,11 +18,12 @@ from src.udm.logical import (
     Paragraph,
     Section,
     Table,
+    TableOfContents,
 )
 from src.udm.physical import PhysicalDocument
 from src.udm.text import resolve_text
 
-type BlockKind = Literal["title", "heading", "paragraph", "list_item", "table", "caption", "note"]
+type BlockKind = Literal["title", "heading", "paragraph", "list_item", "table", "caption", "note", "toc_entry"]
 type FurnitureKind = Literal["page_header", "page_footer", "page_number"]
 
 
@@ -112,6 +113,8 @@ class Outline:
                     lines.append(f"*{block.text}*\n")
                 case "note":
                     lines.append(f"> [note] {block.text}\n")
+                case "toc_entry":
+                    lines.append(f"[toc] {block.text}")
                 case _:
                     lines.append(f"{block.text}\n")
         if self.furniture:
@@ -172,6 +175,10 @@ def outline_from_udm(source: str, physical: PhysicalDocument, logical: LogicalDo
 
         elif isinstance(element, Note):
             outline.blocks.append(Block("note", text_of(element.source_references)))
+
+        elif isinstance(element, TableOfContents):
+            for entry in element.entries:
+                outline.blocks.append(Block("toc_entry", text_of(entry.source_references)))
 
     for element_id in logical.content_ids:
         visit(element_id)

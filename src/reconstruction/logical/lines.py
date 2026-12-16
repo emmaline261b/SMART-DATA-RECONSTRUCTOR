@@ -98,12 +98,15 @@ def build_lines(
     page: PhysicalPage,
     fragments: list[TextFragment],
     styles: StyleRegistry,
+    *,
+    split_gap: float = 1.5,
 ) -> list[Line]:
     """Group fragments into lines.
 
     Fragments on the same baseline are split into separate lines when a
-    large horizontal gap separates them (columns, borderless tables), with
-    one exception: a lone list marker is kept with the text after it.
+    horizontal gap larger than ``split_gap`` × font size separates them
+    (columns, table cells), with one exception: a lone list marker is kept
+    with the text after it.
     """
 
     located = [f for f in fragments if f.bbox is not None]
@@ -137,7 +140,7 @@ def build_lines(
                 size = style_of(previous).font_size or previous.bbox.height
                 gap = fragment.bbox.x0 - previous.bbox.x1
                 marker_only = len(current) == 1 and list_marker(previous.text + " x") is not None and len(previous.text) <= 4
-                if gap > 1.5 * size and not (marker_only and gap < 6 * size):
+                if gap > split_gap * size and not (marker_only and gap < 6 * size):
                     lines.append(Line(page.page_number, current, [style_of(f) for f in current]).finalize())
                     current = []
             current.append(fragment)

@@ -1,4 +1,5 @@
 from importlib.metadata import version
+from math import atan2, degrees
 from pathlib import Path
 from typing import cast
 
@@ -79,6 +80,13 @@ class PDFPlumberAdapter:
                         if text.startswith("(cid:"):
                             issues.append(ExtractionIssue("unmapped_character", text, page_number=page_number))
 
+                        # Text matrix (a, b, c, d, e, f) in displayed orientation;
+                        # the direction of the baseline is atan2(b, a).
+                        matrix = cast(tuple[float, ...] | None, char.get("matrix"))
+                        rotation = 0.0
+                        if matrix is not None and len(matrix) >= 2:
+                            rotation = degrees(atan2(float(matrix[1]), float(matrix[0])))
+
                         assembler.add_char(
                             RawChar(
                                 text=text,
@@ -91,6 +99,7 @@ class PDFPlumberAdapter:
                                     _num(char.get("size"), -1),
                                     color=color_from_components(char.get("non_stroking_color")),
                                 ),
+                                rotation=rotation,
                             )
                         )
 

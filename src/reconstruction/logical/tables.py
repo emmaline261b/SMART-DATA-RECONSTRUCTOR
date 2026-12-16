@@ -5,7 +5,14 @@
    inner rules mean merged cells.
 2. Borderless tables: consecutive rows of text pieces whose left edges line
    up in the same column positions.
+3. Tables located by a layout model: the model says *where* the table is;
+   rows and columns come from rules inside that area if there are any,
+   otherwise from the horizontal projection of the text (see
+   ``table_in_placement``). The projection method is the baseline for a
+   future table-structure model.
 """
+
+import re
 
 from dataclasses import dataclass, field
 
@@ -38,6 +45,8 @@ class DetectedTable:
     ruled: bool = True
     used_graphic_ids: set[str] = field(default_factory=set[str])
     pages: list[int] = field(default_factory=list[int])
+    placement_id: str | None = None
+    header_rows: int | None = None  # None = decide later from typography
 
     def __post_init__(self) -> None:
         if not self.pages:
@@ -335,3 +344,142 @@ def detect_borderless_tables(page: int, lines: list[Line], page_width: float) ->
 
     remaining = [line for line in lines if id(line) not in consumed]
     return tables, remaining
+
+
+# ============================================================
+# TABLES LOCATED BY A LAYOUT MODEL
+# ============================================================
+
+_NUMBER = re.compile(r"^[(\-–+]?[£$€%]?\s?\d[\d,.]*\s?[%p)]?$|^n/?a$|^nil$|^[-–]$", re.I)
+
+
+def _box(lines: list[Line]) -> BoundingBox:
+    return BoundingBox(min(l.x0 for l in lines), min(l.y0 for l in lines),
+                       max(l.x1 for l in lines), max(l.y1 for l in lines))
+
+
+def table_in_placement(
+    page: int,
+    area: BoundingBox,
+    pieces: list[Line],
+    graphics: list[GraphicElement],
+    *,
+    min_gutter: float = 3.0,
+) -> DetectedTable | None:
+    """Build a table inside ``area`` (where a layout model saw a table).
+
+    ``pieces`` are the text lines inside the area, already split at large
+    gaps. Rules inside the area are used when they form a grid covering
+    most of it; otherwise rows and columns come from the text:
+
+    * rows: pieces whose vertical extents overlap form one row;
+    * columns: the x-ranges of pieces in rows with at least two pieces are
+      projected onto the x axis; empty strips (>= ``min_gutter`` pt) separate
+      columns. Using the *extent* of the text rather than its left edge
+      handles right-aligned numbers. Rows with a single piece (section
+      labels like "Change in net assets per share") do not take part in the
+      projection, so they cannot merge columns; they span the columns they
+      overlap.
+
+    Known weak spots (this is the baseline for a table-structure model):
+
+    * cells whose text wraps onto several lines become several rows;
+    * two columns closer than ``min_gutter`` merge;
+    * text that sits between columns (e.g. a header over a gap) creates an
+      extra column.
+    """
+
+    if not pieces:
+        return None
+
+    inside = [g for g in graphics if g.kind != "image" and _overlaps(g.bbox, area, 4.0)]
+    for grid in sorted(detect_ruled_tables(page, inside), key=lambda t: -_overlap_area(t.bbox, area)):
+        if _overlap_area(grid.bbox, area) >= 0.6 * max(area.width * area.height, 1.0):
+            fragments = [f for line in pieces for f in line.fragments]
+            outside = assign_fragments(grid, fragments)
+            if any(cell.fragments for cell in grid.cells) and len(outside) <= 0.2 * max(len(fragments), 1):
+                return grid
+            break  # a grid that does not hold the text: fall back to the text
+
+    # ---- rows -------------------------------------------------------------
+    rows: list[list[Line]] = []
+    for piece in sorted(pieces, key=lambda l: (l.center_y, l.x0)):
+        if rows:
+            last = rows[-1]
+            top = min(l.y0 for l in last)
+            bottom = max(l.y1 for l in last)
+            overlap = min(bottom, piece.y1) - max(top, piece.y0)
+            if overlap >= 0.5 * min(piece.height, bottom - top):
+                last.append(piece)
+                continue
+        rows.append([piece])
+    for row in rows:
+        row.sort(key=lambda l: l.x0)
+
+    # ---- columns (projection of multi-piece rows) -------------------------
+    spans = sorted((p.x0, p.x1) for row in rows if len(row) >= 2 for p in row)
+    if not spans:
+        return None
+    columns: list[list[float]] = [[spans[0][0], spans[0][1]]]
+    for x0, x1 in spans[1:]:
+        if x0 - columns[-1][1] >= min_gutter:
+            columns.append([x0, x1])
+        else:
+            columns[-1][1] = max(columns[-1][1], x1)
+    if len(columns) < 2:
+        return None
+
+    def column_range(piece: Line) -> tuple[int, int]:
+        hit = [i for i, (c0, c1) in enumerate(columns) if min(c1, piece.x1) - max(c0, piece.x0) > 0]
+        if not hit:  # in a gutter: nearest column
+            centre = (piece.x0 + piece.x1) / 2
+            nearest = min(range(len(columns)), key=lambda i: abs((columns[i][0] + columns[i][1]) / 2 - centre))
+            return nearest, nearest
+        return hit[0], hit[-1]
+
+    cells: list[DetectedCell] = []
+    for r, row in enumerate(rows):
+        by_start: dict[int, DetectedCell] = {}
+        for piece in row:
+            c0, c1 = column_range(piece)
+            cell = by_start.get(c0)
+            if cell is None:
+                cell = DetectedCell(r, c0, 1, c1 - c0 + 1, BoundingBox(piece.x0, piece.y0, piece.x1, piece.y1))
+                by_start[c0] = cell
+                cells.append(cell)
+            else:
+                cell.column_span = max(cell.column_span, c1 - c0 + 1)
+                cell.bbox = BoundingBox(min(cell.bbox.x0, piece.x0), min(cell.bbox.y0, piece.y0),
+                                        max(cell.bbox.x1, piece.x1), max(cell.bbox.y1, piece.y1))
+            cell.fragments.extend(piece.fragments)
+
+    # Header rows: leading rows without any numeric cell (at most 3).
+    header_rows = 0
+    for row in rows[:3]:
+        if any(_NUMBER.match(p.text.strip()) for p in row):
+            break
+        header_rows += 1
+    if header_rows == len(rows):
+        header_rows = 0
+
+    edges = [c[0] for c in columns] + [columns[-1][1]]
+    return DetectedTable(
+        page=page,
+        bbox=_box(pieces),
+        rows=len(rows),
+        columns=len(columns),
+        cells=cells,
+        column_edges=edges,
+        ruled=False,
+        header_rows=header_rows,
+    )
+
+
+def _overlaps(a: BoundingBox, b: BoundingBox, tolerance: float) -> bool:
+    return a.x0 <= b.x1 + tolerance and b.x0 <= a.x1 + tolerance and a.y0 <= b.y1 + tolerance and b.y0 <= a.y1 + tolerance
+
+
+def _overlap_area(a: BoundingBox, b: BoundingBox) -> float:
+    w = min(a.x1, b.x1) - max(a.x0, b.x0)
+    h = min(a.y1, b.y1) - max(a.y0, b.y0)
+    return w * h if w > 0 and h > 0 else 0.0

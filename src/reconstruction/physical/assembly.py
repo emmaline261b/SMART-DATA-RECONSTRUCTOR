@@ -35,6 +35,9 @@ class RawChar:
 
     style: TextStyle
 
+    # Direction of the text on the displayed page, degrees counter-clockwise.
+    rotation: float = 0.0
+
 
 @dataclass(frozen=True, slots=True)
 class RawGraphic:
@@ -159,13 +162,14 @@ class PageAssembler:
             geometry=self.geometry,
         )
 
-        for index, (text, bbox, style) in enumerate(self._runs(), start=1):
+        for index, (text, bbox, style, rotation) in enumerate(self._runs(), start=1):
             page.text_fragments.append(
                 TextFragment(
                     id=f"{page_id}.run_{index}",
                     text=text,
                     bbox=bbox,
                     style_id=self._styles.register(style),
+                    rotation=round(rotation, 1),
                 )
             )
 
@@ -207,8 +211,8 @@ class PageAssembler:
                 rules.extend(((x0, y0, y1), (x1, y0, y1)))
         return rules
 
-    def _runs(self) -> list[tuple[str, BoundingBox, TextStyle]]:
-        runs: list[tuple[str, BoundingBox, TextStyle]] = []
+    def _runs(self) -> list[tuple[str, BoundingBox, TextStyle, float]]:
+        runs: list[tuple[str, BoundingBox, TextStyle, float]] = []
         rules = self._vertical_rules()
 
         def crosses_rule(left: RawChar, right: RawChar) -> bool:
@@ -226,8 +230,8 @@ class PageAssembler:
         def flush() -> None:
             nonlocal text, box, style, last
             joined = "".join(text).strip()
-            if joined and style is not None:
-                runs.append((joined, BoundingBox(*box), style))
+            if joined and style is not None and box and last is not None:
+                runs.append((joined, BoundingBox(*box), style, last.rotation))
             text, box, style, last = [], [], None, None
 
         for char in self._chars:
@@ -245,6 +249,7 @@ class PageAssembler:
                     or char.x0 < last.x0 - 0.5  # jumped backwards (ligature parts share a box)
                     or gap > size * 1.5   # large gap: separate column / cell
                     or char.style != style
+                    or abs(char.rotation - last.rotation) > 1.0
                     or (gap > 0 and crosses_rule(last, char))
                 ):
                     # A space that only separates two styles belongs to neither.

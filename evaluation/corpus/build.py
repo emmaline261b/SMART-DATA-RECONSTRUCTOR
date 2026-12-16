@@ -5,11 +5,22 @@ Usage::
     python -m evaluation.corpus.build                 # all scenarios
     python -m evaluation.corpus.build S04 S08         # selected scenarios
     python -m evaluation.corpus.build --extra my_docs # also convert your own DOCX files
+    python -m evaluation.corpus.build --external pairs --no-scenarios
+                                                      # add ready PDF+DOCX pairs only
 
 Outputs go to ``evaluation/corpus/docs``:
 ``<id>.docx``, ``<id>.pdf``, ``<id>.gt.json``, ``<id>.gt.md`` and the
 robustness variants ``<id>@<variant>.pdf`` (see ``variants.py``).
-Requires LibreOffice (``soffice``) on PATH.
+``--external`` takes a folder of pairs ``<name>.pdf`` + ``<name>.docx``
+where the PDF was produced elsewhere (Word, Google Docs ...). The PDF is
+used as is and the ground truth comes from the DOCX; files are added as
+``X_<name>.*``.
+
+Rebuilding a scenario changes its PDF, which invalidates stored layout
+placements for it (they are tied to the PDF by its SHA-256). Use
+``--no-scenarios`` to add files without touching the existing corpus.
+
+Requires LibreOffice (``soffice``) on PATH for scenarios and ``--extra``.
 """
 
 import argparse
@@ -71,6 +82,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("scenarios", nargs="*", help="scenario ids or prefixes (default: all)")
     parser.add_argument("--extra", type=Path, help="folder with your own .docx files to add to the corpus")
+    parser.add_argument("--external", type=Path, help="folder with <name>.pdf + <name>.docx pairs (PDF used as is)")
+    parser.add_argument("--no-scenarios", action="store_true", help="do not (re)build the generated scenarios")
     parser.add_argument(
         "--variants", nargs="*", default=list(VARIANTS),
         help=f"robustness variants to create (default: all of {', '.join(VARIANTS)}; pass none to skip)",
@@ -79,7 +92,7 @@ def main() -> None:
 
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
-    selected = [
+    selected = [] if args.no_scenarios else [
         name for name in SCENARIOS
         if not args.scenarios or any(name.startswith(prefix) for prefix in args.scenarios)
     ]
@@ -96,7 +109,19 @@ def main() -> None:
             shutil.copy(source, target)
             docx_files.append(target)
 
-    to_pdf(docx_files, DOCS_DIR)
+    if docx_files:
+        to_pdf(docx_files, DOCS_DIR)
+
+    if args.external:
+        for pdf in sorted(args.external.glob("*.pdf")):
+            docx = pdf.with_suffix(".docx")
+            if not docx.exists():
+                print(f"skipped {pdf.name}: no {docx.name}")
+                continue
+            target = DOCS_DIR / f"X_{pdf.stem}.docx"
+            shutil.copy(docx, target)
+            shutil.copy(pdf, target.with_suffix(".pdf"))
+            docx_files.append(target)
 
     for docx in docx_files:
         write_ground_truth(docx)
