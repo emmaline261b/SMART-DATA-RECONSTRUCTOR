@@ -30,8 +30,9 @@ import csv
 import json
 import re
 import unicodedata
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 from src.reconstruction.layout import load_and_attach, placements_path
 from src.reconstruction.logical.builder import build_logical
@@ -64,8 +65,14 @@ def normalise(text: str, *, label: bool = False) -> str:
 def triples(grid: list[list[str]], header_rows: int) -> set[Triple]:
     """Triples of a grid that uses the CSV conventions ('<' and '^')."""
 
+    return {triple for _, triple in row_triples(grid, header_rows)}
+
+
+def row_triples(grid: list[list[str]], header_rows: int) -> list[tuple[int, Triple]]:
+    """Triples with the index of the grid row they come from."""
+
     if not grid:
-        return set()
+        return []
     width = max(len(row) for row in grid)
     rows = [row + [""] * (width - len(row)) for row in grid]
 
@@ -82,7 +89,7 @@ def triples(grid: list[list[str]], header_rows: int) -> set[Triple]:
         normalise(" ".join(resolved[r][c] for r in range(min(header_rows, len(resolved))) if resolved[r][c]))
         for c in range(width)
     ]
-    result: set[Triple] = set()
+    result: list[tuple[int, Triple]] = []
     for r in range(header_rows, len(resolved)):
         label = normalise(resolved[r][0], label=True)
         for c in range(1, width):
@@ -90,7 +97,7 @@ def triples(grid: list[list[str]], header_rows: int) -> set[Triple]:
                 continue  # a merged cell counts once
             value = normalise(resolved[r][c])
             if value:
-                result.add((label, headers[c], value))
+                result.append((r, (label, headers[c], value)))
     return result
 
 
@@ -101,6 +108,8 @@ class TableScore:
     predicted: int
     matched: int
     value_recall: float
+    missing: list[Triple] = field(default_factory=list[Triple])
+    extra: list[Triple] = field(default_factory=list[Triple])
 
     @property
     def precision(self) -> float:
@@ -116,9 +125,15 @@ class TableScore:
         return 2 * self.matched / total if total else 1.0
 
 
-def predicted_grids(pdf: Path, page: int, area: BoundingBox | None, use_placements: bool) -> list[tuple[list[list[str]], int]]:
-    """Grids (CSV conventions) and header-row counts of tables built on ``page``
-    that overlap ``area``."""
+def predicted_triples(pdf: Path, page: int, area: BoundingBox | None, use_placements: bool) -> set[Triple]:
+    """Triples of the tables built on ``page`` whose rows lie inside ``area``.
+
+    Rows are selected one by one, so a table the program built across two
+    hand-checked tables (e.g. two share classes under one printed header)
+    is split between them. Each row keeps the column headers of the table
+    it was built in: a row whose table has no header row gets empty
+    column headers and its values count as wrong.
+    """
 
     from .drafts import table_grid
 
@@ -128,19 +143,28 @@ def predicted_grids(pdf: Path, page: int, area: BoundingBox | None, use_placemen
     logical = build_logical(result.document, use_placements=use_placements)
     fragments = result.document.fragment_index()
 
-    grids: list[tuple[list[list[str]], int]] = []
+    found: set[Triple] = set()
     for element in logical.elements.values():
         if not isinstance(element, Table):
             continue
-        boxes = [fragments[ref].bbox for cell in element.cells for ref in cell.source_references
-                 if ref in fragments and fragments[ref].bbox is not None]
-        if area is not None and boxes:
-            cx = sum(b.center_x for b in boxes if b) / len(boxes)
-            cy = sum(b.center_y for b in boxes if b) / len(boxes)
-            if not area.contains_point(cx, cy, 10):
-                continue
-        grids.append((table_grid(element, fragments), len(element.header_rows)))
-    return grids
+        centres: dict[int, list[float]] = {}
+        for cell in element.cells:
+            for ref in cell.source_references:
+                box = fragments[ref].bbox if ref in fragments else None
+                if box is not None:
+                    centres.setdefault(cell.row_index, []).append(box.center_y)
+        grid = table_grid(element, fragments)
+        for row, triple in row_triples(grid, len(element.header_rows)):
+            ys = centres.get(row)
+            if area is None or (ys and area.y0 - 2 <= sum(ys) / len(ys) <= area.y1 + 2
+                                and any(area.x0 <= x <= area.x1 for x in _row_xs(element, row, fragments))):
+                found.add(triple)
+    return found
+
+
+def _row_xs(table: Table, row: int, fragments: dict[str, Any]) -> list[float]:
+    return [fragments[ref].bbox.center_x for cell in table.cells if cell.row_index == row
+            for ref in cell.source_references if ref in fragments and fragments[ref].bbox is not None]
 
 
 def page_text(pdf: Path, page: int) -> str:
@@ -157,21 +181,23 @@ def score_table(meta_path: Path, use_placements: bool) -> TableScore:
 
     pdf = REPORTS / meta["pdf"]
     area = BoundingBox(*meta["bbox"]) if meta.get("bbox") else None
-    predicted: set[Triple] = set()
-    for grid, header_rows in predicted_grids(pdf, int(meta["page"]), area, use_placements):
-        predicted |= triples(grid, header_rows)
+    predicted = predicted_triples(pdf, int(meta["page"]), area, use_placements)
 
     values = {value for _, _, value in gt}
     on_page = page_text(pdf, int(meta["page"]))
     found = sum(1 for value in values if value in on_page)
-    return TableScore(meta_path.stem, len(gt), len(predicted), len(gt & predicted),
-                      found / len(values) if values else 1.0)
+    score = TableScore(meta_path.stem, len(gt), len(predicted), len(gt & predicted),
+                       found / len(values) if values else 1.0)
+    score.missing = sorted(gt - predicted)
+    score.extra = sorted(predicted - gt)
+    return score
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--all", action="store_true", help="include tables whose status is still 'draft'")
     parser.add_argument("--layout", choices=["heron", "none"], default="heron")
+    parser.add_argument("--diff", action="store_true", help="list wrong triples: '-' expected, '+' produced")
     parser.add_argument("tables", nargs="*", help="table names or prefixes (default: all)")
     args = parser.parse_args()
 
@@ -188,6 +214,14 @@ def main() -> None:
     for s in scores:
         print(f"{s.name:16s} {s.gt:4d} {s.predicted:5d} {s.matched:4d}  "
               f"{s.precision:5.2f} {s.recall:5.2f} {s.f1:5.2f}  {s.value_recall:5.2f}")
+    if args.diff:
+        for s in scores:
+            if s.missing or s.extra:
+                print(f"\n== {s.name}")
+                for sign, items in (("-", s.missing), ("+", s.extra)):
+                    for label, header, value in items:
+                        print(f"  {sign} {label!r:55.55s} | {header!r:45.45s} | {value}")
+        print()
     gt = sum(s.gt for s in scores)
     predicted = sum(s.predicted for s in scores)
     matched = sum(s.matched for s in scores)
