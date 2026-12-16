@@ -88,7 +88,10 @@ class PDFiumAdapter:
                             if raw.FPDFText_GetLooseCharBox(text_page.raw, index, ctypes.byref(rect)):
                                 native = make_bbox(rect.left, rect.bottom, rect.right, rect.top)
                             else:
-                                get_charbox = cast(Callable[[int], tuple[float, float, float, float]], text_page.get_charbox)
+                                get_charbox = cast(
+                                    Callable[[int], tuple[float, float, float, float]],
+                                    text_page.get_charbox,  # pyright: ignore[reportUnknownMemberType]
+                                )
                                 native = make_bbox(*get_charbox(index))
                             box = pdf_bbox_to_udm(native, crop, rotation)
 
@@ -103,7 +106,10 @@ class PDFiumAdapter:
                         text_page.close()
 
                     # pypdfium2 ships no type stubs: page objects are handled as Any.
-                    get_objects = cast(Callable[..., Iterator[Any]], page.get_objects)
+                    get_objects = cast(
+                        Callable[..., Iterator[Any]],
+                        page.get_objects,  # pyright: ignore[reportUnknownMemberType]
+                    )
                     for obj in get_objects(filter=[raw.FPDF_PAGEOBJ_PATH, raw.FPDF_PAGEOBJ_IMAGE]):
                         bounds = cast(tuple[float, float, float, float], obj.get_bounds())
                         box = pdf_bbox_to_udm(make_bbox(*bounds), crop, rotation)
