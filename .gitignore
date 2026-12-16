@@ -14,7 +14,7 @@ __pycache__/
 .env.*
 
 # Data and generated documents
-data/
+#data/
 #outputs/
 temp/
 
