@@ -20,8 +20,9 @@ scope for the POC; only typography signals that reveal structure are kept.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install pdfplumber pdfminer.six pypdfium2 pypdf pikepdf python-docx pytest
-# optional: Java 17+ for PDFBox, LibreOffice for rebuilding the test corpus
+pip install pdfplumber python-docx pikepdf pytest
+# Java 17+ for PDFBox (control engine); LibreOffice only for rebuilding the test corpus
+# pikepdf is used only by the corpus builder (robustness variants)
 
 python -m pytest                      # unit + end-to-end tests
 python -m evaluation.compare          # compare all engines -> evaluation/results/report.md
@@ -40,20 +41,18 @@ javac -cp tools/pdfbox/pdfbox-app-3.0.8.jar -d tools/pdfbox \
 
 ```mermaid
 flowchart LR
-    PDF --> E["Physical engine<br/>(6 adapters)"]
+    PDF --> E["Physical engine<br/>pdfplumber (PDFBox as control)"]
     E --> A["Shared assembly<br/>chars → style runs"]
     A --> P["Physical UDM<br/>runs + rules + styles"]
     P --> B["Structure builder<br/>(heuristics)"]
-    PDF -. tagged PDF .-> T["pikepdf<br/>structure tree"]
     B --> L["Logical UDM<br/>sections, headings, lists, tables"]
-    T --> L
     L --> O["Outline / JSON / Markdown"]
 ```
 
 | Package | Responsibility |
 | --- | --- |
 | `src/udm` | Unified Document Model: physical layer (text runs, rules, styles), logical layer (paragraphs, headings, lists, tables, page furniture, sections), metadata, JSON serialisation |
-| `src/reconstruction/physical` | One adapter per engine. Adapters only report characters and vector graphics; `assembly.py` turns them into style-homogeneous runs the same way for every engine |
+| `src/reconstruction/physical` | Engine adapters (pdfplumber, PDFBox). Adapters only report characters and vector graphics; `assembly.py` turns them into style-homogeneous runs the same way for every engine |
 | `src/reconstruction/logical` | Heuristic structure builder: ruled + borderless tables, lines, page furniture, column-aware reading order, paragraphs, lists, heading detection and levels, section nesting |
 | `evaluation/corpus` | DOCX test-document generator (10 scenarios), DOCX → tagged PDF via LibreOffice, robustness variants |
 | `evaluation` | Ground truth read from DOCX semantics, outline format, structure metrics, engine comparison and report |
@@ -62,12 +61,8 @@ flowchart LR
 
 | Engine | Role | Text geometry | Vector graphics | Notes |
 | --- | --- | --- | --- | --- |
-| pdfplumber | physical | chars | yes | MIT, pure Python (pdfminer underneath) |
-| pdfminer.six | physical | chars | yes | MIT |
-| pypdfium2 | physical | loose char boxes | yes | Apache/BSD, PDFium (C++) |
-| PDFBox | physical | chars (direction-adjusted) | yes (`GraphicsReader`) | Apache-2.0, needs Java |
-| pypdf | physical | origin only, width estimated | `re` / `m` / `l` only | BSD |
-| pikepdf | **tagged structure** | none | none | MPL-2.0; reads `/StructTreeRoot` and pagination artifacts |
+| pdfplumber | **primary** | chars | individual line segments and rectangles | MIT, pure Python (pdfminer.six underneath). Only the char/graphics API is used, **never `extract_text()`**, which merges words in many real reports |
+| PDFBox | **control** | chars (direction-adjusted) | yes (`GraphicsReader`) | Apache-2.0, needs Java; independent implementation used to cross-check results |
 
 ### Ground truth
 
@@ -87,7 +82,7 @@ added: `python -m evaluation.corpus.build --extra path/to/docx_folder`.
 ## Technology Stack
 
 - Python 3.12 (dataclasses with slots, strict Pyright for `src`)
-- pdfplumber, pdfminer.six, pypdfium2, pypdf, pikepdf, Apache PDFBox
+- pdfplumber (pdfminer.six) as the primary engine, Apache PDFBox as the control engine
 - python-docx + LibreOffice for the test corpus
 - Local processing only
 
@@ -787,3 +782,41 @@ Limitations / next steps:
   headings, table header detection for borderless tables.
 - OCR fallback for pages without usable text.
 - Pyright strict verification of the new code (not run in this session).
+
+
+## Update — 2026-12-16
+
+### 34 — Engine selection: pdfplumber (primary) + PDFBox (control)
+
+Status: IMPLEMENTED
+
+Decision based on three public annual reports (Baillie Gifford, L&G,
+Vanguard; 627 pages), processed through the SDR pipeline:
+
+| Engine | Operating Charges | Direct Transaction Costs | Words vs PDFBox (BG / L&G / VG) | Time (627 pages) |
+| --- | ---: | ---: | --- | ---: |
+| PDFBox | 398 | 223 | – | 73 s |
+| pdfminer.six | 398 | 223 | 100 / 100 / 100 % | 27 s |
+| pdfplumber (chars) | 398 | 223 | 100 / 100 / 100 % | 33 s |
+| pypdfium2 (fixed adapter) | 398 | 223 | 98.2 / 99.9 / 100 % | 34 s |
+| pypdf | 398 | 223 | 99.4 / 99.3 / 95.4 % | 8 s |
+| pdfplumber `extract_text()` | 46 | 37 | 24.6 / 100 / 29.1 % | – |
+
+Findings:
+
+- The poor pdfplumber results of the earlier benchmark come from
+  `extract_text()` (word segmentation), not from character extraction.
+  Characters from pdfplumber are identical to pdfminer.six.
+- pdfplumber and PDFBox (independent implementations) agree 100 % on words.
+- For tables, pdfplumber/pdfminer report individual line segments; the
+  pypdfium2 adapter only had path bounding boxes, which merges grid lines.
+
+Changes:
+
+- Kept adapters: pdfplumber (primary, default engine) and PDFBox (control).
+- Removed adapters: pypdfium2, pdfminer (duplicate of pdfplumber), pypdf,
+  pikepdf (tagged-structure reader; the target reports are untagged).
+- Removed the `untagged` robustness variant (only relevant to pikepdf).
+- Dependencies: pypdf and pypdfium2 dropped; pikepdf kept for the corpus
+  builder only.
+

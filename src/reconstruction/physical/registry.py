@@ -1,11 +1,7 @@
 from pathlib import Path
 
 from .adapters.pdfbox import PDFBoxAdapter
-from .adapters.pdfium import PDFiumAdapter
-from .adapters.pdfminer import PDFMinerAdapter
 from .adapters.pdfplumber import PDFPlumberAdapter
-from .adapters.pikepdf import PikePDFAdapter
-from .adapters.pypdf import PyPDFAdapter
 from .base import (
     EngineName,
     PhysicalReconstructionEngine,
@@ -13,14 +9,14 @@ from .base import (
     ReconstructionResult,
 )
 
+# pdfplumber (pdfminer.six underneath) is the primary engine; PDFBox is an
+# independent implementation used as a control.
 _ENGINE_REGISTRY: dict[EngineName, type[PhysicalReconstructionEngine]] = {
-    "pdfbox": PDFBoxAdapter,
-    "pypdfium2": PDFiumAdapter,
-    "pdfminer": PDFMinerAdapter,
     "pdfplumber": PDFPlumberAdapter,
-    "pypdf": PyPDFAdapter,
-    "pikepdf": PikePDFAdapter,
+    "pdfbox": PDFBoxAdapter,
 }
+
+DEFAULT_ENGINE: EngineName = "pdfplumber"
 
 
 def available_engines() -> tuple[EngineName, ...]:
@@ -37,7 +33,7 @@ def get_engine(name: EngineName) -> PhysicalReconstructionEngine:
 def reconstruct_document(
     path: Path,
     *,
-    engine: EngineName,
+    engine: EngineName = DEFAULT_ENGINE,
     options: ReconstructionOptions | None = None,
 ) -> ReconstructionResult:
     return get_engine(engine).reconstruct(path, options=options)

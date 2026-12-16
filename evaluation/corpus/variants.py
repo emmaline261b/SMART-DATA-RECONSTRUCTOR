@@ -9,7 +9,6 @@ engines handle differently:
 | ------------ | ------------------------------------------------------------ |
 | rot90        | content drawn rotated, page has /Rotate 90 (looks identical) |
 | offset       | MediaBox/CropBox does not start at (0, 0)                    |
-| untagged     | structure tree removed (no /StructTreeRoot, no /MarkInfo)    |
 | notounicode  | /ToUnicode maps removed from all fonts                       |
 
 File name: ``<document>@<variant>.pdf``.
@@ -52,12 +51,6 @@ def offset(pdf: pikepdf.Pdf, dx: float = 37.0, dy: float = 53.0) -> None:
         page.obj.CropBox = box
 
 
-def untagged(pdf: pikepdf.Pdf) -> None:
-    for key in ("/StructTreeRoot", "/MarkInfo"):
-        if key in pdf.Root:
-            del pdf.Root[key]
-
-
 def notounicode(pdf: pikepdf.Pdf) -> None:
     for obj in pdf.objects:
         if isinstance(obj, pikepdf.Dictionary) and obj.get("/Type") == pikepdf.Name.Font and "/ToUnicode" in obj:
@@ -67,7 +60,6 @@ def notounicode(pdf: pikepdf.Pdf) -> None:
 VARIANTS: dict[str, Callable[[pikepdf.Pdf], None]] = {
     "rot90": rot90,
     "offset": offset,
-    "untagged": untagged,
     "notounicode": notounicode,
 }
 

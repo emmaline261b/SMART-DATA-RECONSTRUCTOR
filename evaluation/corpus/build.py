@@ -26,8 +26,8 @@ from .variants import VARIANTS, make_variants
 
 DOCS_DIR = Path(__file__).resolve().parent / "docs"
 
-# Tagged PDF so that the structure-tree reader (pikepdf) has something to read.
-# The physical readers ignore tags, so this does not help or hurt them.
+# Tagged PDF, like most PDFs exported from Word. The engines ignore tags,
+# so this does not help or hurt them.
 PDF_FILTER = 'pdf:writer_pdf_Export:{"UseTaggedPDF":{"type":"boolean","value":"true"}}'
 
 

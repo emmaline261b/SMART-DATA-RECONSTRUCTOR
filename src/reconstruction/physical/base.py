@@ -2,16 +2,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Literal, Protocol
 
-from src.udm.logical import LogicalDocument
 from src.udm.physical import PhysicalDocument
 
 type EngineName = Literal[
-    "pdfbox",
-    "pypdfium2",
-    "pdfminer",
     "pdfplumber",
-    "pypdf",
-    "pikepdf",
+    "pdfbox",
 ]
 
 type CapabilityStatus = Literal["supported", "partial", "unsupported"]
@@ -38,8 +33,6 @@ class EngineCapabilities:
 
     vector_graphics: CapabilityStatus = "unsupported"  # table rules, boxes
 
-    tagged_structure: CapabilityStatus = "unsupported"  # PDF structure tree
-
     selective_pages: CapabilityStatus = "unsupported"
 
 
@@ -57,11 +50,9 @@ class ExtractionIssue:
 
 @dataclass(slots=True)
 class ReconstructionResult:
-    """Output produced by one engine.
+    """Physical layer produced by one engine.
 
-    ``logical`` is filled only by engines that read structure directly
-    from the PDF (tagged PDF). For all others the logical layer is built
-    by ``src.reconstruction.logical``.
+    The logical layer is built from it by ``src.reconstruction.logical``.
     """
 
     engine: EngineName
@@ -72,8 +63,6 @@ class ReconstructionResult:
     capabilities: EngineCapabilities
 
     issues: list[ExtractionIssue] = field(default_factory=list[ExtractionIssue])
-
-    logical: LogicalDocument | None = None
 
 
 class PhysicalReconstructionEngine(Protocol):

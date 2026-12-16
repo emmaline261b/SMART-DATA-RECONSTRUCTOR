@@ -42,7 +42,6 @@ class PDFPlumberAdapter:
             font_style="partial",
             text_color="supported",
             vector_graphics="supported",
-            tagged_structure="unsupported",
             selective_pages="supported",
         )
 

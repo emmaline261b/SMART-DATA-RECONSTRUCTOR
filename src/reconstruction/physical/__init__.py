@@ -10,6 +10,7 @@ from .base import (
 )
 
 from .registry import (
+    DEFAULT_ENGINE,
     available_engines,
     get_engine,
     reconstruct_document,
@@ -24,6 +25,7 @@ __all__ = [
     "ReconstructionOptions",
     "ReconstructionResult",
     "select_pages",
+    "DEFAULT_ENGINE",
     "available_engines",
     "get_engine",
     "reconstruct_document",

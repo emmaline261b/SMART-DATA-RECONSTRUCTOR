@@ -7,8 +7,7 @@ Usage::
     python -m evaluation.compare --pdf my.pdf --engines pdfplumber   # no ground truth: just dump the outline
 
 For every (engine, document) pair the engine reconstructs the physical
-layer, the shared heuristic builder (or the tagged structure for pikepdf)
-produces the logical layer, and the result is scored against the
+layer and the shared heuristic builder produces the logical layer, and the result is scored against the
 ground truth read from the DOCX.
 
 Results go to ``evaluation/results/``:
@@ -55,7 +54,7 @@ class Run:
 def extract(pdf: Path, engine: EngineName) -> tuple[Outline, float]:
     started = time.perf_counter()
     result = reconstruct_document(pdf, engine=engine)
-    logical = result.logical if result.logical is not None else build_logical(result.document)
+    logical = build_logical(result.document)
     outline = outline_from_udm(pdf.stem, result.document, logical)
     return outline, time.perf_counter() - started
 
@@ -78,9 +77,8 @@ def write_report(runs: list[Run], engines: list[str], documents: list[str]) -> s
     lines = ["# Structure reconstruction – engine comparison", ""]
     lines.append(
         "Scores are in [0, 1], higher is better; `–` means not applicable. "
-        "All engines except pikepdf go through the same heuristic structure builder, "
-        "so differences come from what each engine extracts (text, positions, fonts, rules). "
-        "pikepdf reads the tagged-PDF structure tree instead (declared structure)."
+        "Both engines go through the same heuristic structure builder, "
+        "so differences come from what each engine extracts (text, positions, fonts, rules)."
     )
     lines.append("")
 
