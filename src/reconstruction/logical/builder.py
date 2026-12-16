@@ -47,7 +47,7 @@ from src.udm.text import join_fragments
 
 from .hierarchy import nest_sections
 from .lines import Line, build_lines, list_marker
-from .placements import assign_to_placements, clean_placements, remove_watermarks
+from .placements import absorb_run_in_headings, assign_to_placements, clean_placements, remove_watermarks
 from .tables import (
     DetectedTable,
     assign_fragments,
@@ -157,6 +157,7 @@ class StructureBuilder:
             )
             if placements:
                 assigned, fragments = assign_to_placements(fragments, placements)
+                fragments = absorb_run_in_headings(assigned, placements, fragments)
                 for placement in placements:
                     item = self._from_placement(page, placement, assigned[placement.id])
                     if isinstance(item, DetectedTable):
@@ -258,6 +259,15 @@ class StructureBuilder:
         lines = build_lines(page, fragments, styles, split_gap=split_gap)
         if not lines:
             return None
+
+        if kind in _TEXT_KINDS:
+            # A borderless table (e.g. key-value pairs) can sit inside one
+            # "text" placement: use the table if it holds most of the text.
+            tables, rest = detect_borderless_tables(page.page_number, lines, page.geometry.width)
+            if len(tables) == 1 and len(rest) <= 0.2 * len(lines):
+                tables[0].placement_id = placement.id
+                return tables[0]
+
         lines.sort(key=lambda l: (round(l.y0), l.x0))
         return _Placed(kind, placement, lines)
 
@@ -604,11 +614,20 @@ class StructureBuilder:
         return False
 
     def _style_key(self, block: _Block) -> tuple[float, bool, bool, bool, bool, bool, int]:
+        """Style of a heading, used to rank heading levels.
+
+        Upper case only counts for headings the heuristics found (there it
+        is often the only signal); for headings from the layout model it is
+        a property of the text, not of the style. An unnumbered heading
+        ranks like a first-level numbered one ("Contents" vs "1. Intro").
+        """
+
         line = block.first
         coloured = line.color not in (None, self._body_color, "#000000")
         numbering = _NUMBERING.match(block.text)
-        depth = numbering.group(1).count(".") + 1 if numbering else 0
-        return (round(line.size * 2) / 2, line.bold, line.caps, coloured, line.underline, line.italic, depth)
+        depth = numbering.group(1).count(".") + 1 if numbering else 1
+        caps = line.caps and block.forced is None
+        return (round(line.size * 2) / 2, line.bold, caps, coloured, line.underline, line.italic, depth)
 
     @staticmethod
     def _prominence(key: tuple[float, bool, bool, bool, bool, bool, int]) -> tuple[float, int]:
@@ -617,11 +636,24 @@ class StructureBuilder:
         return (score, -depth)
 
     def _resolve_uncertain_headings(self, blocks: list[_Block]) -> None:
-        """A heading the model was unsure about (it also saw text or a list
-        item there) is kept only if its typography looks like a heading."""
+        """Check headings proposed by the model.
+
+        * A heading ending like a sentence ("." or "!", possibly followed by
+          a closing quote) is a sentence set in large type, e.g. a pull
+          quote: it becomes a paragraph. "?" is allowed: question headings
+          are common ("What are the charges?").
+        * A heading the model was unsure about (it also saw text or a list
+          item there) is kept only if its typography looks like a heading.
+        """
 
         for block in blocks:
-            if block.forced not in ("title", "section_header") or block.alternative is None:
+            if block.forced not in ("title", "section_header"):
+                continue
+            text = block.text.strip()
+            if re.search(r"[.!][\"'”’)]*$", text) and not _NUMBERING.match(text):
+                block.forced = "text"  # numbered headings ("4. Charges.") are kept
+                continue
+            if block.alternative is None:
                 continue
             first = block.first
             text = block.text.strip()

@@ -233,3 +233,49 @@ def test_attach_scales_to_page_size() -> None:
     doc.pages.append(PageAssembler(1, PageGeometry(600, 800, 0), doc.styles).build())
     attach_placements(doc, stored)
     assert doc.pages[0].layout_placements[0].bbox == BoundingBox(60, 80, 120, 160)
+
+
+def test_run_in_bold_lead_is_not_a_heading() -> None:
+    def fill(p: PageAssembler) -> None:
+        _text(p, "Important:", 72, 100, BOLD)
+        _text(p, "you may be charged for late payments.", 130, 100)
+
+    doc = _page(fill, [
+        _placement("h", "section_header", (70, 88, 125, 105)),
+        _placement("t", "text", (128, 88, 330, 105)),
+    ])
+    blocks = outline_from_udm("t", doc, build_logical(doc)).blocks
+    assert [(b.kind, b.text) for b in blocks] == [("paragraph", "Important: you may be charged for late payments.")]
+
+
+def test_sentence_in_large_type_is_not_a_heading_but_numbered_heading_is() -> None:
+    big = style_from_font("Body", 16)
+
+    def fill(p: PageAssembler) -> None:
+        _text(p, "“Structure matters more than style.”", 72, 100, big)
+        _text(p, "Body text follows here.", 72, 130)
+        _text(p, "4. Charges.", 72, 160, big)
+        _text(p, "More body text.", 72, 190)
+
+    doc = _page(fill, [
+        _placement("q", "section_header", (70, 85, 330, 105)),
+        _placement("t", "text", (70, 118, 300, 135)),
+        _placement("n", "section_header", (70, 145, 150, 165)),
+        _placement("u", "text", (70, 178, 300, 195)),
+    ])
+    kinds = [(b.kind, b.text) for b in outline_from_udm("t", doc, build_logical(doc)).blocks]
+    assert kinds[0][0] == "paragraph"
+    # kept as a heading (here the only one on page 1, so it becomes the title)
+    assert any(kind in ("heading", "title") and text == "4. Charges." for kind, text in kinds)
+
+
+def test_key_value_table_inside_text_placement() -> None:
+    def fill(p: PageAssembler) -> None:
+        for i, (key, value) in enumerate([("Patient name", "Jane SAMPLE"), ("Date of birth", "01/02/1960"),
+                                          ("Hospital number", "H1234567")]):
+            _text(p, key, 72, 100 + i * 14)
+            _text(p, value, 220, 100 + i * 14)
+
+    doc = _page(fill, [_placement("kv", "text", (70, 88, 300, 135))])
+    table = next(b for b in outline_from_udm("t", doc, build_logical(doc)).blocks if b.kind == "table")
+    assert (table.rows, table.columns) == (3, 2)

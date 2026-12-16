@@ -118,6 +118,52 @@ def assign_to_placements(
     return assigned, outside
 
 
+def absorb_run_in_headings(
+    assigned: dict[str, list[TextFragment]],
+    placements: list[LayoutPlacement],
+    outside: list[TextFragment],
+) -> list[TextFragment]:
+    """Undo headings that are only the start of a line.
+
+    Layout models sometimes mark a bold lead-in ("Important: ...") as a
+    section header. If the rest of the same line belongs to text (another
+    placement or no placement), the "heading" fragments are moved to that
+    text. Returns the updated list of fragments outside placements.
+    """
+
+    kinds = {p.id: p.kind for p in placements}
+    for placement in placements:
+        if placement.kind not in ("section_header", "title"):
+            continue
+        heading = assigned[placement.id]
+        if not heading or any(f.bbox is None for f in heading):
+            continue
+        right = max(f.bbox.x1 for f in heading if f.bbox is not None)
+        top = min(f.bbox.y0 for f in heading if f.bbox is not None)
+        bottom = max(f.bbox.y1 for f in heading if f.bbox is not None)
+
+        def continues(fragment: TextFragment) -> bool:
+            box = fragment.bbox
+            return (
+                box is not None
+                and top - 1 <= box.center_y <= bottom + 1
+                and 0 <= box.x0 - right <= 20
+            )
+
+        target: str | None = None
+        for pid, fragments in assigned.items():
+            if pid != placement.id and kinds[pid] not in ("section_header", "title") and any(map(continues, fragments)):
+                target = pid
+                break
+        if target is not None:
+            assigned[target].extend(heading)
+            assigned[placement.id] = []
+        elif any(map(continues, outside)):
+            outside = outside + heading
+            assigned[placement.id] = []
+    return outside
+
+
 def remove_watermarks(fragments: list[TextFragment], styles: StyleRegistry) -> list[TextFragment]:
     """Drop text that is almost certainly a watermark.
 

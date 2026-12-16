@@ -29,19 +29,21 @@ class HeronDetector:
         device: str | None = None,
     ) -> None:
         import torch
-        from transformers import RTDetrImageProcessor, RTDetrV2ForObjectDetection
+        import transformers
 
+        # transformers' type hints confuse strict Pyright (e.g. ``.to(device)``
+        # is checked as a call of the model), so its objects are handled as Any.
+        library: Any = transformers
         self._torch: Any = torch
         self._model_id = model_id
         self.threshold = threshold
         self.batch_size = batch_size
-        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.device: str = device or ("cuda" if self._torch.cuda.is_available() else "cpu")
 
         started = time.perf_counter()
-        self._processor: Any = RTDetrImageProcessor.from_pretrained(model_id, revision=revision)
-        self._model: Any = (
-            RTDetrV2ForObjectDetection.from_pretrained(model_id, revision=revision).to(self.device).eval()
-        )
+        self._processor: Any = library.RTDetrImageProcessor.from_pretrained(model_id, revision=revision)
+        model: Any = library.RTDetrV2ForObjectDetection.from_pretrained(model_id, revision=revision)
+        self._model: Any = model.to(self.device).eval()
         self.load_seconds = time.perf_counter() - started
         self._labels: dict[int, str] = {int(k): str(v) for k, v in self._model.config.id2label.items()}
 

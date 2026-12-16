@@ -894,3 +894,37 @@ First observations (placements from the smoke test, 20 pages):
 - Footnote markers in superscript are glued to the text ("Operating
   Charges2", "100.001" = 100.00 + footnote 1). Not solved yet.
 
+### 36 — First full measurement with the layout model; fixes
+
+Status: IMPLEMENTED
+
+Placements for the whole corpus (44 PDFs incl. variants) and the three
+annual reports (627 pages, ~33 ms/page incl. rendering on RTX 5060 Ti).
+
+First run: `pdfplumber+heron` 0.94 vs baseline 0.95 – the model helped
+tables but hurt elsewhere. Causes and fixes:
+
+| Problem | Fix |
+| --- | --- |
+| Pull quote in large italics labelled section header took the top heading level (S10) | a model heading ending like a sentence (".", "!") becomes text; numbered headings and "?" headings are kept |
+| Key-value table inside one "text" placement became paragraphs (S09) | borderless tables are also detected inside text placements |
+| Bold lead-in "Important:" labelled section header (S07) | heading covering only the start of a line joins the text that continues the line |
+| Same heading style split into levels by upper case / missing number (Google Docs doc) | heading levels from model headings ignore upper case; unnamed = first-level numbered |
+| `heron.py` failed strict Pyright | transformers objects handled as `Any` |
+
+After the fixes (original documents, pdfplumber):
+
+| Configuration | overall | heading_level | hierarchy | table_f1 | table_cells | Google Docs doc |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| baseline | 0.95 | 0.93 | 0.93 | 0.75 | 0.75 | 0.43 |
+| + heron | **0.98** | 1.00 | 1.00 | 1.00 | 0.97 | **0.79** |
+
+Caveat: these fixes were made while looking at the same corpus that is
+measured, so part of the gain is fitting to it. Report pages checked by eye
+did not change. A held-out set (pages of real reports with hand-checked
+structure) is needed before drawing conclusions.
+
+Still open: Heron missed the table of contents of the Google Docs document
+(entries become a list); footnote markers in superscript glued to text;
+multi-line table cells split into rows (alignment baseline).
+
