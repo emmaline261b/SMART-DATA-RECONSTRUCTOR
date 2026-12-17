@@ -128,7 +128,7 @@ class TableScore:
 
 
 def predicted_triples(pdf: Path, page: int, area: BoundingBox | None, use_placements: bool,
-                      tables: str = "alignment") -> set[Triple]:
+                      tables: str = "alignment", style_headers: bool = False) -> set[Triple]:
     """Triples of the tables built on ``page`` whose rows lie inside ``area``.
 
     Rows are selected one by one, so a table the program built across two
@@ -149,7 +149,8 @@ def predicted_triples(pdf: Path, page: int, area: BoundingBox | None, use_placem
         if not path.exists():
             raise SystemExit(f"No table structures {path}: run python -m src.reconstruction.tables.detect first")
         structures = load_structures(pdf, path)
-    logical = build_logical(result.document, use_placements=use_placements, table_structures=structures)
+    logical = build_logical(result.document, use_placements=use_placements, table_structures=structures,
+                            style_headers=style_headers)
     fragments = result.document.fragment_index()
 
     found: set[Triple] = set()
@@ -182,7 +183,8 @@ def page_text(pdf: Path, page: int) -> str:
     return normalise(resolve_text(list(fragments), fragments))
 
 
-def score_table(meta_path: Path, use_placements: bool, tables: str = "alignment") -> TableScore:
+def score_table(meta_path: Path, use_placements: bool, tables: str = "alignment",
+                style_headers: bool = False) -> TableScore:
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     with meta_path.with_suffix(".csv").open(encoding="utf-8", newline="") as handle:
         gt_grid = [row for row in csv.reader(handle)]
@@ -190,7 +192,7 @@ def score_table(meta_path: Path, use_placements: bool, tables: str = "alignment"
 
     pdf = REPORTS / meta["pdf"]
     area = BoundingBox(*meta["bbox"]) if meta.get("bbox") else None
-    predicted = predicted_triples(pdf, int(meta["page"]), area, use_placements, tables)
+    predicted = predicted_triples(pdf, int(meta["page"]), area, use_placements, tables, style_headers)
 
     values = {value for _, _, value in gt}
     on_page = page_text(pdf, int(meta["page"]))
@@ -208,6 +210,8 @@ def main() -> None:
     parser.add_argument("--layout", choices=["heron", "none"], default="heron")
     parser.add_argument("--tables", dest="grid", choices=["alignment", "tatr"], default="alignment",
                         help="how grids are built inside table placements (tatr needs --layout heron)")
+    parser.add_argument("--style-headers", action="store_true",
+                        help="let typography (colour, weight) decide table header rows where it can")
     parser.add_argument("--diff", action="store_true", help="list wrong triples: '-' expected, '+' produced")
     parser.add_argument("tables", nargs="*", help="table names or prefixes (default: all)")
     args = parser.parse_args()
@@ -222,7 +226,7 @@ def main() -> None:
 
     if args.grid != "alignment" and args.layout != "heron":
         raise SystemExit("--tables tatr works inside table placements: use --layout heron")
-    scores = [score_table(path, args.layout == "heron", args.grid) for path in metas]
+    scores = [score_table(path, args.layout == "heron", args.grid, args.style_headers) for path in metas]
     print(f"{'table':16s} {'gt':>4s} {'pred':>5s} {'ok':>4s}  {'P':>5s} {'R':>5s} {'F1':>5s}  values")
     for s in scores:
         print(f"{s.name:16s} {s.gt:4d} {s.predicted:5d} {s.matched:4d}  "

@@ -82,3 +82,23 @@ def test_spanning_cell_never_glues_two_values() -> None:
     assert table is not None
     texts = {(c.row, c.column): " ".join(f.text for f in c.fragments) for c in table.cells}
     assert texts[(1, 1)] == "2025" and texts[(1, 2)] == "2024"
+
+
+def test_style_header_rows_compares_with_first_value_row() -> None:
+    from src.reconstruction.logical.tables import DetectedCell, DetectedTable, style_header_rows
+    from src.udm.styles import TextStyle
+
+    styles = {"purple": TextStyle("Helv", 8.0, False, False, "#8a42ff"), "black": TextStyle("Helv", 8.0, False, False, "#000000")}
+
+    def cell(row: int, column: int, text: str, style: str) -> DetectedCell:
+        box = BoundingBox(column * 50, row * 10, column * 50 + 40, row * 10 + 8)
+        return DetectedCell(row, column, 1, 1, box, [TextFragment(f"{row}{column}", text, box, style)])
+
+    rows = [("2025", "purple"), ("£'000", "purple"), ("35", "black"), ("89", "purple")]  # last = coloured total
+    table = DetectedTable(1, BoundingBox(0, 0, 100, 40), 4, 2,
+                          [cell(r, 1, text, style) for r, (text, style) in enumerate(rows)], [0, 50, 100], ruled=False)
+    assert style_header_rows(table, styles) == 2
+
+    same = DetectedTable(1, BoundingBox(0, 0, 100, 40), 2, 2,
+                         [cell(0, 1, "Cost", "black"), cell(1, 1, "10", "black")], [0, 50, 100], ruled=False)
+    assert style_header_rows(same, styles) is None

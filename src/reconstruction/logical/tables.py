@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 
 from src.udm.geometry import BoundingBox
 from src.udm.physical import GraphicElement, TextFragment
+from src.udm.styles import TextStyle
 
 from .lines import Line
 
@@ -484,3 +485,51 @@ def _overlap_area(a: BoundingBox, b: BoundingBox) -> float:
     w = min(a.x1, b.x1) - max(a.x0, b.x0)
     h = min(a.y1, b.y1) - max(a.y0, b.y0)
     return w * h if w > 0 and h > 0 else 0.0
+
+
+def style_header_rows(table: DetectedTable, styles: dict[str, TextStyle], *, max_rows: int = 5) -> int | None:
+    """Header rows told apart by typography (colour, weight, font, size).
+
+    Rows from the top are header rows while the text in their value columns
+    (all but the first column) looks the same as in the first row, until a
+    row with a number whose value text looks different. Rows with no text in
+    the value columns (section labels such as "Income") count only if a
+    header-styled row follows them. Returns None when typography does not
+    tell (header and body look the same, e.g. Vanguard reports), so another
+    rule can decide.
+
+    "Coloured = header" would be wrong: totals are often coloured too.
+    """
+
+    def key(fragment: TextFragment) -> tuple[object, ...] | None:
+        style = styles.get(fragment.style_id or "")
+        if style is None:
+            return None
+        return (style.font_name, round(style.font_size or 0, 1), style.bold, style.italic, style.color)
+
+    rows: dict[int, list[TextFragment]] = {}
+    for cell in table.cells:
+        if cell.column > 0:
+            rows.setdefault(cell.row, []).extend(f for f in cell.fragments if f.text.strip())
+    if not rows:
+        return None
+
+    reference: set[tuple[object, ...] | None] | None = None
+    last_header = -1
+    for row in range(min(table.rows, max_rows + 1)):
+        fragments = rows.get(row)
+        if not fragments:
+            continue
+        keys = {key(f) for f in fragments}
+        if reference is None:
+            reference = keys
+            last_header = row
+            continue
+        if keys == reference:
+            last_header = row
+            continue
+        has_number = any(_NUMBER.match(f.text.strip()) for f in fragments)
+        if has_number and not keys & reference and last_header + 1 <= max_rows:
+            return last_header + 1
+        return None
+    return None

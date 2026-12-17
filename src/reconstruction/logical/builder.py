@@ -57,6 +57,7 @@ from .tables import (
     assign_fragments,
     detect_borderless_tables,
     detect_ruled_tables,
+    style_header_rows,
     table_in_placement,
 )
 
@@ -136,9 +137,11 @@ class StructureBuilder:
         use_placements: bool = True,
         min_placement_confidence: float = 0.5,
         table_structures: "dict[int, list[TableStructure]] | None" = None,
+        style_headers: bool = False,
     ) -> None:
         self.physical = physical
         self.table_structures = table_structures
+        self.style_headers = style_headers
         self.margin_band = margin_band
         self.use_placements = use_placements
         self.min_placement_confidence = min_placement_confidence
@@ -257,12 +260,12 @@ class StructureBuilder:
                 modelled = table_from_structure(page.page_number, structure, fragments)
                 if modelled is not None:
                     modelled.placement_id = placement.id
-                    return modelled
+                    return self._style_headers(modelled)
             pieces = build_lines(page, fragments, styles, split_gap=0.8)
             table = table_in_placement(page.page_number, placement.bbox, pieces, page.graphic_elements)
             if table is not None:
                 table.placement_id = placement.id
-                return table
+                return self._style_headers(table)
             kind = "text"  # no usable structure: keep the text
         else:
             kind = placement.kind
@@ -821,6 +824,15 @@ class StructureBuilder:
             toc.entries.append(TableOfContentsEntry(self._id("toc_entry"), pending, None))
         return toc
 
+    def _style_headers(self, table: DetectedTable) -> DetectedTable:
+        """With ``style_headers``, typography decides the header rows when it can."""
+
+        if self.style_headers:
+            rows = style_header_rows(table, self.physical.styles.text_styles)
+            if rows is not None:
+                table.header_rows = rows
+        return table
+
     def _structure_for(self, page_number: int, area: BoundingBox) -> "TableStructure | None":
         """The model output stored for this table placement (matched by overlap)."""
 
@@ -884,12 +896,16 @@ def build_logical(
     *,
     use_placements: bool = True,
     table_structures: "dict[int, list[TableStructure]] | None" = None,
+    style_headers: bool = False,
 ) -> LogicalDocument:
     """Build the logical layer. Placements on the pages are used unless
     ``use_placements`` is False (pure heuristics, the baseline).
 
     ``table_structures`` (output of a table-structure model, by page) are
     used for the table placements they match; other tables keep the
-    alignment-based grid."""
+    alignment-based grid. ``style_headers`` lets typography decide the
+    header rows of tables in placements where it can (see
+    ``style_header_rows``)."""
 
-    return StructureBuilder(physical, use_placements=use_placements, table_structures=table_structures).build()
+    return StructureBuilder(physical, use_placements=use_placements, table_structures=table_structures,
+                            style_headers=style_headers).build()
