@@ -27,6 +27,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, field
 from statistics import median
+from typing import TYPE_CHECKING
 
 from src.udm.logical import (
     DocumentList,
@@ -44,6 +45,9 @@ from src.udm.logical import (
 from src.udm.geometry import BoundingBox
 from src.udm.physical import GraphicElement, LayoutPlacement, PhysicalDocument, PhysicalPage, TextFragment
 from src.udm.text import join_fragments
+
+if TYPE_CHECKING:
+    from src.reconstruction.tables.structure import TableStructure
 
 from .hierarchy import nest_sections
 from .lines import Line, build_lines, list_marker
@@ -131,8 +135,10 @@ class StructureBuilder:
         margin_band: float = 0.09,
         use_placements: bool = True,
         min_placement_confidence: float = 0.5,
+        table_structures: "dict[int, list[TableStructure]] | None" = None,
     ) -> None:
         self.physical = physical
+        self.table_structures = table_structures
         self.margin_band = margin_band
         self.use_placements = use_placements
         self.min_placement_confidence = min_placement_confidence
@@ -244,6 +250,14 @@ class StructureBuilder:
             return None  # labels inside charts and logos are not body text
 
         if placement.kind == "table":
+            structure = self._structure_for(page.page_number, placement.bbox)
+            if structure is not None:
+                from src.reconstruction.tables.grid import table_from_structure
+
+                modelled = table_from_structure(page.page_number, structure, fragments)
+                if modelled is not None:
+                    modelled.placement_id = placement.id
+                    return modelled
             pieces = build_lines(page, fragments, styles, split_gap=0.8)
             table = table_in_placement(page.page_number, placement.bbox, pieces, page.graphic_elements)
             if table is not None:
@@ -807,6 +821,23 @@ class StructureBuilder:
             toc.entries.append(TableOfContentsEntry(self._id("toc_entry"), pending, None))
         return toc
 
+    def _structure_for(self, page_number: int, area: BoundingBox) -> "TableStructure | None":
+        """The model output stored for this table placement (matched by overlap)."""
+
+        best: "TableStructure | None" = None
+        best_iou = 0.7
+        for structure in (self.table_structures or {}).get(page_number, []):
+            a = structure.area
+            w = min(a.x1, area.x1) - max(a.x0, area.x0)
+            h = min(a.y1, area.y1) - max(a.y0, area.y0)
+            if w <= 0 or h <= 0:
+                continue
+            inter = w * h
+            iou = inter / (a.width * a.height + area.width * area.height - inter)
+            if iou >= best_iou:
+                best, best_iou = structure, iou
+        return best
+
     def _table(self, detected: DetectedTable) -> Table:
         table = Table(
             self._id("table"),
@@ -814,7 +845,7 @@ class StructureBuilder:
             column_count=detected.columns,
             page_numbers=sorted(set(detected.pages or [detected.page])),
             placement_id=detected.placement_id,
-            structure_source="rules" if detected.ruled else "alignment",
+            structure_source="tatr" if detected.source == "tatr" else "rules" if detected.ruled else "alignment",
         )
         for cell in detected.cells:
             table.cells.append(
@@ -848,8 +879,17 @@ def _inside(inner: BoundingBox, outer: BoundingBox, tolerance: float = 3.0) -> b
     )
 
 
-def build_logical(physical: PhysicalDocument, *, use_placements: bool = True) -> LogicalDocument:
+def build_logical(
+    physical: PhysicalDocument,
+    *,
+    use_placements: bool = True,
+    table_structures: "dict[int, list[TableStructure]] | None" = None,
+) -> LogicalDocument:
     """Build the logical layer. Placements on the pages are used unless
-    ``use_placements`` is False (pure heuristics, the baseline)."""
+    ``use_placements`` is False (pure heuristics, the baseline).
 
-    return StructureBuilder(physical, use_placements=use_placements).build()
+    ``table_structures`` (output of a table-structure model, by page) are
+    used for the table placements they match; other tables keep the
+    alignment-based grid."""
+
+    return StructureBuilder(physical, use_placements=use_placements, table_structures=table_structures).build()

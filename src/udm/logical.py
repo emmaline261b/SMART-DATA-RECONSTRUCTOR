@@ -93,7 +93,7 @@ class Table:
 
     # How rows/columns were found: "rules" (drawn lines) or "alignment"
     # (positions of text). Lets consumers judge how far to trust cells.
-    structure_source: Literal["rules", "alignment"] | None = None
+    structure_source: Literal["rules", "alignment", "tatr"] | None = None
 
     def cell_at(self, row: int, column: int) -> TableCell | None:
         """Return the cell covering (row, column), honouring spans."""

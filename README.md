@@ -928,3 +928,35 @@ Still open: Heron missed the table of contents of the Google Docs document
 (entries become a list); footnote markers in superscript glued to text;
 multi-line table cells split into rows (alignment baseline).
 
+
+### 37 — Hand-checked report tables; table-structure model (TATR)
+
+Status: IMPLEMENTED (TATR not yet run: needs the GPU)
+
+Ground truth: 18 tables from the three annual reports (comparative tables,
+statement of total return, change in net assets, notes), drafted from the
+current output and corrected by hand (`evaluation/tables/`). Metric: every
+value is a triple (row label, column header, value); it counts only if both
+its row and its column (period) are right. Predicted rows are taken by
+position, so one program table spanning two checked tables (two share
+classes under one printed header) is split between them.
+
+Alignment baseline (`pdfplumber+heron`): F1 **0.70**; every value is read
+(value recall 1.00), so all errors are structure:
+
+| Error | Tables |
+| --- | --- |
+| period / unit row not taken as header ("2025", "£'000" look like numbers) | BG p42, BG p48 |
+| wrapped row labels split into several rows | LG p20, VG p24 |
+| parts of one table without a header (Performance / Other Information / Prices boxes) | LG p39 |
+| superscript footnote markers glued to values ("100.001") | BG p38, BG p41, VG p24 |
+| component and total columns merged | LG p20 |
+
+Table Transformer v1.1 (`microsoft/table-transformer-structure-recognition-v1.1-all`,
+MIT, PubTables-1M + FinTabNet.c) runs on each table placement
+(`python -m src.reconstruction.tables.detect`) and stores raw rows, columns,
+header and spanning-cell boxes in `<pdf>.tables.tatr.json`. The grid is built
+from them (`src/reconstruction/tables/grid.py`): text fragments go to the row
+and column they overlap most; header rows = rows inside the column-header
+box; spanning cells merge only when at most one covered cell has text.
+Compare with `python -m evaluation.tables.score --tables tatr`.

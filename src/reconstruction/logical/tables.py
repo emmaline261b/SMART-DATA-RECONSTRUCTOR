@@ -47,6 +47,7 @@ class DetectedTable:
     pages: list[int] = field(default_factory=list[int])
     placement_id: str | None = None
     header_rows: int | None = None  # None = decide later from typography
+    source: str | None = None  # structure model that built the grid (None = rules/alignment)
 
     def __post_init__(self) -> None:
         if not self.pages:
