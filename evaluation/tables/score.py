@@ -132,7 +132,8 @@ class TableScore:
 
 
 def predicted_triples(pdf: Path, page: int, area: BoundingBox | None, use_placements: bool,
-                      tables: str = "alignment", style_headers: bool = False) -> set[Triple]:
+                      tables: str = "alignment", style_headers: bool = False,
+                      prefer_rules: bool = False) -> set[Triple]:
     """Triples of the tables built on ``page`` whose rows lie inside ``area``.
 
     Rows are selected one by one, so a table the program built across two
@@ -154,7 +155,7 @@ def predicted_triples(pdf: Path, page: int, area: BoundingBox | None, use_placem
             raise SystemExit(f"No table structures {path}: run python -m src.reconstruction.tables.detect first")
         structures = load_structures(pdf, path)
     logical = build_logical(result.document, use_placements=use_placements, table_structures=structures,
-                            style_headers=style_headers)
+                            style_headers=style_headers, prefer_rules=prefer_rules)
     fragments = result.document.fragment_index()
 
     found: set[Triple] = set()
@@ -188,7 +189,7 @@ def page_text(pdf: Path, page: int) -> str:
 
 
 def score_table(meta_path: Path, use_placements: bool, tables: str = "alignment",
-                style_headers: bool = False) -> TableScore:
+                style_headers: bool = False, prefer_rules: bool = False) -> TableScore:
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     with meta_path.with_suffix(".csv").open(encoding="utf-8", newline="") as handle:
         gt_grid = [row for row in csv.reader(handle)]
@@ -196,7 +197,7 @@ def score_table(meta_path: Path, use_placements: bool, tables: str = "alignment"
 
     pdf = REPORTS / meta["pdf"]
     area = BoundingBox(*meta["bbox"]) if meta.get("bbox") else None
-    predicted = predicted_triples(pdf, int(meta["page"]), area, use_placements, tables, style_headers)
+    predicted = predicted_triples(pdf, int(meta["page"]), area, use_placements, tables, style_headers, prefer_rules)
 
     values = {value for _, _, value in gt}
     on_page = page_text(pdf, int(meta["page"]))

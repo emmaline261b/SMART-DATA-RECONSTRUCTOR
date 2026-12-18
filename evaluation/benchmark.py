@@ -16,6 +16,8 @@ id                        layout       table grid          header rows
 ``heron+style``           Heron model  text alignment      + typography
 ``heron+tatr``            Heron model  TATR model          TATR
 ``heron+tatr+style``      Heron model  TATR model          + typography
+``heron+lines+tatr``      Heron model  drawn grid if any,  TATR
+                                       else TATR
 ========================  ===========  ==================  ===================
 
 ``rules`` uses no AI model at all. Text always comes from the PDF (pdfplumber).
@@ -68,6 +70,7 @@ class Config:
     tables: str  # alignment | tatr
     style: bool
     models: str
+    prefer_rules: bool = False
 
 
 CONFIGS = [
@@ -77,6 +80,7 @@ CONFIGS = [
     Config("heron+style", "Layout model + typography", "heron", "alignment", True, "Heron"),
     Config("heron+tatr", "Layout + table model", "heron", "tatr", False, "Heron, TATR"),
     Config("heron+tatr+style", "Layout + table model + typography", "heron", "tatr", True, "Heron, TATR"),
+    Config("heron+lines+tatr", "Layout + drawn grid, else table model", "heron", "tatr", False, "Heron, TATR", True),
 ]
 
 # Measured on the development GPU (RTX 5060 Ti 16 GB), including page rendering.
@@ -136,7 +140,7 @@ def run_tables(configs: list[Config]) -> tuple[list[dict[str, object]], dict[str
         started = time.perf_counter()
         for meta in metas:
             report = json.loads(meta.read_text(encoding="utf-8"))["pdf"].removesuffix(".pdf")
-            score = score_table(meta, config.layout == "heron", config.tables, config.style)
+            score = score_table(meta, config.layout == "heron", config.tables, config.style, config.prefer_rules)
             metrics = table_metrics(score)
             for name, (truth, found) in metrics.items():
                 groups[name].add(truth, found)
@@ -178,7 +182,7 @@ def run_structure(configs: list[Config]) -> list[dict[str, object]]:
             row: dict[str, object] = {"config": config.id, "document": document, "variant": variant_of(document)}
             try:
                 outline, seconds = extract(pdf, "pdfplumber", config.layout, tables=config.tables,
-                                           style_headers=config.style)
+                                           style_headers=config.style, prefer_rules=config.prefer_rules)
             except MissingPlacements as missing:
                 row["missing"] = Path(str(missing)).name
                 rows.append(row)
@@ -330,7 +334,7 @@ def main() -> None:
                 writer.writerows(rows)
     summary = {
         "configs": [{"id": c.id, "name": c.name, "layout": c.layout, "tables": c.tables, "style": c.style,
-                     "models": c.models} for c in configs],
+                     "prefer_rules": c.prefer_rules, "models": c.models} for c in configs],
         "tables": {cid: {k: {"truth": v.truth, "found": v.found, "matched": v.matched, "f1": round(v.f1, 4)}
                          for k, v in groups.items()} for cid, groups in (table_totals or {}).items()},
     }

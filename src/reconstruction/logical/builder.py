@@ -138,8 +138,10 @@ class StructureBuilder:
         min_placement_confidence: float = 0.5,
         table_structures: "dict[int, list[TableStructure]] | None" = None,
         style_headers: bool = False,
+        prefer_rules: bool = False,
     ) -> None:
         self.physical = physical
+        self.prefer_rules = prefer_rules  # a full grid of drawn lines beats the table-structure model
         self.table_structures = table_structures
         self.style_headers = style_headers
         self.margin_band = margin_band
@@ -253,16 +255,16 @@ class StructureBuilder:
             return None  # labels inside charts and logos are not body text
 
         if placement.kind == "table":
+            pieces = build_lines(page, fragments, styles, split_gap=0.8)
+            table = table_in_placement(page.page_number, placement.bbox, pieces, page.graphic_elements)
             structure = self._structure_for(page.page_number, placement.bbox)
-            if structure is not None:
+            if structure is not None and not (self.prefer_rules and table is not None and table.ruled):
                 from src.reconstruction.tables.grid import table_from_structure
 
                 modelled = table_from_structure(page.page_number, structure, fragments)
                 if modelled is not None:
                     modelled.placement_id = placement.id
                     return modelled
-            pieces = build_lines(page, fragments, styles, split_gap=0.8)
-            table = table_in_placement(page.page_number, placement.bbox, pieces, page.graphic_elements)
             if table is not None:
                 table.placement_id = placement.id
                 return table
@@ -899,6 +901,7 @@ def build_logical(
     use_placements: bool = True,
     table_structures: "dict[int, list[TableStructure]] | None" = None,
     style_headers: bool = False,
+    prefer_rules: bool = False,
 ) -> LogicalDocument:
     """Build the logical layer. Placements on the pages are used unless
     ``use_placements`` is False (pure heuristics, the baseline).
@@ -906,7 +909,10 @@ def build_logical(
     ``table_structures`` (output of a table-structure model, by page) are
     used for the table placements they match; other tables keep the
     alignment-based grid. ``style_headers`` lets typography decide the
-    header rows of tables where it can (see ``style_header_rows``)."""
+    header rows of tables where it can (see ``style_header_rows``).
+    ``prefer_rules`` keeps the grid read from drawn lines when a table has
+    a full grid of them, and uses the table-structure model only for the
+    others."""
 
     return StructureBuilder(physical, use_placements=use_placements, table_structures=table_structures,
-                            style_headers=style_headers).build()
+                            style_headers=style_headers, prefer_rules=prefer_rules).build()

@@ -82,6 +82,7 @@ def extract(
     *,
     tables: str = "alignment",
     style_headers: bool = False,
+    prefer_rules: bool = False,
 ) -> tuple[Outline, float]:
     """Reconstruct one PDF. Time excludes model inference (stored in files).
 
@@ -102,7 +103,7 @@ def extract(
                 raise MissingPlacements(str(structure_file))
             structures = load_structures(pdf, structure_file)
     logical = build_logical(result.document, use_placements=layout != "none", table_structures=structures,
-                            style_headers=style_headers)
+                            style_headers=style_headers, prefer_rules=prefer_rules)
     outline = outline_from_udm(pdf.stem, result.document, logical)
     return outline, time.perf_counter() - started
 
