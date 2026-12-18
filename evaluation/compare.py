@@ -38,6 +38,7 @@ from src.reconstruction.layout import load_and_attach, placements_path
 from src.reconstruction.logical.builder import build_logical
 from src.reconstruction.physical import available_engines, reconstruct_document
 from src.reconstruction.physical.base import EngineName
+from src.reconstruction.tables import load_structures, structures_path
 
 from .metrics import DocumentScore, score_document
 from .outline import Outline, outline_from_udm
@@ -78,17 +79,30 @@ def extract(
     engine: EngineName,
     layout: str = "none",
     placements_dir: Path | None = None,
+    *,
+    tables: str = "alignment",
+    style_headers: bool = False,
 ) -> tuple[Outline, float]:
-    """Reconstruct one PDF. Time excludes layout detection (stored)."""
+    """Reconstruct one PDF. Time excludes model inference (stored in files).
+
+    ``tables="tatr"`` builds grids inside table placements from stored
+    table-structure model output (``<pdf stem>.tables.tatr.json``)."""
 
     started = time.perf_counter()
     result = reconstruct_document(pdf, engine=engine)
+    structures = None
     if layout != "none":
         path = placements_path(pdf, layout, placements_dir)
         if not path.exists():
             raise MissingPlacements(str(path))
         load_and_attach(result.document, pdf, path)
-    logical = build_logical(result.document, use_placements=layout != "none")
+        if tables != "alignment":
+            structure_file = structures_path(pdf, tables, placements_dir)
+            if not structure_file.exists():
+                raise MissingPlacements(str(structure_file))
+            structures = load_structures(pdf, structure_file)
+    logical = build_logical(result.document, use_placements=layout != "none", table_structures=structures,
+                            style_headers=style_headers)
     outline = outline_from_udm(pdf.stem, result.document, logical)
     return outline, time.perf_counter() - started
 

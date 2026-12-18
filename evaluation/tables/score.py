@@ -112,6 +112,8 @@ class TableScore:
     predicted: int
     matched: int
     value_recall: float
+    truth: set[Triple] = field(default_factory=set[Triple])
+    found: set[Triple] = field(default_factory=set[Triple])
     missing: list[Triple] = field(default_factory=list[Triple])
     extra: list[Triple] = field(default_factory=list[Triple])
 
@@ -201,6 +203,7 @@ def score_table(meta_path: Path, use_placements: bool, tables: str = "alignment"
     found = sum(1 for value in values if value in on_page)
     score = TableScore(meta_path.stem, len(gt), len(predicted), len(gt & predicted),
                        found / len(values) if values else 1.0)
+    score.truth, score.found = gt, predicted
     score.missing = sorted(gt - predicted)
     score.extra = sorted(predicted - gt)
     return score

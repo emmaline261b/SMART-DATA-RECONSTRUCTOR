@@ -260,12 +260,12 @@ class StructureBuilder:
                 modelled = table_from_structure(page.page_number, structure, fragments)
                 if modelled is not None:
                     modelled.placement_id = placement.id
-                    return self._style_headers(modelled)
+                    return modelled
             pieces = build_lines(page, fragments, styles, split_gap=0.8)
             table = table_in_placement(page.page_number, placement.bbox, pieces, page.graphic_elements)
             if table is not None:
                 table.placement_id = placement.id
-                return self._style_headers(table)
+                return table
             kind = "text"  # no usable structure: keep the text
         else:
             kind = placement.kind
@@ -825,7 +825,8 @@ class StructureBuilder:
         return toc
 
     def _style_headers(self, table: DetectedTable) -> DetectedTable:
-        """With ``style_headers``, typography decides the header rows when it can."""
+        """With ``style_headers``, typography decides the header rows when it can
+        (every table: in placements and found by the heuristics)."""
 
         if self.style_headers:
             rows = style_header_rows(table, self.physical.styles.text_styles)
@@ -851,6 +852,7 @@ class StructureBuilder:
         return best
 
     def _table(self, detected: DetectedTable) -> Table:
+        self._style_headers(detected)
         table = Table(
             self._id("table"),
             row_count=detected.rows,
@@ -904,8 +906,7 @@ def build_logical(
     ``table_structures`` (output of a table-structure model, by page) are
     used for the table placements they match; other tables keep the
     alignment-based grid. ``style_headers`` lets typography decide the
-    header rows of tables in placements where it can (see
-    ``style_header_rows``)."""
+    header rows of tables where it can (see ``style_header_rows``)."""
 
     return StructureBuilder(physical, use_placements=use_placements, table_structures=table_structures,
                             style_headers=style_headers).build()
