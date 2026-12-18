@@ -9,8 +9,7 @@
     "Legal & General Global 100 Index Trust",
     "Trust Information",
     "Comparative Tables",
-    "R-Class Distribution Units",
-    "Change in Net Asset Value per Unit"
+    "R-Class Distribution Units"
   ],
-  "notes": "Draft split one table into 4 boxes (t1–t4), merged into t1. Section rows: Performance, Other Information, Prices. Footnotes removed: ** on transaction costs label, † on Operating charges, 1 on Prices."
+  "notes": "Draft split one table into 4 boxes (t1–t4), merged into t1. Section rows: Change in Net Asset Value per Unit, Performance, Other Information, Prices. Footnotes removed: ** on transaction costs label, † on Operating charges, 1 on Prices."
 }
