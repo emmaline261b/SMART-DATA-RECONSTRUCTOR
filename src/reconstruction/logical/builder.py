@@ -49,6 +49,7 @@ from src.udm.text import join_fragments
 if TYPE_CHECKING:
     from src.reconstruction.tables.structure import TableStructure
 
+from .context import attach_table_context
 from .hierarchy import nest_sections
 from .lines import Line, build_lines, list_marker
 from .placements import absorb_run_in_headings, assign_to_placements, clean_placements, remove_watermarks
@@ -214,6 +215,7 @@ class StructureBuilder:
         blocks = self._group(ordered)
         block_ids = self._emit(blocks)
         nest_sections(self.logical, block_ids)
+        attach_table_context(self.logical, self.physical.fragment_index())
         return self.logical
 
     def _id(self, prefix: str) -> str:

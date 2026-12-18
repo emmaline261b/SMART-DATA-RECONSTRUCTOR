@@ -22,7 +22,7 @@ id                        layout       table grid          header rows
 
 ``rules`` uses no AI model at all. Text always comes from the PDF (pdfplumber).
 
-Two test sets:
+Test sets:
 
 1. **Report tables** – tables from real annual reports checked by hand
    (``evaluation/tables/gt``). Measures what a value extractor needs:
@@ -38,6 +38,9 @@ Model output is read from stored files (``*.placements.heron.json``,
 ``*.tables.tatr.json``) – create them on a GPU with the ``detect`` commands.
 A configuration whose files are missing for a document is skipped for that
 document and the report says so.
+
+3. **Table context** – for report tables with an expected ``context``
+   (fund, section, class, title): share of it found for every row.
 
 Results go to ``outputs/benchmark/``: ``benchmark.md`` (read this),
 ``tables.csv``, ``structure.csv``, ``benchmark.json``.
@@ -56,6 +59,7 @@ from typing import Any
 from .compare import DOCS, METRICS, MissingPlacements, extract, variant_of
 from .metrics import score_document
 from .outline import Outline
+from .tables.context import ContextScore, checked_with_context as context_tables, run as run_context_scores
 from .tables.score import GT_DIR, TableScore, score_table
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -199,6 +203,24 @@ def run_structure(configs: list[Config]) -> list[dict[str, object]]:
     return rows
 
 
+# ---------------------------------------------------------------- table context
+
+
+def run_context(configs: list[Config]) -> dict[str, list[ContextScore]]:
+    results: dict[str, list[ContextScore]] = {}
+    if not context_tables():
+        print("context    no checked table has a 'context' list – skipped")
+        return results
+    for config in configs:
+        started = time.perf_counter()
+        scores = run_context_scores(config.layout, config.tables, config.style, config.prefer_rules)
+        results[config.id] = scores
+        rows = sum(s.rows for s in scores)
+        mean = sum(s.score * s.rows for s in scores) / rows if rows else 0.0
+        print(f"context    {config.id:18s} score {mean:.2f}  ({time.perf_counter() - started:.0f}s)")
+    return results
+
+
 # ---------------------------------------------------------------- report
 
 
@@ -218,7 +240,8 @@ def _bold_best(cells: list[float | None]) -> list[str]:
 
 
 def write_report(configs: list[Config], table_totals: dict[str, dict[str, Counts]] | None,
-                 table_rows: list[dict[str, object]], structure_rows: list[dict[str, object]]) -> str:
+                 table_rows: list[dict[str, object]], structure_rows: list[dict[str, object]],
+                 context: dict[str, list[ContextScore]] | None = None) -> str:
     lines: list[str] = ["# Smart Data Reconstructor – benchmark", ""]
     lines.append(f"Generated {time.strftime('%Y-%m-%d %H:%M')} on {platform.platform()} (Python {platform.python_version()}).")
     lines.append("Text from the PDF with pdfplumber in every configuration; models run locally, no external services.")
@@ -297,6 +320,25 @@ def write_report(configs: list[Config], table_totals: dict[str, dict[str, Counts
             lines.append("")
         lines += ["ms/page: text extraction and structure building on the CPU, model inference excluded (stored)."]
 
+    if context:
+        first = next(iter(context.values()))
+        lines += ["", "## 3. Table context (fund, section, class, title)", "",
+                  f"{len(first)} hand-checked tables with an expected context; every table row is checked. "
+                  "Score = share of the expected items found in the row's context; complete = rows with all items found.",
+                  "", "| configuration | score | complete rows | rows |", "| --- | --- | --- | --- |"]
+        context_cells: list[list[float | None]] = []
+        context_rows: list[int] = []
+        for c in configs:
+            scores = context.get(c.id, [])
+            total = sum(x.rows for x in scores)
+            context_rows.append(total)
+            context_cells.append([sum(x.score * x.rows for x in scores) / total if total else None,
+                                  sum(x.complete * x.rows for x in scores) / total if total else None])
+        context_bold = [_bold_best([cell[i] for cell in context_cells]) for i in range(2)]
+        for i, c in enumerate(configs):
+            lines.append(f"| {c.name} | {context_bold[0][i]} | {context_bold[1][i]} | {context_rows[i]} |")
+        lines += ["", "Context needs the whole document; each report is reconstructed in full per configuration."]
+
     lines += ["", "## How to read", "",
               "* Variants without ToUnicode have fonts whose text cannot be decoded from the PDF; recovering it needs OCR,"
               " which is out of scope, so text-based scores drop for every configuration.",
@@ -311,6 +353,7 @@ def main() -> None:
     parser.add_argument("--configs", nargs="*", choices=[c.id for c in CONFIGS], help="default: all")
     parser.add_argument("--skip-tables", action="store_true")
     parser.add_argument("--skip-structure", action="store_true")
+    parser.add_argument("--skip-context", action="store_true")
     parser.add_argument("--out", type=Path, default=OUT)
     args = parser.parse_args()
 
@@ -322,9 +365,11 @@ def main() -> None:
         table_rows, table_totals = run_tables(configs)
     if not args.skip_structure:
         structure_rows = run_structure(configs)
+    context: dict[str, list[ContextScore]] = {} if args.skip_context else run_context(configs)
 
     args.out.mkdir(parents=True, exist_ok=True)
-    (args.out / "benchmark.md").write_text(write_report(configs, table_totals, table_rows, structure_rows), encoding="utf-8")
+    (args.out / "benchmark.md").write_text(write_report(configs, table_totals, table_rows, structure_rows, context),
+                                           encoding="utf-8")
     for name, rows in (("tables.csv", table_rows), ("structure.csv", structure_rows)):
         if rows:
             fields = list(dict.fromkeys(key for row in rows for key in row))
@@ -337,6 +382,8 @@ def main() -> None:
                      "prefer_rules": c.prefer_rules, "models": c.models} for c in configs],
         "tables": {cid: {k: {"truth": v.truth, "found": v.found, "matched": v.matched, "f1": round(v.f1, 4)}
                          for k, v in groups.items()} for cid, groups in (table_totals or {}).items()},
+        "context": {cid: [{"table": x.name, "rows": x.rows, "score": round(x.score, 4), "complete": round(x.complete, 4)}
+                          for x in scores] for cid, scores in context.items()},
     }
     (args.out / "benchmark.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
     print(f"\nReport: {args.out / 'benchmark.md'}")

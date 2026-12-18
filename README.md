@@ -980,3 +980,28 @@ Still wrong with TATR: a period header over two columns seen over one only
 (BG p42 t1), a subtotal row without label merged with the row above (LG p20
 t2), parts of one table without the header (LG p39), footnote markers glued
 to text ("100.001", "Note1").
+
+### 38 — Table context: whose values a table holds
+
+Status: IMPLEMENTED (ground truth for 3 of 18 tables so far)
+
+A value is useful only if it is known whose it is: which fund, share class
+and statement. Every table now has `context` (general to specific, each item
+pointing to its source element) and every row `row_context`
+(`src/reconstruction/logical/context.py`):
+
+* page headers of the table's page (fund name in umbrella reports), section
+  headings ("continued" removed), short paragraphs right before the table
+  (statement titles) and the caption;
+* an empty heading followed by same-level headings on the same page groups
+  them (class heading above table titles printed in the same style); a
+  heading followed by one starting in lower case is one wrapped heading;
+* label-only rows inside the table give each row its class and section
+  ("GBP Inc" / "Performance"); label lines in different styles are split;
+  footnote-only labels are ignored.
+
+Metric: `python -m evaluation.tables.context` (and section 3 of the
+benchmark) – share of the hand-written context items found for every row
+of the checked tables. On the 3 tables with a context the layout-model
+configurations find all items; these are the tables the rules were written
+on, so the number proves nothing until the other tables have a context.

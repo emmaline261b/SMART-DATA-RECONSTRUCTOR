@@ -75,6 +75,22 @@ class TableCell:
 
 
 @dataclass(slots=True)
+class TableContextEntry:
+    """One piece of text that says what a table is about.
+
+    Entries of a table go from general to specific, e.g. fund name from the
+    page header, section headings, the class heading, the table title.
+    ``text`` is cleaned ("continued" removed); ``element_id`` and
+    ``source_references`` point to where it was read.
+    """
+
+    kind: Literal["page_header", "section", "lead_in", "caption", "row_group", "row_section"]
+    text: str
+    element_id: str | None = None
+    source_references: list[str] = field(default_factory=list[str])
+
+
+@dataclass(slots=True)
 class Table:
     id: str
 
@@ -94,6 +110,14 @@ class Table:
     # How rows/columns were found: "rules" (drawn lines) or "alignment"
     # (positions of text). Lets consumers judge how far to trust cells.
     structure_source: Literal["rules", "alignment", "tatr"] | None = None
+
+    # What the table is about, general to specific (see TableContextEntry).
+    context: list[TableContextEntry] = field(default_factory=list[TableContextEntry])
+
+    # For every row: the label-only rows above it that it belongs to, e.g. a
+    # share class ("GBP Acc", kind row_group) and a section ("Performance",
+    # kind row_section). element_id is the label cell.
+    row_context: list[list[TableContextEntry]] = field(default_factory=list[list[TableContextEntry]])
 
     def cell_at(self, row: int, column: int) -> TableCell | None:
         """Return the cell covering (row, column), honouring spans."""
