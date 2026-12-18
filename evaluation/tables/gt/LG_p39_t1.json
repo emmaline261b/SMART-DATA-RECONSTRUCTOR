@@ -1,11 +1,12 @@
 {
   "pdf": "LG.pdf",
   "page": 39,
-  "bbox": [73.2, 105.7, 347.4, 231.5],
+  "bbox": [72.9, 105.7, 347.4, 368.1],
   "header_rows": 1,
   "status": "checked",
   "draft_source": "heron + alignment",
   "context": [
+    "Legal & General Global 100 Index Trust",
     "Trust Information",
     "Comparative Tables",
     "R-Class Distribution Units",

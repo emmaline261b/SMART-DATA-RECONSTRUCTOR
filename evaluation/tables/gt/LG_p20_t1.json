@@ -5,5 +5,10 @@
   "header_rows": 2,
   "status": "checked",
   "draft_source": "heron + alignment",
+  "context": [
+    "Legal & General Global 100 Index Trust",
+    "Financial Statements",
+    "Statement of Total Return"
+  ],
   "notes": "Heading above table: 'Statement of Total Return for the year ended 15 December 2025'. Multi-line labels were split into several rows in the draft. Period headers span both £ columns of each year (components + totals)."
 }

@@ -5,5 +5,10 @@
   "header_rows": 2,
   "status": "checked",
   "draft_source": "heron + alignment",
+  "context": [
+    "Baillie Gifford Cautious Managed Fund",
+    "Financial Statements",
+    "Statement of Total Return"
+  ],
   "notes": "Period header spans both £'000 columns (inner column = components, outer = totals)."
 }
