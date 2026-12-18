@@ -87,8 +87,10 @@ def row_triples(grid: list[list[str]], header_rows: int) -> list[tuple[int, Trip
             elif value == "^":
                 resolved[r][c] = resolved[r - 1][c] if r > 0 else ""
 
+    # A header cell spanning rows ("^" below it) counts once in its column.
     headers = [
-        normalise(" ".join(resolved[r][c] for r in range(min(header_rows, len(resolved))) if resolved[r][c]))
+        normalise(" ".join(resolved[r][c] for r in range(min(header_rows, len(resolved)))
+                           if resolved[r][c] and rows[r][c] != "^"))
         for c in range(width)
     ]
     result: list[tuple[int, Triple]] = []

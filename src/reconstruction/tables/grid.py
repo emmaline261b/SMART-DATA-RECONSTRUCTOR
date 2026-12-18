@@ -55,6 +55,28 @@ def _pick(lo: float, hi: float, bands: list[tuple[float, float]]) -> int:
     return min(range(len(bands)), key=lambda i: abs((bands[i][0] + bands[i][1]) / 2 - centre))
 
 
+def _reading_order(fragments: list[TextFragment]) -> list[TextFragment]:
+    """Lines top to bottom, left to right within a line.
+
+    A fragment joins a line when it overlaps it vertically by at least half
+    of its own height, so a superscript footnote marker (small, set higher)
+    stays after the word it belongs to instead of starting the cell.
+    """
+
+    lines: list[tuple[float, float, list[TextFragment]]] = []
+    for fragment in sorted(fragments, key=lambda f: f.bbox.y0 if f.bbox else 0.0):
+        box = fragment.bbox
+        assert box is not None
+        for index, (y0, y1, members) in enumerate(lines):
+            if _overlap(box.y0, box.y1, y0, y1) >= 0.5 * max(box.y1 - box.y0, 1e-6):
+                members.append(fragment)
+                lines[index] = (min(y0, box.y0), max(y1, box.y1), members)
+                break
+        else:
+            lines.append((box.y0, box.y1, [fragment]))
+    return [f for _, _, members in lines for f in sorted(members, key=lambda f: f.bbox.x0 if f.bbox else 0.0)]
+
+
 def _union(boxes: list[BoundingBox]) -> BoundingBox:
     return BoundingBox(min(b.x0 for b in boxes), min(b.y0 for b in boxes),
                        max(b.x1 for b in boxes), max(b.y1 for b in boxes))
@@ -91,8 +113,7 @@ def table_from_structure(
     row_index = {r: i for i, r in enumerate(used_rows)}
     column_index = {c: i for i, c in enumerate(used_columns)}
     cells_text: dict[tuple[int, int], list[TextFragment]] = {
-        (row_index[r], column_index[c]): sorted(items, key=lambda f: (round((f.bbox.y0 if f.bbox else 0) / 2), f.bbox.x0 if f.bbox else 0))
-        for (r, c), items in grid.items()
+        (row_index[r], column_index[c]): _reading_order(items) for (r, c), items in grid.items()
     }
     row_boxes = [row_bands[r] for r in used_rows]
     column_boxes = [column_bands[c] for c in used_columns]

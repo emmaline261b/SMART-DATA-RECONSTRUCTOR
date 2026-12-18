@@ -32,3 +32,8 @@ def test_wrong_column_changes_the_triple() -> None:
 def test_vertical_merge_counts_once() -> None:
     grid = [["", "2025"], ["Opening value", "10"], ["^", "^"]]
     assert triples(grid, 1) == {("opening value", "2025", "10")}
+
+
+def test_header_spanning_rows_counts_once() -> None:
+    grid = [["", "Note", "2025"], ["", "^", "(£)"], ["Fee", "3", "10"]]
+    assert ("fee", "note", "3") in triples(grid, 2)

@@ -102,3 +102,12 @@ def test_style_header_rows_compares_with_first_value_row() -> None:
     same = DetectedTable(1, BoundingBox(0, 0, 100, 40), 2, 2,
                          [cell(0, 1, "Cost", "black"), cell(1, 1, "10", "black")], [0, 50, 100], ruled=False)
     assert style_header_rows(same, styles) is None
+
+
+def test_superscript_marker_stays_after_its_word() -> None:
+    structure = _structure()
+    fragments = _fragments() + [_f(10, "1", 81, 54, 84, 59)]  # small "1" set higher, after "Dilution levy"
+    table = table_from_structure(1, structure, fragments)
+    assert table is not None
+    label = next(c for c in table.cells if (c.row, c.column) == (3, 0))
+    assert [f.text for f in label.fragments] == ["Dilution levy", "1"]

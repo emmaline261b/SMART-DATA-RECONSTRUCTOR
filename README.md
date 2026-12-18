@@ -960,3 +960,23 @@ from them (`src/reconstruction/tables/grid.py`): text fragments go to the row
 and column they overlap most; header rows = rows inside the column-header
 box; spanning cells merge only when at most one covered cell has text.
 Compare with `python -m evaluation.tables.score --tables tatr`.
+
+Results on the 18 hand-checked tables (TATR run on RTX 5060 Ti: ~20 ms per
+table incl. rendering, 956 tables of the three reports in 22 s):
+
+| Grid inside table placements | F1 | with `--style-headers` |
+| --- | ---: | ---: |
+| text alignment | 0.70 | 0.74 |
+| TATR | **0.85** | 0.85 |
+
+TATR fixes spanning period headers (BG p42 t2), wrapped labels (LG p20 t1)
+and unit/period header rows (BG p48). Header rows from typography help the
+alignment grid (BG p48: periods printed in colour) but add nothing to TATR,
+which finds the header rows itself. The first TATR run scored 0.74 because
+superscript footnote markers were put before the label in a cell
+("1 Opening Net Asset Value"); cell text is now ordered by line.
+
+Still wrong with TATR: a period header over two columns seen over one only
+(BG p42 t1), a subtotal row without label merged with the row above (LG p20
+t2), parts of one table without the header (LG p39), footnote markers glued
+to text ("100.001", "Note1").
