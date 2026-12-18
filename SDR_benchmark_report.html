@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Data Reconstructor – Evaluation report</title>
+
+  <style>
+    /* ============================================================
+       Palette and type – change here
+       ============================================================ */
+    :root {
+      --navy:     #0B2545;
+      --blue:     #1D4E89;
+      --blue-bg:  #EEF3F9;
+      --gray-900: #1F2933;
+      --gray-700: #3E4C59;
+      --gray-500: #6B7785;
+      --gray-300: #C9D0D8;
+      --gray-100: #F4F6F8;
+      --font: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #FFFFFF;
+      color: var(--gray-900);
+      font-family: var(--font);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 32px 64px;
+    }
+
+    header {
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--navy);
+    }
+
+    .doc-type {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray-500);
+    }
+
+    h1 {
+      margin: 6px 0 4px;
+      font-size: 26px;
+      color: var(--navy);
+    }
+
+    .meta { font-size: 12px; color: var(--gray-500); }
+
+    h2 {
+      margin: 36px 0 10px;
+      padding-bottom: 6px;
+      font-size: 18px;
+      color: var(--navy);
+      border-bottom: 1px solid var(--gray-300);
+    }
+
+    h3 {
+      margin: 20px 0 6px;
+      font-size: 15px;
+      color: var(--blue);
+    }
+
+    p { margin: 0 0 10px; }
+
+    ul { margin: 0 0 10px; padding-left: 20px; }
+    li { margin-bottom: 4px; }
+
+    .definition {
+      margin: 12px 0;
+      padding: 10px 14px;
+      background: var(--blue-bg);
+      border-left: 3px solid var(--blue);
+    }
+
+    .note { font-size: 12px; color: var(--gray-500); }
+
+    /* ---------- tables ---------- */
+    table {
+      width: 100%;
+      margin: 8px 0 6px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    caption {
+      caption-side: top;
+      padding-bottom: 6px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+
+    th, td {
+      padding: 6px 8px;
+      border-bottom: 1px solid var(--gray-300);
+      vertical-align: top;
+      text-align: left;
+    }
+
+    thead th {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--gray-700);
+      background: var(--gray-100);
+      border-bottom: 1px solid var(--gray-500);
+    }
+
+    td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+    td.n { white-space: nowrap; }
+
+    .pipeline {
+      margin: 8px 0 12px;
+      padding: 10px 14px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      background: var(--gray-100);
+      border: 1px solid var(--gray-300);
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 10px;
+      border-top: 1px solid var(--gray-300);
+      font-size: 11px;
+      color: var(--gray-500);
+    }
+
+    @media print {
+      .page { max-width: none; padding: 0; }
+      h2, h3 { break-after: avoid; }
+      table, .definition, .pipeline { break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <!-- ========================================================
+         HEADER
+         ======================================================== -->
+    <header>
+      <div class="doc-type">Evaluation report</div>
+      <h1>Smart Data Reconstructor</h1>
+      <div class="meta">Proof of concept · December 2026 · Benchmark run 2026-12-18</div>
+    </header>
+
+
+    <!-- ========================================================
+         1. APPLICATION
+         ======================================================== -->
+    <h2>1. Application</h2>
+
+    <h3>Purpose</h3>
+    <p>
+      Smart Data Reconstructor reads a PDF and rebuilds its structure as JSON:
+      sections and headings, paragraphs, lists, tables with their cells, page
+      headers and footers, footnotes and the table of contents. Each element keeps
+      its page and position in the PDF, so every value can be traced back to the
+      source. The output is meant for other applications (data extraction,
+      manual verification); it does not interpret the values.
+    </p>
+
+    <h3>Capabilities</h3>
+    <ul>
+      <li>Text taken directly from the PDF (no OCR, no retyping): characters, fonts, sizes, colours, positions.</li>
+      <li>Heading hierarchy, paragraphs, lists, page headers/footers, table of contents with page numbers.</li>
+      <li>Tables as rows × columns, with header rows and merged cells.</li>
+      <li>Not tied to one document type; tested on financial reports and generated documents (incl. medical-style content).</li>
+    </ul>
+
+    <h3>Local processing, no language models</h3>
+    <ul>
+      <li>
+        Uses two small <strong>computer-vision models</strong> that look at the page image:
+        Docling Heron (page layout) and Microsoft Table Transformer (table structure).
+      </li>
+      <li>Does <strong>not</strong> use large language models (LLMs) or any external service.</li>
+      <li>Documents never leave the machine; the whole process runs locally.</li>
+      <li>Open-source models and libraries (Apache-2.0, MIT): no licence or usage fees.</li>
+    </ul>
+
+    <div class="definition">
+      <strong>What “model” means in this report.</strong>
+      A vision model is a compact neural network (30–45 million parameters,
+      about 0.1 GB) trained to recognise objects in images – here: regions of a
+      page and rows/columns of a table. It does not read or generate language and
+      does not answer questions. For scale, LLMs have tens to hundreds of billions
+      of parameters. Both models run in tens of milliseconds on one consumer GPU.
+    </div>
+
+    <h3>Limitations</h3>
+    <ul>
+      <li>Scanned PDFs and fonts without a text mapping (no ToUnicode) need OCR, which is out of scope.</li>
+      <li>A table printed as several boxes under one shared header is read as separate tables; boxes without the header lose their column labels.</li>
+      <li>Superscript footnote markers are joined to the preceding text (“100.00¹” is read as “100.001”).</li>
+      <li>Subtotal rows without a label can be merged with the row above.</li>
+      <li>Speed was measured with a GPU; CPU-only operation of the models is possible but was not measured.</li>
+      <li>The test set is small (section 2); results are indicative.</li>
+    </ul>
+
+
+    <!-- ========================================================
+         2. TEST DATA
+         ======================================================== -->
+    <h2>2. Test data</h2>
+
+    <h3>A. Tables from annual reports</h3>
+    <p>
+      Three public annual reports of UK funds (627 pages). From nine pages, 18 tables
+      (327 values) were selected to cover the common types: comparative tables,
+      statement of total return, statement of change in net assets, notes to the
+      accounts (taxation, distributions, debtors) and portfolio purchases/sales.
+      The correct grid of every table (rows, columns, header rows, merged cells) was
+      entered by hand from the printed page.
+    </p>
+
+    <table>
+      <thead>
+        <tr><th>Report</th><th class="n">Pages</th><th class="n">Tables tested</th><th class="n">Values</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Baillie Gifford (BG)</td><td class="n">210</td><td class="n">8</td><td class="n">68</td></tr>
+        <tr><td>Legal &amp; General (LG)</td><td class="n">56</td><td class="n">3</td><td class="n">84</td></tr>
+        <tr><td>Vanguard (VG)</td><td class="n">361</td><td class="n">7</td><td class="n">175</td></tr>
+        <tr><td><strong>Total</strong></td><td class="n"><strong>627</strong></td><td class="n"><strong>18</strong></td><td class="n"><strong>327</strong></td></tr>
+      </tbody>
+    </table>
+
+    <h3>B. Generated documents</h3>
+    <p>
+      11 documents written as Word files (10 generated scenarios and 1 document
+      exported from Google Docs) and converted to PDF. The correct structure is read
+      from the Word file (styles, outline levels, list numbering, tables, headers and
+      footers). Scenarios: heading hierarchy, deep numbering, lists, tables, page
+      headers/footers, two columns, headings marked only by formatting, a fees
+      report, a medical-style report, mixed styles.
+    </p>
+    <p>
+      Each document also exists in three harder versions: page rotated 90°,
+      shifted page box, and fonts without text mapping – 44 PDFs in total.
+    </p>
+
+    <h3>Caveats</h3>
+    <ul>
+      <li>The hand-checked tables were drafted from the program’s output and then corrected, which may bias them slightly towards it.</li>
+      <li>Parts of the rules were adjusted while looking at the same documents; there is no separate held-out set yet.</li>
+    </ul>
+
+
+    <!-- ========================================================
+         3. IMPLEMENTATION
+         ======================================================== -->
+    <h2>3. Implementation</h2>
+
+    <div class="pipeline">
+      PDF → (1) text and graphics extraction → (2) page layout model* → (3) table structure model*
+          → (4) structure engine → JSON<br>
+      * optional – the configurations in section 4 switch them on and off
+    </div>
+
+    <h3>3.1 Text and graphics extraction</h3>
+    <p>
+      pdfplumber (pdfminer.six) reads every character with its font, size, weight,
+      colour, rotation and position, and every drawn line and rectangle. Characters
+      are joined into text runs. Apache PDFBox is used as a second, independent
+      reader to check the first.
+    </p>
+
+    <h3>3.2 Page layout model – Docling Heron</h3>
+    <ul>
+      <li>Source: Docling project (IBM Research); licence Apache-2.0; about 43 million parameters (RT-DETRv2 object detector).</li>
+      <li>Input: the image of one page. Output: rectangles with a category and a confidence – title, section header, text, list item, table, page header, page footer, footnote, caption, picture, table of contents, key–value region and others.</li>
+      <li>Role: tells the engine <em>what kind</em> of element each block of text is, and where tables are.</li>
+    </ul>
+
+    <h3>3.3 Table structure model – Microsoft Table Transformer (TATR v1.1)</h3>
+    <ul>
+      <li>Source: Microsoft Research; licence MIT; about 29 million parameters; trained on PubTables-1M and FinTabNet (tables from financial reports).</li>
+      <li>Input: the image of one table found by the layout model. Output: rows, columns, column-header rows and cells spanning several columns.</li>
+      <li>Role: builds the grid of tables that have no drawn grid, including labels wrapped over two lines and period headers spanning two columns.</li>
+    </ul>
+
+    <h3>3.4 Structure engine (rules, no models)</h3>
+    <ul>
+      <li><strong>Typography.</strong> The style of every text run (font, size, weight, italic, colour) is registered. Heading levels are ranked by style and numbering; the layout model decides whether a block is a heading, typography decides its level.</li>
+      <li><strong>Table header rows from typography.</strong> Top rows whose style differs from the first row of values (e.g. coloured or bold period headers) are taken as header rows.</li>
+      <li><strong>Method chosen per table.</strong> A table with a full drawn grid is read from its lines; a table without one is built from the table structure model; if that is not available, from the alignment of text into columns.</li>
+      <li><strong>Other rules.</strong> Watermark removal (rotated or very light, large text); reading order across columns; repeated page headers/footers; table of contents with page numbers; list markers and indentation.</li>
+      <li><strong>Output.</strong> Two layers: the physical page (text runs, positions, styles) and the logical document (sections, tables, lists …). Every logical element refers to the text runs it was built from.</li>
+    </ul>
+
+    <h3>3.5 Publisher settings (planned)</h3>
+    <p>
+      Publishers reuse the same layout every year. The design allows a settings
+      profile per publisher – e.g. the colour of table headers and of total rows,
+      the form of footnote markers – derived from earlier reports of the same
+      publisher and used as hints for new ones. <strong>Not implemented in this
+      proof of concept; not part of the results below.</strong>
+    </p>
+
+
+    <!-- ========================================================
+         4. RESULTS
+         ======================================================== -->
+    <h2>4. Results</h2>
+
+    <p>
+      Same text extraction in every configuration; only the structure methods differ.
+      Scores are F1 (0–1): the balance of precision (what the program produced is
+      correct) and recall (what is in the document was found).
+    </p>
+
+    <table>
+      <caption>Table 1. Configurations, accuracy and speed</caption>
+      <thead>
+        <tr>
+          <th class="n">Rank</th>
+          <th>Configuration</th>
+          <th>Models used</th>
+          <th>Table grid</th>
+          <th>Header rows</th>
+          <th class="n">Report tables F1</th>
+          <th class="n">Generated docs F1</th>
+          <th class="n">Harder versions F1</th>
+          <th class="n">ms / page</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="n">1</td>
+          <td>Layout + grid / table model</td>
+          <td>Heron, TATR</td>
+          <td>drawn grid if present, else TATR</td>
+          <td>TATR</td>
+          <td class="n">0.85</td>
+          <td class="n">0.98</td>
+          <td class="n">0.69</td>
+          <td class="n">≈ 133</td>
+        </tr>
+        <tr>
+          <td class="n">2</td>
+          <td>Layout + table model</td>
+          <td>Heron, TATR</td>
+          <td>TATR</td>
+          <td>TATR</td>
+          <td class="n">0.85</td>
+          <td class="n">0.96</td>
+          <td class="n">0.68</td>
+          <td class="n">≈ 133</td>
+        </tr>
+        <tr>
+          <td class="n">2</td>
+          <td>Layout + table model + typography</td>
+          <td>Heron, TATR</td>
+          <td>TATR</td>
+          <td>typography, else TATR</td>
+          <td class="n">0.85</td>
+          <td class="n">0.96</td>
+          <td class="n">0.68</td>
+          <td class="n">≈ 132</td>
+        </tr>
+        <tr>
+          <td class="n">4</td>
+          <td>Layout + typography</td>
+          <td>Heron</td>
+          <td>drawn grid, else text alignment</td>
+          <td>typography, else rules</td>
+          <td class="n">0.74</td>
+          <td class="n">0.98</td>
+          <td class="n">0.69</td>
+          <td class="n">≈ 104</td>
+        </tr>
+        <tr>
+          <td class="n">5</td>
+          <td>Layout</td>
+          <td>Heron</td>
+          <td>drawn grid, else text alignment</td>
+          <td>rules</td>
+          <td class="n">0.70</td>
+          <td class="n">0.98</td>
+          <td class="n">0.69</td>
+          <td class="n">≈ 104</td>
+        </tr>
+        <tr>
+          <td class="n">6</td>
+          <td>Rules only</td>
+          <td>none</td>
+          <td>drawn grid, else text alignment</td>
+          <td>rules</td>
+          <td class="n">0.00</td>
+          <td class="n">0.95</td>
+          <td class="n">0.66</td>
+          <td class="n">≈ 72</td>
+        </tr>
+        <tr>
+          <td class="n">7</td>
+          <td>Rules + typography</td>
+          <td>none</td>
+          <td>drawn grid, else text alignment</td>
+          <td>typography, else rules</td>
+          <td class="n">0.00</td>
+          <td class="n">0.95</td>
+          <td class="n">0.66</td>
+          <td class="n">≈ 73</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note">
+      <strong>Report tables F1</strong> – 327 values (section 2A); a value counts only if it is in the
+      correct row and under the correct column header (period).
+      <strong>Generated docs F1</strong> – mean of 11 structure scores (headings, heading levels, hierarchy,
+      paragraphs, lists, tables, table cells, page headers/footers, table of contents, text, reading order)
+      over the 11 original documents. <strong>Harder versions F1</strong> – the same over the 33 rotated,
+      shifted and unmapped-font versions.
+      <strong>Rank</strong> – by report tables F1, then generated docs F1, then harder versions, then
+      report-table row F1 (ranks 6 and 7: 0.40 vs 0.36).
+      <strong>ms / page</strong> – text extraction and structure engine on the CPU (measured, 72–74 ms on
+      the generated documents) plus model time on the GPU: Heron ≈ 30 ms per page, TATR ≈ 20 ms per table,
+      ≈ 1.5 tables per page in the reports (956 tables on 627 pages). Models were timed separately from the
+      engine; the totals are sums, not end-to-end measurements.
+      Hardware: x86-64 PC, Debian 13, NVIDIA RTX 5060 Ti 16 GB.
+    </p>
+
+    <table>
+      <caption>Table 2. Report tables – breakdown</caption>
+      <thead>
+        <tr>
+          <th>Configuration</th>
+          <th class="n">Precision</th>
+          <th class="n">Recall</th>
+          <th class="n">Correct row F1</th>
+          <th class="n">Correct column F1</th>
+          <th class="n">BG F1</th>
+          <th class="n">LG F1</th>
+          <th class="n">VG F1</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Layout + grid / table model</td><td class="n">0.88</td><td class="n">0.82</td><td class="n">0.93</td><td class="n">0.88</td><td class="n">0.87</td><td class="n">0.65</td><td class="n">0.92</td></tr>
+        <tr><td>Layout + table model</td><td class="n">0.88</td><td class="n">0.82</td><td class="n">0.93</td><td class="n">0.88</td><td class="n">0.87</td><td class="n">0.65</td><td class="n">0.92</td></tr>
+        <tr><td>Layout + table model + typography</td><td class="n">0.88</td><td class="n">0.82</td><td class="n">0.93</td><td class="n">0.88</td><td class="n">0.87</td><td class="n">0.65</td><td class="n">0.92</td></tr>
+        <tr><td>Layout + typography</td><td class="n">0.77</td><td class="n">0.71</td><td class="n">0.82</td><td class="n">0.80</td><td class="n">0.78</td><td class="n">0.26</td><td class="n">0.92</td></tr>
+        <tr><td>Layout</td><td class="n">0.73</td><td class="n">0.68</td><td class="n">0.82</td><td class="n">0.76</td><td class="n">0.60</td><td class="n">0.26</td><td class="n">0.92</td></tr>
+        <tr><td>Rules only</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.40</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td></tr>
+        <tr><td>Rules + typography</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.36</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">0.00</td></tr>
+      </tbody>
+    </table>
+
+    <p class="note">
+      Without the layout model, tables in the reports are found only in fragments and no header row
+      is recognised, so no value is attached to its period (column F1 0.00) although 40% of values are
+      next to the correct row label.
+    </p>
+
+    <table>
+      <caption>Table 3. Generated documents – tables</caption>
+      <thead>
+        <tr>
+          <th>Configuration</th>
+          <th class="n">Tables found F1</th>
+          <th class="n">Table cells F1</th>
+          <th class="n">Tables found F1, harder versions</th>
+          <th class="n">Table cells F1, harder versions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Layout + grid / table model</td><td class="n">1.00</td><td class="n">0.97</td><td class="n">0.75</td><td class="n">0.72</td></tr>
+        <tr><td>Layout + table model</td><td class="n">0.89</td><td class="n">0.72</td><td class="n">0.67</td><td class="n">0.55</td></tr>
+        <tr><td>Layout</td><td class="n">1.00</td><td class="n">0.97</td><td class="n">0.75</td><td class="n">0.72</td></tr>
+        <tr><td>Rules only</td><td class="n">0.75</td><td class="n">0.75</td><td class="n">0.46</td><td class="n">0.50</td></tr>
+      </tbody>
+    </table>
+
+    <p class="note">
+      All tables in the generated documents have a full drawn grid; none of the 18 report tables has one.
+      Reading a drawn grid is exact, so the table structure model lowers the score there; the per-table
+      choice (rank 1) keeps the better method in both sets. Documents mixing both kinds of tables were not tested.
+      A table of contents was present in 1 of the 11 original documents and was not detected by any configuration.
+    </p>
+
+
+    <!-- ========================================================
+         FOOTER
+         ======================================================== -->
+    <footer>
+      Public documents only. Full per-table and per-document results:
+      outputs/benchmark/benchmark.md (generated by <code>python -m evaluation.benchmark</code>).
+    </footer>
+
+  </main>
+</body>
+</html>
