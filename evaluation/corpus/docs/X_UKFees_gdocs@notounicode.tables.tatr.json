@@ -1,0 +1,395 @@
+{
+ "format": "sdr-table-structure/1",
+ "pdf": "X_UKFees_gdocs@notounicode.pdf",
+ "pdf_sha256": "b65ab76fb9a6b6d7ffe320941fa5b62a84aae4fc264abc9f532b91fdd4d06577",
+ "detector": "tatr",
+ "model_id": "microsoft/table-transformer-structure-recognition-v1.1-all",
+ "threshold": 0.3,
+ "placements": "X_UKFees_gdocs@notounicode.placements.heron.json",
+ "tables": [
+  {
+   "page": 4,
+   "area": [
+    75.66,
+    394.58,
+    535.16,
+    476.65
+   ],
+   "objects": [
+    {
+     "label": "table",
+     "confidence": 0.9998,
+     "bbox": [
+      76.2,
+      395.41,
+      534.96,
+      477.32
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9997,
+     "bbox": [
+      440.13,
+      395.41,
+      534.84,
+      477.36
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9909,
+     "bbox": [
+      76.24,
+      395.45,
+      254.85,
+      477.22
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9999,
+     "bbox": [
+      255.57,
+      395.45,
+      438.84,
+      477.38
+     ]
+    },
+    {
+     "label": "table column header",
+     "confidence": 0.9703,
+     "bbox": [
+      76.3,
+      395.31,
+      534.72,
+      412.93
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9981,
+     "bbox": [
+      76.34,
+      395.31,
+      534.86,
+      412.87
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9971,
+     "bbox": [
+      76.4,
+      413.4,
+      534.86,
+      436.25
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9996,
+     "bbox": [
+      76.23,
+      435.9,
+      534.89,
+      459.17
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9994,
+     "bbox": [
+      76.34,
+      459.04,
+      534.82,
+      477.19
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "area": [
+    76.32,
+    205.6,
+    534.69,
+    287.44
+   ],
+   "objects": [
+    {
+     "label": "table",
+     "confidence": 0.9998,
+     "bbox": [
+      76.15,
+      206.58,
+      535.87,
+      288.56
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9983,
+     "bbox": [
+      435.24,
+      206.59,
+      535.28,
+      288.65
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9995,
+     "bbox": [
+      76.12,
+      206.63,
+      261.0,
+      288.51
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9998,
+     "bbox": [
+      261.33,
+      206.64,
+      439.55,
+      288.62
+     ]
+    },
+    {
+     "label": "table column header",
+     "confidence": 0.9637,
+     "bbox": [
+      76.18,
+      206.51,
+      535.79,
+      223.63
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9965,
+     "bbox": [
+      76.3,
+      206.51,
+      535.81,
+      223.62
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9941,
+     "bbox": [
+      76.31,
+      224.09,
+      535.85,
+      247.06
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9994,
+     "bbox": [
+      76.2,
+      246.79,
+      535.83,
+      270.2
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9994,
+     "bbox": [
+      76.24,
+      270.13,
+      535.85,
+      288.5
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "area": [
+    76.67,
+    618.05,
+    534.32,
+    653.42
+   ],
+   "objects": [
+    {
+     "label": "table",
+     "confidence": 0.999,
+     "bbox": [
+      76.85,
+      618.87,
+      534.92,
+      654.65
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9999,
+     "bbox": [
+      445.69,
+      618.99,
+      535.01,
+      654.57
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9993,
+     "bbox": [
+      76.73,
+      619.04,
+      256.6,
+      654.53
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9999,
+     "bbox": [
+      258.3,
+      619.09,
+      445.36,
+      654.53
+     ]
+    },
+    {
+     "label": "table column header",
+     "confidence": 0.9959,
+     "bbox": [
+      76.87,
+      618.9,
+      534.81,
+      635.9
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9998,
+     "bbox": [
+      76.94,
+      618.9,
+      534.66,
+      635.69
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9966,
+     "bbox": [
+      76.95,
+      635.93,
+      534.81,
+      654.4
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "area": [
+    76.34,
+    104.74,
+    534.55,
+    186.43
+   ],
+   "objects": [
+    {
+     "label": "table",
+     "confidence": 0.9999,
+     "bbox": [
+      76.63,
+      106.46,
+      535.11,
+      188.53
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9999,
+     "bbox": [
+      440.13,
+      106.44,
+      535.05,
+      188.58
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9999,
+     "bbox": [
+      261.37,
+      106.51,
+      440.13,
+      188.6
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9996,
+     "bbox": [
+      76.56,
+      106.52,
+      260.53,
+      188.44
+     ]
+    },
+    {
+     "label": "table column header",
+     "confidence": 0.9954,
+     "bbox": [
+      76.7,
+      106.36,
+      534.92,
+      123.79
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9997,
+     "bbox": [
+      76.74,
+      106.35,
+      534.99,
+      123.78
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9989,
+     "bbox": [
+      76.75,
+      124.26,
+      535.01,
+      147.12
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9998,
+     "bbox": [
+      76.67,
+      146.95,
+      535.05,
+      170.05
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9998,
+     "bbox": [
+      76.74,
+      170.03,
+      535.0,
+      188.41
+     ]
+    }
+   ]
+  }
+ ]
+}

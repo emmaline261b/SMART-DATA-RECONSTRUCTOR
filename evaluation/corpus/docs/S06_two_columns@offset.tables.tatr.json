@@ -1,0 +1,10 @@
+{
+ "format": "sdr-table-structure/1",
+ "pdf": "S06_two_columns@offset.pdf",
+ "pdf_sha256": "8285700f3a8889c97ae31e6556519af517893906984a1556f417406439b5b421",
+ "detector": "tatr",
+ "model_id": "microsoft/table-transformer-structure-recognition-v1.1-all",
+ "threshold": 0.3,
+ "placements": "S06_two_columns@offset.placements.heron.json",
+ "tables": []
+}

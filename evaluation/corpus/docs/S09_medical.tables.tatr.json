@@ -1,0 +1,203 @@
+{
+ "format": "sdr-table-structure/1",
+ "pdf": "S09_medical.pdf",
+ "pdf_sha256": "042e5decc4f9097514137891c19b34ca94a63f3eaca60ece899e4d89d10d3ccf",
+ "detector": "tatr",
+ "model_id": "microsoft/table-transformer-structure-recognition-v1.1-all",
+ "threshold": 0.3,
+ "placements": "S09_medical.placements.heron.json",
+ "tables": [
+  {
+   "page": 1,
+   "area": [
+    83.5,
+    700.09,
+    517.1,
+    714.17
+   ],
+   "objects": [
+    {
+     "label": "table",
+     "confidence": 0.9963,
+     "bbox": [
+      89.28,
+      701.0,
+      505.09,
+      711.67
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9991,
+     "bbox": [
+      89.44,
+      700.89,
+      173.61,
+      711.66
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9997,
+     "bbox": [
+      173.62,
+      701.02,
+      268.36,
+      711.86
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9982,
+     "bbox": [
+      386.94,
+      701.04,
+      504.8,
+      711.8
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9998,
+     "bbox": [
+      267.31,
+      701.04,
+      386.8,
+      711.8
+     ]
+    },
+    {
+     "label": "table column header",
+     "confidence": 0.4971,
+     "bbox": [
+      89.68,
+      700.74,
+      505.53,
+      712.2
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9608,
+     "bbox": [
+      89.42,
+      701.1,
+      505.19,
+      711.94
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "area": [
+    83.71,
+    71.39,
+    517.08,
+    138.0
+   ],
+   "objects": [
+    {
+     "label": "table",
+     "confidence": 0.9998,
+     "bbox": [
+      89.94,
+      73.4,
+      498.54,
+      136.73
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9999,
+     "bbox": [
+      171.35,
+      73.4,
+      269.66,
+      136.72
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9998,
+     "bbox": [
+      269.25,
+      73.45,
+      407.53,
+      136.73
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9999,
+     "bbox": [
+      90.15,
+      73.45,
+      171.08,
+      136.75
+     ]
+    },
+    {
+     "label": "table column",
+     "confidence": 0.9998,
+     "bbox": [
+      407.91,
+      73.46,
+      498.73,
+      136.89
+     ]
+    },
+    {
+     "label": "table column header",
+     "confidence": 0.9955,
+     "bbox": [
+      89.76,
+      73.36,
+      498.55,
+      97.41
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9975,
+     "bbox": [
+      89.74,
+      73.39,
+      498.64,
+      97.37
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.999,
+     "bbox": [
+      90.09,
+      97.18,
+      498.42,
+      110.94
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9996,
+     "bbox": [
+      89.98,
+      111.32,
+      498.39,
+      124.77
+     ]
+    },
+    {
+     "label": "table row",
+     "confidence": 0.9997,
+     "bbox": [
+      89.86,
+      124.71,
+      498.38,
+      136.84
+     ]
+    }
+   ]
+  }
+ ]
+}

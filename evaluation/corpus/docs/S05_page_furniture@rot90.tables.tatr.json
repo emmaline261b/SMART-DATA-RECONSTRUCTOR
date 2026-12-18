@@ -1,0 +1,10 @@
+{
+ "format": "sdr-table-structure/1",
+ "pdf": "S05_page_furniture@rot90.pdf",
+ "pdf_sha256": "2360a72055defd040ae65e09d71806a502ec3c6b7bcb61bce20b9da10c572f08",
+ "detector": "tatr",
+ "model_id": "microsoft/table-transformer-structure-recognition-v1.1-all",
+ "threshold": 0.3,
+ "placements": "S05_page_furniture@rot90.placements.heron.json",
+ "tables": []
+}

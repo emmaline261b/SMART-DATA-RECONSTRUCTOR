@@ -1,0 +1,10 @@
+{
+ "format": "sdr-table-structure/1",
+ "pdf": "S02_deep_numbered@notounicode.pdf",
+ "pdf_sha256": "f5ea4d51dfccae4a4442f8a49ba0522f9c26993dd1b65e250dcaa51a176c6db6",
+ "detector": "tatr",
+ "model_id": "microsoft/table-transformer-structure-recognition-v1.1-all",
+ "threshold": 0.3,
+ "placements": "S02_deep_numbered@notounicode.placements.heron.json",
+ "tables": []
+}
